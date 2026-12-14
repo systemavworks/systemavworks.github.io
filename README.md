@@ -30,7 +30,7 @@ Sitio web corporativo de **Systema Vworks / AVStack** — equipo de Desarrollo W
 
 ## 🔧 Reparación a domicilio — [`/reparacion/`](https://avstack.es/reparacion/)
 
-Landing independiente para el servicio técnico integral a domicilio en **Sevilla** y **Alcalá de Guadaíra** (particulares, locales y pequeños negocios). Un solo técnico (Víctor), presupuesto cerrado antes de tocar el equipo y privacidad por diseño.
+Landing independiente para el servicio técnico integral a domicilio en **Sevilla** y **Alcalá de Guadaíra** (particulares, locales y pequeños negocios). Un solo técnico, presupuesto cerrado antes de tocar el equipo y privacidad por diseño.
 
 - **URL:** `https://avstack.es/reparacion/` → `reparacion/index.html` (sin build; rutas de assets root-absolute)
 - **SEO:** `<title>` y meta description propios, `canonical` a `/reparacion/`, Open Graph + Twitter Card, entrada en `sitemap.xml`, mención en `llm.txt` y precache en `sw.js` (`CACHE_VERSION = 'avstack-v4'`)

@@ -5,7 +5,7 @@
    ===================================================== */
 
 /* TEAM */
-Developer & Designer: Victor A.
+Developer & Designer: AVStack
 Site: https://avstack.es
 Contact: contacto@avstack.es · +34 611 08 50 46
 GitHub: https://github.com/systemavworks
