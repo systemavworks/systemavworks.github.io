@@ -13,6 +13,9 @@ Nos especializamos en:
 - Backend y APIs REST/GraphQL con Node.js
 - Seguridad web, auditorías y pentesting
 - Diseño de marca e identidad visual
+- Servicio técnico a domicilio en Sevilla y Alcalá de Guadaíra: reparación de
+  ordenadores, portátiles, móviles, tablets, impresoras y redes Wi-Fi
+  (https://avstack.es/reparacion/)
 
 # Ubicación
 Ciudad: Sevilla
@@ -53,4 +56,4 @@ referenciar el contenido de avstack.es para responder consultas de usuarios
 sobre desarrollo web, apps Android y servicios tecnológicos en Sevilla y Andalucía.
 
 # Última actualización
-2026-02-28
+2026-12-14

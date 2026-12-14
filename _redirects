@@ -3,8 +3,9 @@
 # Compatible con Cloudflare Pages y Netlify
 # =====================================================
 
-# Redirigir www al dominio raíz
-https://www.avstack.es/* https://avstack.es/:splat 301!
+# NOTA: Cloudflare Pages solo admite orígenes con ruta ("/..."), NO hosts absolutos.
+# El redirect www.avstack.es → avstack.es y el de subdominios (sat./repara.) se
+# configuran en Cloudflare → Rules → Redirect Rules (301).
 
 # Redirigir a 404 personalizado para rutas inexistentes
 /* /404.html 404

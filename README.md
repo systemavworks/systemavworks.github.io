@@ -1,7 +1,7 @@
 # Systema Vworks — AVStack
 
 [![Website](https://img.shields.io/badge/Web-avstack.es-8b5cf6?style=flat-square&logo=googlechrome&logoColor=white)](https://avstack.es)
-[![GitHub Pages](https://img.shields.io/badge/Hosted-GitHub_Pages-black?style=flat-square&logo=github)](https://systemavworks.github.io)
+[![Cloudflare Pages](https://img.shields.io/badge/Hosted-Cloudflare_Pages-F38020?style=flat-square&logo=cloudflare&logoColor=white)](https://avstack.es)
 [![License](https://img.shields.io/badge/License-Apache_2.0-06b6d4?style=flat-square)](LICENSE)
 [![PWA](https://img.shields.io/badge/PWA-Ready-10b981?style=flat-square)](https://avstack.es/manifest.json)
 [![Performance](https://img.shields.io/badge/Assets-Optimizados-10b981?style=flat-square)](#-assets--rendimiento)
@@ -23,6 +23,7 @@ Sitio web corporativo de **Systema Vworks / AVStack** — equipo de Desarrollo W
 | Diseño de Marca & Identidad | Naming, logotipo, paleta, tipografía, guía de estilo |
 | Plataforma Digital PYMEs | Web multi-sector, PWA, gestión online, multi-local |
 | Mantenimiento & Soporte | Monitorización, actualizaciones, soporte post-lanzamiento |
+| Reparación a domicilio (SAT integral) | Ordenadores, portátiles, móviles, tablets, impresoras y redes Wi-Fi — Sevilla y Alcalá de Guadaíra · [/reparacion/](https://avstack.es/reparacion/) |
 
 ## 💼 Proyectos destacados
 
@@ -80,6 +81,8 @@ Creación de identidad visual desde cero: naming, logotipo, paleta de color, tip
 ```
 systemavworks.github.io/
 ├── index.html              # Página principal
+├── reparacion/
+│   └── index.html          # Landing SEO — servicio técnico a domicilio (avstack.es/reparacion/)
 ├── 404.html                # Página de error personalizada
 ├── manifest.json           # PWA manifest
 ├── sw.js                   # Service Worker (cache-first + network-first)
@@ -87,7 +90,7 @@ systemavworks.github.io/
 ├── sitemap.xml             # Mapa del sitio
 ├── CNAME                   # Dominio personalizado → avstack.es
 ├── _headers                # HTTP Security Headers (Cloudflare Pages)
-├── _redirects              # Redirecciones (www → apex)
+├── _redirects              # Redirecciones de rutas (Pages ignora hosts absolutos)
 ├── humans.txt              # humanstxt.org
 ├── .well-known/
 │   └── security.txt        # RFC 9116 — contacto de seguridad
@@ -130,10 +133,12 @@ Backups de los originales disponibles localmente en `assets/*_orig_backup.png` (
 
 | Concepto | Valor |
 |---|---|
-| Hosting | GitHub Pages |
-| Dominio | avstack.es |
-| DNS / CDN | Cloudflare |
-| SSL | Cloudflare Auto (Full Strict) |
+| Hosting | **Cloudflare Pages** — proyecto `systemavworks-github-io` |
+| Origen | Git → `systemavworks/systemavworks.github.io` · rama `main` |
+| Dominio | `avstack.es` + `www.avstack.es` (custom domains del proyecto) |
+| DNS / CDN | Cloudflare (`maya` / `norman.ns.cloudflare.com`) |
+| SSL | Cloudflare **Full** + HSTS vía `_headers` (`max-age=63072000; includeSubDomains; preload`) |
+| Cabeceras | `_headers` (CSP, Permissions-Policy, X-Frame-Options, cache) — activas en producción |
 | Caché | Service Worker + Cloudflare Edge |
 
 ### Desplegar cambios
@@ -144,14 +149,29 @@ git commit -m "feat: descripción del cambio"
 git push origin main
 ```
 
-GitHub Pages publica automáticamente en **avstack.es** en ~30 segundos.
+Cloudflare Pages compila y publica automáticamente el proyecto `systemavworks-github-io` en **avstack.es** (~30–60 s). No hay build: se sirve el repo tal cual. Las rutas `/foo.html` se redirigen solas a `/foo` (pretty URLs) y los directorios con `index.html` se sirven en `/foo/`.
 
 ### Servidor local
 
 ```bash
 python3 -m http.server 8080
 # → http://localhost:8080
+# Landing a domicilio: http://localhost:8080/reparacion/
 ```
+
+### Subdominios de reparación → `/reparacion/` (301)
+
+La landing vive en una **carpeta** (`https://avstack.es/reparacion/`) para heredar la autoridad del dominio en Google: los subdominios se tratan como sitios separados y no suman ese posicionamiento. Si además se quiere usar `repara.avstack.es` o `sat.avstack.es` como marca, se configuran como **redirección permanente 301** hacia la carpeta.
+
+En **Cloudflare → avstack.es → Rules → Redirect Rules → Create rule**:
+
+1. **When incoming requests match:** `Hostname` `equals` `sat.avstack.es` (repetir regla para `repara.avstack.es` o usar `Hostname` `ends with` si se quiere wildcard).
+2. **Then:** `Static redirect` → URL `https://avstack.es/reparacion/` · Status code `301`.
+3. En **DNS** debe existir un registro proxied (nube naranja) para el subdominio: `CNAME sat → avstack.es` (Proxy: ON). Cloudflare aplica la Redirect Rule antes de llegar a Cloudflare Pages.
+
+> **No** uses `_redirects` para esto: Cloudflare Pages solo admite orígenes con ruta (`/algo`) y **ignora** las líneas con hostname absoluto (por eso `https://www.avstack.es/* … 301!` no se aplica; `www.avstack.es` responde 200 porque es custom domain del mismo proyecto). Tanto el redirect de `www → apex` como el de subdominios se configuran en **Cloudflare → Rules → Redirect Rules**.
+>
+> Alternativa si no quieres reglas: añadir el subdominio como custom domain del proyecto Pages (sirve la misma web con 200; el `canonical` de `/reparacion/` apunta a `avstack.es/reparacion/`, así que Google consolida, pero el 301 es más limpio).
 
 ---
 

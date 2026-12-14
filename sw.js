@@ -3,13 +3,14 @@
 // Estrategia: Cache-First para assets, Network-First para HTML
 // =====================================================
 
-const CACHE_VERSION = 'avstack-v3';
+const CACHE_VERSION = 'avstack-v4';
 const STATIC_CACHE = `${CACHE_VERSION}-static`;
 const DYNAMIC_CACHE = `${CACHE_VERSION}-dynamic`;
 
 const PRECACHE_URLS = [
   '/',
   '/index.html',
+  '/reparacion/',
   '/css/styles.css',
   '/js/main.js',
   '/manifest.json',
