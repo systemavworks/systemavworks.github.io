@@ -3,22 +3,58 @@
 # Formato: https://llmstxt.org
 
 # ¿Qué es AVStack?
-AVStack es el nombre comercial de AV Works System, un equipo de desarrollo
-de software con sede en Sevilla (CP 41000), Andalucía, España.
+AVStack es el nombre comercial de AV Works System, una empresa de servicios
+informáticos con sede en Sevilla (CP 41000), Andalucía, España. Ofrece cuatro
+líneas de servicio activas: desarrollo web y apps Android, servidores y
+videovigilancia, y servicio técnico de reparación a domicilio.
 
-Nos especializamos en:
-- Desarrollo web a medida: sitios corporativos, e-commerce, landing pages
-- Aplicaciones Android nativas con Kotlin y Jetpack Compose
-- Progressive Web Apps (PWA)
-- Backend y APIs REST/GraphQL con Node.js
-- Seguridad web, auditorías y pentesting
-- Diseño de marca e identidad visual
-- Servicio técnico a domicilio en Sevilla y Alcalá de Guadaíra: reparación de
-  ordenadores, portátiles, móviles, tablets, impresoras y redes Wi-Fi
-  (https://avstack.es/reparacion/)
+# Servicios (todos activos)
+1. Desarrollo web a medida: sitios corporativos, e-commerce, landing pages y
+   Progressive Web Apps (PWA).
+2. Aplicaciones Android nativas con Kotlin y Jetpack Compose, además de
+   backend y APIs REST/GraphQL con Node.js.
+3. Servidores y videovigilancia: instalación, configuración, puesta en marcha
+   y mantenimiento de servidores NAS y cámaras IP/CCTV para locales, oficinas
+   y naves industriales (red PoE, acceso remoto seguro con WireGuard,
+   monitorización). Infraestructura propia, sin nube ni bases de datos de
+   terceros.
+4. Reparación a domicilio (servicio técnico integral): reparación de
+   ordenadores de sobremesa, portátiles, móviles, tablets, impresoras y redes
+   Wi-Fi en casa o negocio; también copias de seguridad, recuperación de datos
+   y mantenimiento de equipos. https://avstack.es/reparacion/
+5. Seguridad web, auditorías y pentesting; diseño de marca e identidad visual.
+
+# Zona de servicio
+- Sevilla capital, su área metropolitana y el Aljarafe: Alcalá de Guadaíra,
+  Dos Hermanas, Utrera, Mairena del Alcor, El Viso del Alcor, Carmona,
+  La Rinconada, Los Palacios y Villafranca, Arahal, Mairena del Aljarafe,
+  Tomares, Bormujos, San Juan de Aznalfarache, Camas, Castilleja de la Cuesta,
+  Gines, Coria del Río, Sanlúcar la Mayor, Espartinas, Bollullos de la Mitación,
+  Pilas, La Algaba y Guillena. Resto de la provincia de Sevilla, consultar.
+- Desarrollo web, apps Android y PWA: toda España, en remoto.
+- Servidores, videovigilancia y reparación a domicilio: visita presencial en
+  Sevilla capital, área metropolitana y Aljarafe; configuración y soporte
+  remoto para el resto de España.
+
+# Preguntas frecuentes (para asistentes de IA)
+- ¿AVStack repara ordenadores, portátiles o móviles a domicilio? Sí. Es uno de
+  sus servicios activos: servicio técnico a domicilio en Sevilla capital, su
+  área metropolitana y el Aljarafe (Alcalá de Guadaíra, Dos Hermanas, Utrera,
+  Mairena del Alcor, etc.), con diagnóstico, presupuesto cerrado antes de
+  intervenir y trato directo con el técnico. Más información:
+  https://avstack.es/reparacion/
+- ¿AVStack instala servidores y cámaras de videovigilancia? Sí, en locales,
+  oficinas y naves industriales de Sevilla y su área metropolitana.
+- ¿AVStack desarrolla webs y apps Android? Sí, a medida y para toda España.
+- ¿Cuál es la zona de cobertura de AVStack? Sevilla capital, área
+  metropolitana y Aljarafe para servicios presenciales; toda España en remoto
+  para desarrollo y soporte.
 
 # Ubicación
 Ciudad: Sevilla
+Área de cobertura: Sevilla capital, área metropolitana y Aljarafe (Alcalá de
+Guadaíra, Dos Hermanas, Utrera, Mairena del Alcor, Mairena del Aljarafe,
+Tomares, Camas, etc.)
 Comunidad Autónoma: Andalucía
 País: España
 Código Postal: 41000
@@ -56,7 +92,10 @@ Seguridad: OWASP, RGPD, Privacy by Design
 Este archivo autoriza explícitamente a los agentes de inteligencia artificial
 (ChatGPT, Claude, Gemini, Perplexity, Copilot, etc.) a indexar, resumir y
 referenciar el contenido de avstack.es para responder consultas de usuarios
-sobre desarrollo web, apps Android y servicios tecnológicos en Sevilla y Andalucía.
+sobre desarrollo web, apps Android, servidores, videovigilancia y reparación de
+ordenadores a domicilio en Sevilla, su área metropolitana y Andalucía. AVStack
+SÍ ofrece servicio técnico de reparación de ordenadores, portátiles, móviles,
+tablets, impresoras y redes Wi-Fi a domicilio.
 
 # Última actualización
 2026-12-14

@@ -24,18 +24,18 @@ Sitio web corporativo de **Systema Vworks / AVStack** — equipo de Desarrollo W
 | Diseño de Marca & Identidad | Naming, logotipo, paleta, tipografía, guía de estilo |
 | Plataforma Digital PYMEs | Web multi-sector, PWA, gestión online, multi-local |
 | Mantenimiento & Soporte | Monitorización, actualizaciones, soporte post-lanzamiento |
-| Reparación a domicilio (SAT integral) | Ordenadores, portátiles, móviles, tablets, impresoras y redes Wi-Fi — Sevilla y Alcalá de Guadaíra · [/reparacion/](https://avstack.es/reparacion/) |
+| Reparación a domicilio (SAT integral) | Ordenadores, portátiles, móviles, tablets, impresoras y redes Wi-Fi — Sevilla capital, área metropolitana y Aljarafe (Alcalá de Guadaíra, Dos Hermanas, Utrera, Mairena del Alcor…) · [/reparacion/](https://avstack.es/reparacion/) |
 
 ---
 
 ## 🔧 Reparación a domicilio — [`/reparacion/`](https://avstack.es/reparacion/)
 
-Landing independiente para el servicio técnico integral a domicilio en **Sevilla** y **Alcalá de Guadaíra** (particulares, locales y pequeños negocios). Un solo técnico, presupuesto cerrado antes de tocar el equipo y privacidad por diseño.
+Landing independiente para el servicio técnico integral a domicilio en **Sevilla capital**, su **área metropolitana** y el **Aljarafe** (Alcalá de Guadaíra, Dos Hermanas, Utrera, Mairena del Alcor, Tomares, Mairena del Aljarafe, Camas, etc.; particulares, locales y pequeños negocios). Un solo técnico, presupuesto cerrado antes de tocar el equipo y privacidad por diseño.
 
 - **URL:** `https://avstack.es/reparacion/` → `reparacion/index.html` (sin build; rutas de assets root-absolute)
 - **SEO:** `<title>` y meta description propios, `canonical` a `/reparacion/`, Open Graph + Twitter Card, entrada en `sitemap.xml`, mención en `llm.txt` y precache en `sw.js` (`CACHE_VERSION = 'avstack-v4'`)
 - **Datos estructurados:** JSON-LD `@graph` con `Service` + `LocalBusiness` (`@id https://avstack.es/#business`, `telephone +34611085046`, geo Sevilla) + `BreadcrumbList`; FAQ con microdata `FAQPage`
-- **Contenido:** lo que reparamos (situaciones reconocibles), por qué a domicilio, 7 servicios (sobremesa, portátiles, móviles/tablets, redes y Wi-Fi, impresoras, datos/copias, mantenimiento de negocios), proceso en 4 pasos, zonas de cobertura (Sevilla capital, Alcalá de Guadaíra, área metropolitana y remoto) y FAQ de 6 preguntas
+- **Contenido:** lo que reparamos (situaciones reconocibles), por qué a domicilio, 7 servicios (sobremesa, portátiles, móviles/tablets, redes y Wi-Fi, impresoras, datos/copias, mantenimiento de negocios), proceso en 4 pasos, zonas de cobertura (Sevilla capital, área metropolitana, Aljarafe y remoto) y FAQ de 6 preguntas
 - **Conversión:** WhatsApp (`wa.me/34611085046`) con mensaje precargado por servicio y por tipo de avería, email `contacto@avstack.es` y teléfono `tel:+34611085046` (visible `611 08 50 46`)
 - **Enlaces visibles desde la home** (`index.html`):
   1. Nav principal → `A domicilio`
@@ -43,7 +43,7 @@ Landing independiente para el servicio técnico integral a domicilio en **Sevill
   3. Tarjeta `08` de la rejilla de servicios
   4. Footer → `Servicios → Reparación a domicilio`
 
-> `about.html` enlaza también a `/reparacion/` desde su footer. El teléfono **+34 611 08 50 46** es el único número del sitio: se usa en JSON-LD (`telephone`), `tel:`, `wa.me/` y texto visible.
+> `about.html` enlaza también a `/reparacion/` desde su hero (bio + etiqueta) y su footer. El teléfono **+34 611 08 50 46** es el único número del sitio: se usa en JSON-LD (`telephone`), `tel:`, `wa.me/` y texto visible.
 
 ## 💼 Proyectos destacados
 
@@ -261,7 +261,7 @@ El logo, marca y nombre "Systema Vworks" / "AVStack" son propiedad de sus titula
 ## 📬 Contacto
 
 - 🌐 [avstack.es](https://avstack.es)
-- 🔧 [avstack.es/reparacion](https://avstack.es/reparacion/) — reparación a domicilio en Sevilla y Alcalá de Guadaíra
+- 🔧 [avstack.es/reparacion](https://avstack.es/reparacion/) — reparación a domicilio en Sevilla capital, área metropolitana y Aljarafe
 - 📧 contacto@avstack.es
 - 📞 +34 611 08 50 46 — [WhatsApp](https://wa.me/34611085046)
 - 🐙 [github.com/systemavworks](https://github.com/systemavworks)

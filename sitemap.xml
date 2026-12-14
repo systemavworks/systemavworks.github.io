@@ -6,32 +6,32 @@
   xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9
     http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">
 
-  <!-- Página principal -->
+  <!-- Página principal: desarrollo web, Android, servidores, videovigilancia y reparación a domicilio en Sevilla y área metropolitana -->
   <url>
     <loc>https://avstack.es/</loc>
-    <lastmod>2026-10-12</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
     <image:image>
       <image:loc>https://avstack.es/og-image.jpg</image:loc>
-      <image:title>AVStack — Servidores, videovigilancia y desarrollo en Sevilla</image:title>
-      <image:caption>Instalación, configuración, puesta en marcha y mantenimiento de servidores NAS y videovigilancia IP en Sevilla para locales, oficinas y naves industriales. Infraestructura propia, sin nube ni bases de datos de terceros.</image:caption>
+      <image:title>AVStack — Servidores, videovigilancia, web, Android y reparación a domicilio en Sevilla</image:title>
+      <image:caption>Instalación, configuración, puesta en marcha y mantenimiento de servidores NAS y videovigilancia IP en Sevilla capital, área metropolitana y Aljarafe (Alcalá de Guadaíra, Dos Hermanas, Utrera…), junto a desarrollo web y Android y reparación de ordenadores y móviles a domicilio. Infraestructura propia, sin nube ni bases de datos de terceros.</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://avstack.es/assets/logo-original.png</image:loc>
-      <image:title>Logo AVStack — Servidores y videovigilancia en Sevilla</image:title>
+      <image:title>Logo AVStack — Servidores, videovigilancia y reparación a domicilio en Sevilla</image:title>
     </image:image>
   </url>
 
   <!-- Sobre mí -->
   <url>
     <loc>https://avstack.es/about</loc>
-    <lastmod>2026-03-14</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.7</priority>
   </url>
 
-  <!-- Reparación a domicilio -->
+  <!-- Reparación a domicilio: Sevilla capital, área metropolitana y Aljarafe -->
   <url>
     <loc>https://avstack.es/reparacion/</loc>
     <lastmod>2026-12-14</lastmod>
@@ -39,7 +39,8 @@
     <priority>0.9</priority>
     <image:image>
       <image:loc>https://avstack.es/assets/logo-original.png</image:loc>
-      <image:title>AVStack — Reparación de ordenadores, móviles y portátiles a domicilio en Sevilla</image:title>
+      <image:title>AVStack — Reparación de ordenadores, móviles y portátiles a domicilio en Sevilla y área metropolitana</image:title>
+      <image:caption>Servicio técnico a domicilio en Sevilla capital, área metropolitana y Aljarafe (Alcalá de Guadaíra, Dos Hermanas, Utrera, Mairena del Alcor…): ordenadores, portátiles, móviles, tablets, impresoras y redes Wi-Fi. Presupuesto cerrado antes de intervenir.</image:caption>
     </image:image>
   </url>
 
