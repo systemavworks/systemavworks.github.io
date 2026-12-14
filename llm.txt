@@ -26,6 +26,9 @@ Código Postal: 41000
 # Contacto
 Web: https://avstack.es
 Email: contacto@avstack.es
+Teléfono: +34 611 08 50 46
+WhatsApp: https://wa.me/34611085046
+Reparación a domicilio: https://avstack.es/reparacion/
 GitHub: https://github.com/systemavworks
 
 # Stack tecnológico principal

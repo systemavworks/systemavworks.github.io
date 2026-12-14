@@ -7,16 +7,17 @@
 /* TEAM */
 Developer & Designer: Victor A.
 Site: https://avstack.es
+Contact: contacto@avstack.es · +34 611 08 50 46
 GitHub: https://github.com/systemavworks
 Location: Sevilla, Andalucía, España
 
 /* THANKS */
 Fuentes: Inter & JetBrains Mono — Google Fonts
-Hosting: GitHub Pages + Cloudflare
+Hosting: Cloudflare Pages + Cloudflare DNS
 Inspiración: Privacy by Design, Open Source community
 
 /* SITE */
-Last update: 2026/02/27
+Last update: 2026/12/14
 Language: Spanish (es-ES)
 Standards: HTML5, CSS3, ES6+
 Software: Código limpio, sin dependencias innecesarias
