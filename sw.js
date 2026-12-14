@@ -3,7 +3,7 @@
 // Estrategia: Cache-First para assets, Network-First para HTML
 // =====================================================
 
-const CACHE_VERSION = 'avstack-v4';
+const CACHE_VERSION = 'avstack-v5';
 const STATIC_CACHE = `${CACHE_VERSION}-static`;
 const DYNAMIC_CACHE = `${CACHE_VERSION}-dynamic`;
 
@@ -14,6 +14,9 @@ const PRECACHE_URLS = [
   '/css/styles.css',
   '/js/main.js',
   '/manifest.json',
+  '/assets/logo-header.webp',
+  '/assets/logo-watermark.webp',
+  '/assets/apple-touch-icon.png',
   '/assets/icon-192.png',
   '/assets/icon-512.png',
   '/404.html'

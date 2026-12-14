@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 
   <!-- SEO Meta Tags -->
-  <title>Sobre mí · AVStack | Desarrollador Fullstack & Seguridad</title>
-  <meta name="description" content="Desarrollador fullstack y especialista en ciberseguridad con base en Sevilla. Apps Android, webs, servidores y videovigilancia, y reparación a domicilio en Sevilla y área metropolitana. ISO 27001 (TÜV SÜD), BSCP y OSWE."/>
+  <title>Sobre mí · AVStack | Fullstack y seguridad en Sevilla</title>
+  <meta name="description" content="Desarrollador fullstack y ciberseguridad en Sevilla. Apps Android, webs, servidores, videovigilancia y reparación a domicilio. ISO 27001, BSCP y OSWE."/>
   <meta name="keywords" content="Desarrollador fullstack Sevilla, fullstack developer Andalucía, Android developer Kotlin Sevilla, cybersecurity developer Spain, ISO 27001 Lead Implementer TÜV SÜD, BSCP Burp Suite Certified Practitioner, OSWE Offensive Security Web Expert, auditoría ISO 27001 Sevilla, instalación de servidores Sevilla, videovigilancia IP Sevilla, reparación de ordenadores a domicilio Sevilla, servicio técnico a domicilio área metropolitana Sevilla, AVStack sobre nosotros"/>
   <meta name="author" content="AVStack"/>
   <meta name="robots" content="index, follow"/>
@@ -20,28 +20,34 @@
   <!-- Open Graph / Social -->
   <meta property="og:type" content="profile"/>
   <meta property="og:url" content="https://avstack.es/about"/>
-  <meta property="og:title" content="Sobre mí · AVStack | Desarrollador Fullstack & Seguridad"/>
+  <meta property="og:title" content="Sobre mí · AVStack | Fullstack y seguridad en Sevilla"/>
   <meta property="og:site_name" content="AVStack"/>
   <meta property="og:description" content="Desarrollador fullstack y especialista en ciberseguridad con base en Sevilla. Apps Android, webs, servidores y videovigilancia, y reparación a domicilio en Sevilla y área metropolitana. ISO 27001 (TÜV SÜD), BSCP y OSWE."/>
   <meta property="og:image" content="https://avstack.es/og-image.jpg"/>
+  <meta property="og:image:type" content="image/jpeg"/>
+  <meta property="og:image:width" content="1200"/>
+  <meta property="og:image:height" content="630"/>
+  <meta property="og:image:alt" content="AVStack — Desarrollo web, apps Android, servidores, videovigilancia y reparación a domicilio en Sevilla"/>
   <meta property="og:locale" content="es_ES"/>
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image"/>
-  <meta name="twitter:title" content="Sobre mí · AVStack"/>
+  <meta name="twitter:title" content="Sobre mí · AVStack | Fullstack y seguridad en Sevilla"/>
   <meta name="twitter:description" content="Desarrollador fullstack y especialista en seguridad desde Sevilla. Apps Android, webs, servidores y videovigilancia, y reparación a domicilio en Sevilla y área metropolitana."/>
   <meta name="twitter:image" content="https://avstack.es/og-image.jpg"/>
+  <meta name="twitter:image:alt" content="AVStack — Desarrollo web, apps Android, servidores, videovigilancia y reparación a domicilio en Sevilla"/>
 
   <!-- PWA -->
   <link rel="manifest" href="/manifest.json"/>
   <!-- Favicons -->
-  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon.png"/>
-  <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon.png"/>
-  <link rel="apple-touch-icon" href="/assets/favicon.png"/>
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png"/>
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png"/>
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png"/>
   <link rel="author" href="/humans.txt"/>
+  <link rel="alternate" type="text/plain" title="LLM info" href="/llm.txt"/>
 
   <!-- Preload crítico -->
-  <link rel="preload" href="/css/styles.css?v=2.0.0" as="style"/>
+  <link rel="preload" href="/css/styles.css?v=2.4.0" as="style"/>
   <link rel="preload" href="/js/main.js?v=1.0.0" as="script"/>
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
@@ -49,16 +55,18 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
 
   <!-- Styles -->
-  <link rel="stylesheet" href="/css/styles.css?v=2.0.0"/>
+  <link rel="stylesheet" href="/css/styles.css?v=2.4.0"/>
 
   <!-- Schema.org: Organization -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "Organization",
+    "@id": "https://avstack.es/#business",
     "name": "AVStack",
     "description": "Fullstack Developer & Security Engineer · ISO 27001 Lead Implementer",
-    "url": "https://avstack.es/about",
+    "url": "https://avstack.es",
+    "logo": "https://avstack.es/assets/logo-original.png",
     "email": "contacto@avstack.es",
     "telephone": "+34611085046",
     "address": {
@@ -740,14 +748,14 @@
 
   <!-- Watermark fondo -->
   <div class="bg-watermark" aria-hidden="true">
-    <img src="/assets/logo-original.png" alt=""/>
+    <img src="/assets/logo-watermark.webp" alt="" width="512" height="512" decoding="async" fetchpriority="low"/>
   </div>
 
   <!-- ===== HEADER ===== -->
   <header class="header">
     <div class="container header__inner">
       <a href="/" class="logo" aria-label="AVStack Home">
-        <img src="/assets/logo-original.png" class="logo__img" alt="AVStack" width="52" height="52"/>
+        <img src="/assets/logo-header.webp" class="logo__img" alt="AVStack" width="52" height="52"/>
         <span class="logo__name">AVStack</span>
       </a>
       <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
@@ -1051,38 +1059,35 @@
                 <span class="card__link">guardianos.es/audit →</span>
               </a>
 
-              <a href="https://github.com/systemavworks/komanda" target="_blank" rel="noopener" class="card" style="text-decoration:none; padding:1.5rem;">
+              <div class="card" style="padding:1.5rem;">
                 <div class="project__meta" style="margin-bottom:0.75rem;">
                   <span class="project__tag">Open Source</span>
                   <span class="project__tag">Automatización</span>
                   <span class="project__tag">Self-hosted</span>
                 </div>
                 <div class="card__title" style="margin-bottom:0.5rem;">Komanda</div>
-                <p class="card__desc">Centro de mando para operaciones de TI: automatización de tareas, monitorización y control de la infraestructura desde un único panel. Desarrollo activo, código disponible en GitHub.</p>
-                <span class="card__link">github.com/systemavworks/komanda →</span>
-              </a>
+                <p class="card__desc">Centro de mando para operaciones de TI: automatización de tareas, monitorización y control de la infraestructura desde un único panel. Desarrollo activo; código disponible bajo petición.</p>
+              </div>
 
-              <a href="https://github.com/systemavworks/billka" target="_blank" rel="noopener" class="card" style="text-decoration:none; padding:1.5rem;">
+              <div class="card" style="padding:1.5rem;">
                 <div class="project__meta" style="margin-bottom:0.75rem;">
                   <span class="project__tag">Open Source</span>
                   <span class="project__tag">Facturación</span>
                   <span class="project__tag">Backend</span>
                 </div>
                 <div class="card__title" style="margin-bottom:0.5rem;">Billka</div>
-                <p class="card__desc">Facturación y gestión administrativa para autónomos y pymes: emisión de facturas, control de clientes y exportación contable sin dependencias de terceros. Desarrollo activo en GitHub.</p>
-                <span class="card__link">github.com/systemavworks/billka →</span>
-              </a>
+                <p class="card__desc">Facturación y gestión administrativa para autónomos y pymes: emisión de facturas, control de clientes y exportación contable sin dependencias de terceros. Desarrollo activo.</p>
+              </div>
 
-              <a href="https://github.com/systemavworks/nulis_vestigiis" target="_blank" rel="noopener" class="card" style="text-decoration:none; padding:1.5rem;">
+              <div class="card" style="padding:1.5rem;">
                 <div class="project__meta" style="margin-bottom:0.75rem;">
                   <span class="project__tag">Open Source</span>
                   <span class="project__tag">Privacidad</span>
                   <span class="project__tag">Seguridad</span>
                 </div>
                 <div class="card__title" style="margin-bottom:0.5rem;">Nulis_Vestigiis</div>
-                <p class="card__desc">Nulis Vestigiis («sin dejar huella»): utilidad de privacidad centrada en eliminar el rastro digital y reducir la huella que dejan sistemas y aplicaciones. Desarrollo activo en GitHub.</p>
-                <span class="card__link">github.com/systemavworks/nulis_vestigiis →</span>
-              </a>
+                <p class="card__desc">Nulis Vestigiis («sin dejar huella»): utilidad de privacidad centrada en eliminar el rastro digital y reducir la huella que dejan sistemas y aplicaciones. Desarrollo activo.</p>
+              </div>
 
               <a href="https://guardianos.es" target="_blank" rel="noopener" class="card" style="text-decoration:none; padding:1.5rem;">
                 <div class="project__meta" style="margin-bottom:0.75rem;">
@@ -1104,15 +1109,14 @@
                 <span class="card__link">zebu.es →</span>
               </a>
 
-              <a href="https://andaluzzia.es" target="_blank" rel="noopener" class="card" style="text-decoration:none; padding:1.5rem;">
+              <div class="card" style="padding:1.5rem;">
                 <div class="project__meta" style="margin-bottom:0.75rem;">
                   <span class="project__tag">Web</span>
                   <span class="project__tag">Turismo</span>
                 </div>
                 <div class="card__title" style="margin-bottom:0.5rem;">Andaluzzia</div>
                 <p class="card__desc">Portal turístico andaluz. CMS personalizado, contenido editorial y optimización para búsquedas locales.</p>
-                <span class="card__link">andaluzzia.es →</span>
-              </a>
+              </div>
               
               <a href="https://brasao.pt/pt/" target="_blank" rel="noopener" class="card" style="text-decoration:none; padding:1.5rem;">
                 <div class="project__meta" style="margin-bottom:0.75rem;">
@@ -1274,18 +1278,12 @@
             <span class="portfolio__year">2026</span>
           </div>
           <div class="portfolio__card-body">
-            <p class="portfolio__desc">Centro de mando self-hosted para operaciones de TI: automatización de tareas, monitorización y control de la infraestructura desde un único panel. Desarrollo activo y código disponible en GitHub.</p>
+            <p class="portfolio__desc">Centro de mando self-hosted para operaciones de TI: automatización de tareas, monitorización y control de la infraestructura desde un único panel. Desarrollo activo; código disponible bajo petición.</p>
             <div class="portfolio__tech">
               <span class="portfolio__tech-tag">Open Source</span>
               <span class="portfolio__tech-tag">Automatización</span>
               <span class="portfolio__tech-tag">Self-hosted</span>
             </div>
-          </div>
-          <div class="portfolio__card-footer">
-            <a href="https://github.com/systemavworks/komanda" target="_blank" rel="noopener" class="portfolio__link">
-              Ver repositorio
-              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
-            </a>
           </div>
         </article>
 
@@ -1296,18 +1294,12 @@
             <span class="portfolio__year">2026</span>
           </div>
           <div class="portfolio__card-body">
-            <p class="portfolio__desc">Facturación y gestión administrativa para autónomos y pymes: emisión de facturas, control de clientes y exportación contable sin dependencias de terceros. Desarrollo activo en GitHub.</p>
+            <p class="portfolio__desc">Facturación y gestión administrativa para autónomos y pymes: emisión de facturas, control de clientes y exportación contable sin dependencias de terceros. Desarrollo activo.</p>
             <div class="portfolio__tech">
               <span class="portfolio__tech-tag">Open Source</span>
               <span class="portfolio__tech-tag">Facturación</span>
               <span class="portfolio__tech-tag">Backend</span>
             </div>
-          </div>
-          <div class="portfolio__card-footer">
-            <a href="https://github.com/systemavworks/billka" target="_blank" rel="noopener" class="portfolio__link">
-              Ver repositorio
-              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
-            </a>
           </div>
         </article>
 
@@ -1318,18 +1310,12 @@
             <span class="portfolio__year">2026</span>
           </div>
           <div class="portfolio__card-body">
-            <p class="portfolio__desc">Nulis Vestigiis («sin dejar huella»): utilidad de privacidad centrada en eliminar el rastro digital y reducir la huella que dejan sistemas y aplicaciones. Desarrollo activo en GitHub.</p>
+            <p class="portfolio__desc">Nulis Vestigiis («sin dejar huella»): utilidad de privacidad centrada en eliminar el rastro digital y reducir la huella que dejan sistemas y aplicaciones. Desarrollo activo.</p>
             <div class="portfolio__tech">
               <span class="portfolio__tech-tag">Open Source</span>
               <span class="portfolio__tech-tag">Privacidad</span>
               <span class="portfolio__tech-tag">Seguridad</span>
             </div>
-          </div>
-          <div class="portfolio__card-footer">
-            <a href="https://github.com/systemavworks/nulis_vestigiis" target="_blank" rel="noopener" class="portfolio__link">
-              Ver repositorio
-              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
-            </a>
           </div>
         </article>
 
@@ -1437,7 +1423,7 @@
       <div class="footer__top">
         <div class="footer__brand">
           <a href="/" class="logo" aria-label="AVStack Home">
-            <img src="/assets/logo-original.png" class="logo__img" alt="AVStack" width="52" height="52"/>
+            <img src="/assets/logo-header.webp" class="logo__img" alt="AVStack" width="52" height="52"/>
             <span class="logo__name">AVStack</span>
           </a>
           <p class="footer__tagline">Desarrollo Web & Android a medida. Sin rastreos, sin cookies de terceros, tu proyecto 100% tuyo.</p>

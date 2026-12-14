@@ -1,7 +1,7 @@
 {
-  "name": "AVStack - Equipo de Desarrollo Fullstack",
+  "name": "AVStack — Desarrollo web, Android y reparación a domicilio en Sevilla",
   "short_name": "AVStack",
-  "description": "Desarrollo Web & Android a medida. Sitios corporativos, apps nativas y PWAs. Desde Sevilla.",
+  "description": "Desarrollo web y apps Android, servidores, videovigilancia y reparación de ordenadores y móviles a domicilio en Sevilla, área metropolitana y Aljarafe.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
@@ -13,12 +13,12 @@
   "categories": ["business", "productivity"],
   "icons": [
     {
-      "src": "/assets/favicon.png",
+      "src": "/assets/favicon-16.png",
       "sizes": "16x16",
       "type": "image/png"
     },
     {
-      "src": "/assets/favicon.png",
+      "src": "/assets/favicon-32.png",
       "sizes": "32x32",
       "type": "image/png"
     },
@@ -65,10 +65,10 @@
   ],
   "screenshots": [
     {
-      "src": "/og-image.png",
+      "src": "/og-image.jpg",
       "sizes": "1200x630",
-      "type": "image/png",
-      "label": "AVStack - Pantalla principal"
+      "type": "image/jpeg",
+      "label": "AVStack — Desarrollo web, Android y reparación a domicilio en Sevilla"
     }
   ]
 }

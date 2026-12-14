@@ -17,23 +17,39 @@
   # Content Security Policy
   Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'
 
-  # Cache control para HTML (sin caché agresiva)
-  Cache-Control: no-cache, no-store, must-revalidate
+# HTML: siempre revalidar (sin no-store, que bloquea bfcache y CDN)
+/
+  Cache-Control: public, max-age=0, must-revalidate
 
-/*.css
+/about
+  Cache-Control: public, max-age=0, must-revalidate
+
+/reparacion/
+  Cache-Control: public, max-age=0, must-revalidate
+
+/*.html
+  Cache-Control: public, max-age=0, must-revalidate
+
+# CSS y JS versionados: caché larga e inmutable
+/css/*
   Cache-Control: public, max-age=31536000, immutable
 
-/*.js
+/js/*
   Cache-Control: public, max-age=31536000, immutable
 
+# Imágenes e iconos
 /assets/*
   Cache-Control: public, max-age=31536000, immutable
 
-/*.png
-  Cache-Control: public, max-age=31536000, immutable
+/og-image.jpg
+  Cache-Control: public, max-age=86400
+
+/favicon.ico
+  Cache-Control: public, max-age=86400
 
 /manifest.json
   Cache-Control: public, max-age=3600
 
+# Service worker: sin caché agresiva para detectar actualizaciones
 /sw.js
-  Cache-Control: no-cache, no-store, must-revalidate
+  Cache-Control: public, max-age=0, must-revalidate
