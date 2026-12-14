@@ -4,6 +4,7 @@
 [![Cloudflare Pages](https://img.shields.io/badge/Hosted-Cloudflare_Pages-F38020?style=flat-square&logo=cloudflare&logoColor=white)](https://avstack.es)
 [![License](https://img.shields.io/badge/License-Apache_2.0-06b6d4?style=flat-square)](LICENSE)
 [![PWA](https://img.shields.io/badge/PWA-Ready-10b981?style=flat-square)](https://avstack.es/manifest.json)
+[![SAT a domicilio](https://img.shields.io/badge/SAT-Reparaci%C3%B3n%20a%20domicilio-8b5cf6?style=flat-square)](https://avstack.es/reparacion/)
 [![Performance](https://img.shields.io/badge/Assets-Optimizados-10b981?style=flat-square)](#-assets--rendimiento)
 
 Sitio web corporativo de **Systema Vworks / AVStack** — equipo de Desarrollo Web Fullstack y Android con sede en Andalucía, España. Construido con HTML, CSS y JavaScript puro. Sin frameworks. Sin tracking. Privacidad por diseño.
@@ -24,6 +25,25 @@ Sitio web corporativo de **Systema Vworks / AVStack** — equipo de Desarrollo W
 | Plataforma Digital PYMEs | Web multi-sector, PWA, gestión online, multi-local |
 | Mantenimiento & Soporte | Monitorización, actualizaciones, soporte post-lanzamiento |
 | Reparación a domicilio (SAT integral) | Ordenadores, portátiles, móviles, tablets, impresoras y redes Wi-Fi — Sevilla y Alcalá de Guadaíra · [/reparacion/](https://avstack.es/reparacion/) |
+
+---
+
+## 🔧 Reparación a domicilio — [`/reparacion/`](https://avstack.es/reparacion/)
+
+Landing independiente para el servicio técnico integral a domicilio en **Sevilla** y **Alcalá de Guadaíra** (particulares, locales y pequeños negocios). Un solo técnico (Víctor), presupuesto cerrado antes de tocar el equipo y privacidad por diseño.
+
+- **URL:** `https://avstack.es/reparacion/` → `reparacion/index.html` (sin build; rutas de assets root-absolute)
+- **SEO:** `<title>` y meta description propios, `canonical` a `/reparacion/`, Open Graph + Twitter Card, entrada en `sitemap.xml`, mención en `llm.txt` y precache en `sw.js` (`CACHE_VERSION = 'avstack-v4'`)
+- **Datos estructurados:** JSON-LD `@graph` con `Service` + `LocalBusiness` (`@id https://avstack.es/#business`, `telephone +34611085046`, geo Sevilla) + `BreadcrumbList`; FAQ con microdata `FAQPage`
+- **Contenido:** lo que reparamos (situaciones reconocibles), por qué a domicilio, 7 servicios (sobremesa, portátiles, móviles/tablets, redes y Wi-Fi, impresoras, datos/copias, mantenimiento de negocios), proceso en 4 pasos, zonas de cobertura (Sevilla capital, Alcalá de Guadaíra, área metropolitana y remoto) y FAQ de 6 preguntas
+- **Conversión:** WhatsApp (`wa.me/34611085046`) con mensaje precargado por servicio y por tipo de avería, email `contacto@avstack.es` y teléfono `tel:+34611085046` (visible `611 08 50 46`)
+- **Enlaces visibles desde la home** (`index.html`):
+  1. Nav principal → `A domicilio`
+  2. Hero → botón `🛠️ Reparación a domicilio`
+  3. Tarjeta `08` de la rejilla de servicios
+  4. Footer → `Servicios → Reparación a domicilio`
+
+> `about.html` enlaza también a `/reparacion/` desde su footer. El teléfono **+34 611 08 50 46** es el único número del sitio: se usa en JSON-LD (`telephone`), `tel:`, `wa.me/` y texto visible.
 
 ## 💼 Proyectos destacados
 
@@ -78,34 +98,44 @@ Creación de identidad visual desde cero: naming, logotipo, paleta de color, tip
 
 
 
+## 📁 Estructura del proyecto
+
 ```
 systemavworks.github.io/
-├── index.html              # Página principal
+├── index.html                   # Página principal (servicios, servidores, precios, stack, proyectos, FAQ, contacto)
+├── about.html                   # Sobre mí / CV técnico
 ├── reparacion/
-│   └── index.html          # Landing SEO — servicio técnico a domicilio (avstack.es/reparacion/)
-├── 404.html                # Página de error personalizada
-├── manifest.json           # PWA manifest
-├── sw.js                   # Service Worker (cache-first + network-first)
-├── robots.txt              # SEO + bloqueo bots IA
-├── sitemap.xml             # Mapa del sitio
-├── CNAME                   # Dominio personalizado → avstack.es
-├── _headers                # HTTP Security Headers (Cloudflare Pages)
-├── _redirects              # Redirecciones de rutas (Pages ignora hosts absolutos)
-├── humans.txt              # humanstxt.org
+│   └── index.html               # Landing SEO — servicio técnico a domicilio (avstack.es/reparacion/)
+├── 404.html                     # Página de error personalizada
+├── manifest.json                # PWA manifest
+├── sw.js                        # Service Worker (cache-first + network-first) — avstack-v4
+├── robots.txt                   # SEO + bloqueo bots IA
+├── sitemap.xml                  # Mapa del sitio: / · /about · /reparacion/
+├── llm.txt                      # Info para agentes IA (llmstxt.org)
+├── humans.txt                   # humanstxt.org
+├── CNAME                        # Dominio personalizado → avstack.es
+├── _headers                     # HTTP Security Headers (Cloudflare Pages)
+├── _redirects                   # Redirecciones de rutas (Pages ignora hosts absolutos)
+├── og-image.jpg                 # Open Graph 1200x630
+├── googlef29856329764927f.html  # Verificación Google Search Console
+├── .nojekyll                    # Evita el procesado Jekyll (compatibilidad GitHub Pages)
 ├── .well-known/
-│   └── security.txt        # RFC 9116 — contacto de seguridad
+│   └── security.txt             # RFC 9116 — contacto de seguridad
+├── .github/workflows/
+│   └── deploy.yml               # Workflow CI
 ├── assets/
-│   ├── logo-original.png   # Logo AV Works System — 242 KB / 500×500px (optimizado)
-│   ├── logo-avstack.png    # Logo transparente (iconos, PWA) — 166 KB / 400×400px (optimizado)
-│   ├── icon-192.png        # PWA icon 192x192
-│   ├── icon-512.png        # PWA icon 512x512
+│   ├── logo-original.png        # Logo AV Works System — 242 KB / 500×500px (optimizado)
+│   ├── logo-avstack.png         # Logo transparente (iconos, PWA) — 166 KB / 400×400px (optimizado)
+│   ├── icon-192.png             # PWA icon 192x192
+│   ├── icon-512.png             # PWA icon 512x512
+│   ├── favicon.png              # Favicon principal (usado en <head>)
 │   ├── favicon-16.png
 │   ├── favicon-32.png
-│   └── og-image.png        # Open Graph 1200x630
+│   └── *_orig_backup.png        # Backups de los originales (optimizados con Pillow)
 ├── css/
-│   └── styles.css          # Estilos (vanilla CSS, variables, dark theme)
+│   └── styles.css               # Estilos (vanilla CSS, variables, dark theme)
 ├── js/
-│   └── main.js             # JS puro — scroll, animaciones, PWA register
+│   └── main.js                  # JS puro — scroll, animaciones, PWA register
 └── legal/
     ├── aviso-legal.html
     ├── privacidad.html
@@ -173,6 +203,19 @@ En **Cloudflare → avstack.es → Rules → Redirect Rules → Create rule**:
 >
 > Alternativa si no quieres reglas: añadir el subdominio como custom domain del proyecto Pages (sirve la misma web con 200; el `canonical` de `/reparacion/` apunta a `avstack.es/reparacion/`, así que Google consolida, pero el 301 es más limpio).
 
+### Configuración recomendada de la zona (Cloudflare)
+
+| Ajuste | Valor actual | Recomendado |
+|---|---|---|
+| Minimum TLS Version (SSL/TLS → Edge Certificates) | 1.0 | **1.2** |
+| Always Use HTTPS | Off | **On** |
+| Redirect `www → apex` | — (hoy `www.avstack.es` responde 200) | Redirect Rule 301: `www.avstack.es` → `https://avstack.es${uri.path}` |
+| Redirect `sat.` / `repara.` → `/reparacion/` | — | Redirect Rule 301 (ver arriba) |
+| SSL/TLS mode | Full | Full (strict) si el origen lo permite |
+| HSTS en el borde | Off | Opcional: ya se emite vía `_headers` en las respuestas de Pages |
+
+> Cloudflare Pages sirve `/reparacion/` como 200, redirige `/reparacion` (sin barra) con `308 → /reparacion/` y `/about.html` con `308 → /about`. El `service worker` precachea `/reparacion/` para uso offline.
+
 ---
 
 ## 🛠️ Stack técnico
@@ -191,12 +234,16 @@ En **Cloudflare → avstack.es → Rules → Redirect Rules → Create rule**:
 Headers HTTP configurados vía `_headers`:
 
 ```
-Content-Security-Policy: default-src 'self'; ...
+Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; ...
 X-Frame-Options: DENY
 X-Content-Type-Options: nosniff
-Strict-Transport-Security: max-age=31536000; includeSubDomains
-Permissions-Policy: camera=(), microphone=(), geolocation=()
+Referrer-Policy: strict-origin-when-cross-origin
+Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
+Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
+Access-Control-Allow-Origin: https://avstack.es
 ```
+
+Cabeceras verificadas en producción (`curl -sI https://avstack.es/`): CSP, HSTS, `X-Frame-Options`, `Permissions-Policy`, `Referrer-Policy` y `Cache-Control` se sirven desde `_headers` de Cloudflare Pages.
 
 Contacto de seguridad: `contacto@avstack.es` | [security.txt](/.well-known/security.txt)
 
@@ -214,7 +261,9 @@ El logo, marca y nombre "Systema Vworks" / "AVStack" son propiedad de sus titula
 ## 📬 Contacto
 
 - 🌐 [avstack.es](https://avstack.es)
+- 🔧 [avstack.es/reparacion](https://avstack.es/reparacion/) — reparación a domicilio en Sevilla y Alcalá de Guadaíra
 - 📧 contacto@avstack.es
+- 📞 +34 611 08 50 46 — [WhatsApp](https://wa.me/34611085046)
 - 🐙 [github.com/systemavworks](https://github.com/systemavworks)
 - 🛡️ [guardianos.es](https://guardianos.es) — GuardianOS Shield (proyecto open source)
 
