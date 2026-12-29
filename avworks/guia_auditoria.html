@@ -1,0 +1,238 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checklist de auditoría — 50 comprobaciones (AvWorks System)</title><style>
+:root{--bg:#0b1220;--card:#111827;--line:#243044;--text:#e6edf3;--muted:#94a3b8;--accent:#38bdf8}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:radial-gradient(1200px 600px at 10% -10%,#1e3a8a33,transparent),var(--bg);color:var(--text);line-height:1.55;padding-bottom:30px}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+code{background:#1e293b;padding:1px 6px;border-radius:6px;font-size:.92em}
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+.hero{background:linear-gradient(135deg,#0ea5e9,#6366f1 55%,#a855f7);border-radius:0 0 22px 22px;padding:22px 0 20px}
+.hero-flex{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.logo{width:84px;height:84px;border-radius:18px;border:2px solid rgba(255,255,255,.55);box-shadow:0 10px 24px rgba(2,6,23,.4);flex:0 0 auto;background:#0b1220}
+.hero h1{margin:0 0 4px;font-size:clamp(26px,4vw,38px)}
+.hero p{margin:0;opacity:.95;max-width:86ch}
+.pills{margin-top:10px;display:flex;gap:8px;flex-wrap:wrap}
+.pill{display:inline-block;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);padding:4px 10px;border-radius:999px;font-size:12.5px;font-weight:700}
+.nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.nav a{color:#fff;background:rgba(11,18,32,.35);border:1px solid rgba(255,255,255,.35);padding:6px 11px;border-radius:999px;font-size:13.5px;font-weight:600}
+.nav a:hover{background:rgba(11,18,32,.65);text-decoration:none}
+.toolbar{position:sticky;top:0;z-index:5;background:#0b1220f2;border-bottom:1px solid var(--line);padding:8px 0;margin-bottom:10px}
+.toolbar .inner{max-width:1180px;margin:0 auto;padding:0 18px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.fbtn{background:#1e293b;color:var(--text);border:1px solid var(--line);padding:5px 11px;border-radius:999px;font-weight:600;cursor:pointer;font-size:12.5px}
+.fbtn.active{background:#0ea5e9;color:#06121f;border-color:#0ea5e9}
+.search{background:#0f1a2c;border:1px solid var(--line);border-radius:999px;padding:7px 13px;color:var(--text);min-width:200px;flex:1;max-width:300px}
+.count{color:var(--muted);font-size:13px}
+main{padding-top:18px}
+section{margin:0 0 30px;scroll-margin-top:80px}
+h2{font-size:clamp(21px,2.4vw,28px);margin:0 0 4px}
+.intro{color:var(--muted);margin:0 0 8px;max-width:90ch}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-top:10px}
+.card.warn{border-left:4px solid #f59e0b}
+table{width:100%;border-collapse:collapse;font-size:13.4px;background:var(--card);border:1px solid var(--line);margin:10px 0}
+th,td{padding:7px 8px;text-align:left;border-bottom:1px solid #1f2a3d;vertical-align:top}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.03em;color:#94a3b8}
+.table-wrap{overflow-x:auto}
+ul,ol{margin:8px 0;padding-left:22px;color:#cbd5e1}
+li{margin:3px 0}
+.badge{display:inline-block;padding:1px 8px;border-radius:999px;font-size:11.5px;font-weight:700;white-space:nowrap}
+.b-ok{background:#14532d;color:#bbf7d0;border:1px solid #22c55e}
+.b-light{background:#78350f;color:#fde68a;border:1px solid #f59e0b}
+.b-no{background:#3f1d2e;color:#fecdd3;border:1px solid #fb7185}
+.legend{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0}
+.chip{display:inline-block;background:#1e293b;border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:12.5px}
+footer{border-top:1px solid var(--line);margin-top:26px;padding-top:14px;color:var(--muted);font-size:13px}
+.hidden{display:none!important}
+@media print{.toolbar,.nav{display:none}body{background:#fff;color:#111}.hero{background:#fff;color:#111}.card,table{background:#fff;color:#111;border-color:#bbb}.badge{border-color:#666;color:#111;background:#fff}}
+</style></head><body>
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-flex">
+      <img class="logo" src="logo_avworks_docencia.jpeg" alt="Logo AvWorks System" width="84" height="84">
+      <div>
+        <h1>Checklist de auditoría — 50 comprobaciones</h1>
+        <p>La lista de trabajo del pentester, cruzada con lo que se practica <strong>hoy</strong> en AvWorks: cada check con su <strong>observable/PoC</strong>, el <strong>lab o target</strong> donde se prueba y su <strong>estado</strong>.</p>
+        <div class="pills"><span class="pill">5 bloques · 50 checks</span><span class="pill">✅ 24 · 🟡 13 · ⛔ 13</span><span class="pill">Actualizada 2026-12-25</span><span class="pill">Solo laboratorio local · RoCE</span></div>
+      </div>
+    </div>
+    <nav class="nav" aria-label="Secciones">
+      <a href="#b1">[1] Recon</a><a href="#b2">[2] Auth</a><a href="#b3">[3] APIs</a><a href="#b4">[4] Inyecciones</a><a href="#b5">[5] AD e IA</a><a href="#uso">Cómo usarla</a><a href="#propina">Propina</a>
+    </nav>
+  </div>
+</header>
+<div class="toolbar">
+  <div class="inner">
+    <button class="fbtn active" data-block-filter="all" aria-pressed="true">Todos (50)</button>
+    <button class="fbtn" data-block-filter="b1" aria-pressed="false">[1] Recon</button>
+    <button class="fbtn" data-block-filter="b2" aria-pressed="false">[2] Auth</button>
+    <button class="fbtn" data-block-filter="b3" aria-pressed="false">[3] APIs</button>
+    <button class="fbtn" data-block-filter="b4" aria-pressed="false">[4] Inyecciones</button>
+    <button class="fbtn" data-block-filter="b5" aria-pressed="false">[5] AD e IA</button>
+    <button class="fbtn active" data-estado-filter="all" aria-pressed="true">Todos los estados</button>
+    <button class="fbtn" data-estado-filter="ok" aria-pressed="false">✅</button>
+    <button class="fbtn" data-estado-filter="light" aria-pressed="false">🟡</button>
+    <button class="fbtn" data-estado-filter="no" aria-pressed="false">⛔</button>
+    <input class="search" id="q" type="search" placeholder="Buscar check, PoC o lab (ej. jwt, ssti, auth)" aria-label="Buscar">
+    <span class="count"><strong id="visible-count">50</strong> checks visibles</span>
+  </div>
+</div>
+<main class="wrap">
+<div class="card"><div class="legend">
+  <span class="badge b-ok">✅ Se practica hoy</span><span class="chip">target, lab o regla propia</span>
+  <span class="badge b-light">🟡 Simulable / analogía</span><span class="chip">con lo que ya hay en el lab</span>
+  <span class="badge b-no">⛔ Conceptual o hueco</span><span class="chip">falta componente o telemetría</span>
+</div></div>
+
+<section id="b1">
+<h2>[1] Reconocimiento y superficie expuesta</h2>
+<div class="table-wrap"><table><thead><tr><th>#</th><th>Comprobación</th><th>Cómo se verifica (PoC)</th><th>Dónde en AvWorks</th><th>Estado</th></tr></thead><tbody>
+<tr class="item" data-block="b1" data-estado="ok"><td>1</td><td><strong>Subdominios y registros DNS</strong></td><td><code>dig A/MX/TXT/CNAME</code> sobre dominio propio</td><td><code>reconnaissance/lab-02-dns-enumeracion</code>, <code>scripts/recon.py</code></td><td><span class="badge b-ok">✅</span></td></tr>
+<tr class="item" data-block="b1" data-estado="light"><td>2</td><td><strong>Staging / dev expuestos</strong></td><td>Compose, README y <code>docker_audit.sh</code></td><td><code>cloud/lab-01-seguridad-contenedores</code></td><td><span class="badge b-light">🟡</span></td></tr>
+<tr class="item" data-block="b1" data-estado="light"><td>3</td><td><strong>.git, .env y backups</strong></td><td><code>curl /robots.txt</code> anuncia <code>/.env</code>; escaneo de secretos</td><td><code>lab-04-supply-chain-sbom</code>, <code>docker_audit.sh</code></td><td><span class="badge b-light">🟡</span></td></tr>
+<tr class="item" data-block="b1" data-estado="ok"><td>4</td><td><strong>TLS y SAN</strong></td><td><code>openssl x509 -noout -text</code> → SAN, cadena, CRL</td><td><code>ifct0109/lab-01-pki-tls-vpn</code></td><td><span class="badge b-ok">✅</span></td></tr>
+<tr class="item" data-block="b1" data-estado="light"><td>5</td><td><strong>JS del frontend</strong></td><td>Fuente de <code>/xdom</code>; bundle real en Juice Shop</td><td><code>recon.py</code>; <code>localhost:3000</code></td><td><span class="badge b-light">🟡</span></td></tr>
+<tr class="item" data-block="b1" data-estado="ok"><td>6</td><td><strong>Tecnologías y versiones</strong></td><td><code>curl -sI</code>, <code>nmap -sV</code></td><td><code>recon.py</code>, <code>port_scan.py</code>, <code>metasploit_local.sh</code></td><td><span class="badge b-ok">✅</span></td></tr>
+<tr class="item" data-block="b1" data-estado="ok"><td>7</td><td><strong>Rutas ocultas y paneles</strong></td><td><code>robots.txt</code> → <code>/internal/</code>, <code>/api/v1/</code>, <code>/reset</code>, <code>/download</code>; <code>/admin</code></td><td><code>web/lab-07-autenticacion-credenciales</code></td><td><span class="badge b-ok">✅</span></td></tr>
+<tr class="item" data-block="b1" data-estado="light"><td>8</td><td><strong>Buckets públicos</strong></td><td>Checklist de permisos y exposición</td><td><code>cloud/lab-02-cloud-misconfiguracion</code></td><td><span class="badge b-light">🟡</span></td></tr>
+<tr class="item" data-block="b1" data-estado="ok"><td>9</td><td><strong>Cabeceras y CORS</strong></td><td><code>curl -i -H 'Origin: http://evil.lab' /cors-lab</code></td><td><code>web/lab-05-cors</code>, <code>recon.py</code></td><td><span class="badge b-ok">✅</span></td></tr>
+<tr class="item" data-block="b1" data-estado="ok"><td>10</td><td><strong>Puertos y servicios</strong></td><td><code>port_scan.py</code>, <code>nmap</code>; compose en <code>127.0.0.1</code></td><td><code>scanning/lab-01-nmap-descubrimiento</code></td><td><span class="badge b-ok">✅</span></td></tr>
+</tbody></table></div>
+</section>
+
+<section id="b2">
+<h2>[2] Autenticación, sesiones e identidad</h2>
+<div class="table-wrap"><table><thead><tr><th>#</th><th>Comprobación</th><th>Cómo se verifica (PoC)</th><th>Dónde en AvWorks</th><th>Estado</th></tr></thead><tbody>
+<tr class="item" data-block="b2" data-estado="ok"><td>1</td><td><strong>Fuerza bruta / rate limiting</strong></td><td>Bucle <code>curl -d 'username=admin&amp;password=X' /login</code> sin bloqueo</td><td><code>web/lab-07</code>, <code>purple_emulation.sh</code>, <code>lab-03-ddos</code></td><td><span class="badge b-ok">✅</span></td></tr>
+<tr class="item" data-block="b2" data-estado="ok"><td>2</td><td><strong>Enumeración de usuarios</strong></td><td><code>curl -d 'username=admin' /reset</code> vs <code>noexiste</code>: mensajes distintos</td><td>target (<code>/reset</code>, <code>/api/register</code>), <code>lab-07</code></td><td><span class="badge b-ok">✅</span></td></tr>
+<tr class="item" data-block="b2" data-estado="ok"><td>3</td><td><strong>Reset: flujo y tokens</strong></td><td><code>token=md5(usuario)[:8]</code>; <code>/reset/confirm</code> lo acepta varias veces y no caduca</td><td>target (<code>/reset</code>, <code>/reset/confirm</code>)</td><td><span class="badge b-ok">✅</span></td></tr>
+<tr class="item" data-block="b2" data-estado="ok"><td>4</td><td><strong>JWT: alg y firma</strong></td><td><code>POST /api/token</code> → forjar <code>alg:none</code> con <code>role=admin</code> → <code>/api/users</code></td><td>target (<code>/api/token</code>, <code>/api/me</code>, <code>/api/users</code>), <code>lab-17</code></td><td><span class="badge b-ok">✅</span></td></tr>
+<tr class="item" data-block="b2" data-estado="no"><td>5</td><td><strong>OAuth: redirect_uri / state</strong></td><td>Requiere IdP; análisis del flujo</td><td><code>ifct0109/lab-03-ad-ldap-sso</code> (diseño)</td><td><span class="badge b-no">⛔</span></td></tr>
+<tr class="item" data-block="b2" data-estado="light"><td>6</td><td><strong>Caducidad al cerrar sesión</strong></td><td>Reutilizar la cookie (la app no tiene logout)</td><td><code>lab-07</code></td><td><span class="badge b-light">🟡</span></td></tr>
+<tr class="item" data-block="b2" data-estado="light"><td>7</td><td><strong>Cookies: HttpOnly / Secure / SameSite</strong></td><td><code>curl -si -d 'username=admin&amp;password=avworks123' /login</code> → mirar <code>Set-Cookie</code></td><td><code>lab-07</code> (cookie de sesión Flask)</td><td><span class="badge b-light">🟡</span></td></tr>
+<tr class="item" data-block="b2" data-estado="no"><td>8</td><td><strong>Reutilizar código 2FA</strong></td><td>Sin MFA en el lab; señal T1621</td><td><code>docs/guia_ataques_senales_deteccion.md</code> (#6)</td><td><span class="badge b-no">⛔</span></td></tr>
+<tr class="item" data-block="b2" data-estado="light"><td>9</td><td><strong>Fijación de sesión / token en URL</strong></td><td>Reutilizar cookie previa: <code>session</code> no rota al autenticar</td><td><code>lab-07</code>, <code>lab-12</code> (T1539)</td><td><span class="badge b-light">🟡</span></td></tr>
+<tr class="item" data-block="b2" data-estado="no"><td>10</td><td><strong>Claves API en apps móviles</strong></td><td>Sin app móvil; analogía: secretos + decodificación</td><td><code>lab-04</code>, <code>lab-17</code></td><td><span class="badge b-no">⛔</span></td></tr>
+</tbody></table></div>
+</section>
+
+<section id="b3">
+<h2>[3] APIs y lógica de negocio</h2>
+<div class="table-wrap"><table><thead><tr><th>#</th><th>Comprobación</th><th>Cómo se verifica (PoC)</th><th>Dónde en AvWorks</th><th>Estado</th></tr></thead><tbody>
+<tr class="item" data-block="b3" data-estado="ok"><td>1</td><td><strong>BOLA / IDOR</strong></td><td><code>curl /user/1</code> sin login; <code>curl /api/orders</code> lista todos los pedidos</td><td><code>web/lab-03-idor</code>, target (<code>/api/orders</code>)</td><td><span class="badge b-ok">✅</span></td></tr>
+<tr class="item" data-block="b3" data-estado="ok"><td>2</td><td><strong>BFLA por rol</strong></td><td><code>/api/register</code> → <code>/admin</code>; token <code>role=user</code> → <code>/api/users</code> 403</td><td><code>lab-07</code>, target (<code>/api/users</code>)</td><td><span class="badge b-ok">✅</span></td></tr>
+<tr class="item" data-block="b3" data-estado="ok"><td>3</td><td><strong>Mass assignment</strong></td><td><code>POST /api/orders {"product_id":1,"user_id":1,"status":"paid"}</code> acepta campos no previstos</td><td>target (<code>/api/orders</code>)</td><td><span class="badge b-ok">✅</span></td></tr>
+<tr class="item" data-block="b3" data-estado="ok"><td>4</td><td><strong>Precios, impuestos y descuentos</strong></td><td><code>POST /api/orders product_id=3&amp;price=0.01</code> → <code>total: 0.01</code></td><td>target (<code>/api/orders</code>)</td><td><span class="badge b-ok">✅</span></td></tr>
+<tr class="item" data-block="b3" data-estado="no"><td>5</td><td><strong>Cupones con carrera</strong></td><td>No hay cupones ni carrito</td><td>hueco en el target</td><td><span class="badge b-no">⛔</span></td></tr>
+<tr class="item" data-block="b3" data-estado="ok"><td>6</td><td><strong>Saltarse pasos</strong></td><td><code>status=paid</code> sin pago; registro abierto → <code>/admin</code> → flag</td><td>target, <code>lab-01-pentest-completo-roce</code></td><td><span class="badge b-ok">✅</span></td></tr>
+<tr class="item" data-block="b3" data-estado="no"><td>7</td><td><strong>GraphQL: introspección / batching</strong></td><td>Sin GraphQL en el repo</td><td>hueco</td><td><span class="badge b-no">⛔</span></td></tr>
+<tr class="item" data-block="b3" data-estado="no"><td>8</td><td><strong>Webhooks de pago sin firma</strong></td><td>Sin pagos ni webhooks</td><td>hueco</td><td><span class="badge b-no">⛔</span></td></tr>
+<tr class="item" data-block="b3" data-estado="ok"><td>9</td><td><strong>Campos sensibles de más</strong></td><td><code>/api/config</code> (hashes SHA-256), <code>/api/v1/user/1</code> (<code>password</code>)</td><td><code>lab-03-idor</code>, <code>system/lab-03</code>, target</td><td><span class="badge b-ok">✅</span></td></tr>
+<tr class="item" data-block="b3" data-estado="ok"><td>10</td><td><strong>/v1 sin los parches de /v2</strong></td><td><code>curl /api/v1/products</code> → <code>cost</code>, <code>internal_note</code>; sigue siendo SQLi</td><td>target (<code>/api/v1/*</code>), Sigma <code>avworks_api_v1_legacy.yml</code></td><td><span class="badge b-ok">✅</span></td></tr>
+</tbody></table></div>
+</section>
+
+<section id="b4">
+<h2>[4] Inyecciones y fallos de servidor</h2>
+<div class="table-wrap"><table><thead><tr><th>#</th><th>Comprobación</th><th>Cómo se verifica (PoC)</th><th>Dónde en AvWorks</th><th>Estado</th></tr></thead><tbody>
+<tr class="item" data-block="b4" data-estado="ok"><td>1</td><td><strong>SQLi clásica, ciega y por tiempo</strong></td><td><code>/search?q=' OR '1'='1</code>, <code>/login</code>; Sigma <code>avworks_sqli</code>; Suricata <code>sid 1000001</code></td><td><code>web/lab-01-sql-injection</code>, <code>lab-09</code>, <code>lab-10</code>, <code>lab-11</code></td><td><span class="badge b-ok">✅</span></td></tr>
+<tr class="item" data-block="b4" data-estado="ok"><td>2</td><td><strong>XSS almacenado, reflejado y DOM</strong></td><td><code>/greet?name=&lt;script&gt;alert(1)&lt;/script&gt;</code>; <code>/xdom#&lt;img src=x onerror=alert(1)&gt;</code>; Suricata <code>sid 1000003</code></td><td><code>web/lab-02-xss</code>, <code>lab-06-xdom-dom-xss</code></td><td><span class="badge b-ok">✅</span></td></tr>
+<tr class="item" data-block="b4" data-estado="ok"><td>3</td><td><strong>SSRF a la red interna</strong></td><td><code>/fetch?url=http://127.0.0.1:5000/logs</code>; Suricata <code>sid 1000002</code></td><td><code>web/lab-04-ssrf</code>, <code>lab-11</code></td><td><span class="badge b-ok">✅</span></td></tr>
+<tr class="item" data-block="b4" data-estado="ok"><td>4</td><td><strong>SSTI (plantillas)</strong></td><td><code>/greet?name=%7B%7B7*7%7D%7D</code> → <code>Hola, 49</code>; Sigma <code>avworks_ssti</code>; Suricata <code>sid 1000005/1000006</code></td><td>target (<code>/greet</code>, <code>render_template_string</code>)</td><td><span class="badge b-ok">✅</span></td></tr>
+<tr class="item" data-block="b4" data-estado="ok"><td>5</td><td><strong>Path traversal</strong></td><td><code>/download?file=../../../../etc/passwd</code>; Sigma <code>avworks_path_traversal</code>; Suricata <code>sid 1000007/1000008</code></td><td>target (<code>/download?file=</code>)</td><td><span class="badge b-ok">✅</span></td></tr>
+<tr class="item" data-block="b4" data-estado="light"><td>6</td><td><strong>Subida ejecutable / SVG</strong></td><td><code>POST /upload</code> sin validar tipo (no persiste en disco)</td><td><code>web/lab-08-csrf-file-upload</code></td><td><span class="badge b-light">🟡</span></td></tr>
+<tr class="item" data-block="b4" data-estado="no"><td>7</td><td><strong>Ejecución de comandos</strong></td><td>Sin <code>subprocess</code>/<code>os.system</code> en la app</td><td>hueco</td><td><span class="badge b-no">⛔</span></td></tr>
+<tr class="item" data-block="b4" data-estado="no"><td>8</td><td><strong>XXE (XML)</strong></td><td>Sin parseo XML</td><td>hueco</td><td><span class="badge b-no">⛔</span></td></tr>
+<tr class="item" data-block="b4" data-estado="no"><td>9</td><td><strong>Deserialización insegura</strong></td><td>Sin <code>pickle</code>/<code>yaml.load</code></td><td>hueco</td><td><span class="badge b-no">⛔</span></td></tr>
+<tr class="item" data-block="b4" data-estado="no"><td>10</td><td><strong>Request smuggling</strong></td><td>Conceptual; observable en pcap propio</td><td><code>lab-11-zeek-suricata-nsm</code></td><td><span class="badge b-no">⛔</span></td></tr>
+</tbody></table></div>
+</section>
+
+<section id="b5">
+<h2>[5] Red interna, AD y aplicaciones con IA</h2>
+<div class="table-wrap"><table><thead><tr><th>#</th><th>Comprobación</th><th>Cómo se verifica (PoC)</th><th>Dónde en AvWorks</th><th>Estado</th></tr></thead><tbody>
+<tr class="item" data-block="b5" data-estado="light"><td>1</td><td><strong>LDAP y rutas críticas (BloodHound)</strong></td><td>Rutas a <code>Domain Admins</code> en el grafo sintético <code>avworks.lab</code></td><td><code>avanzado/lab-16-rutas-ad-grafo</code>, <code>scripts/ad_model/</code></td><td><span class="badge b-light">🟡</span></td></tr>
+<tr class="item" data-block="b5" data-estado="light"><td>2</td><td><strong>Kerberoasting / AS-REP</strong></td><td><code>generate.py</code> modela <code>has_spn</code> y <code>dont_req_preauth</code>; roasting real no</td><td><code>lab-16</code></td><td><span class="badge b-light">🟡</span></td></tr>
+<tr class="item" data-block="b5" data-estado="no"><td>3</td><td><strong>SMB signing / NTLM relay</strong></td><td>Sin SMB/AD real en el lab</td><td><code>network/lab-04-firewall-segmentacion</code></td><td><span class="badge b-no">⛔</span></td></tr>
+<tr class="item" data-block="b5" data-estado="no"><td>4</td><td><strong>AD CS: ESC1</strong></td><td>Fase 0b2 planificada, no implementada</td><td><code>docs/mapeo_labs_temario_IFCT0109.md</code></td><td><span class="badge b-no">⛔</span></td></tr>
+<tr class="item" data-block="b5" data-estado="light"><td>5</td><td><strong>ACL de más y GPO laxas</strong></td><td>Aristas <code>AdminTo</code>/<code>WriteDacl</code>/<code>MemberOf</code> y corte mínimo</td><td><code>lab-16-rutas-ad-grafo</code></td><td><span class="badge b-light">🟡</span></td></tr>
+<tr class="item" data-block="b5" data-estado="ok"><td>6</td><td><strong>Prompt injection directa e indirecta</strong></td><td>Simulador local, documento con orden escondida, RAG del copiloto</td><td><code>avanzado/lab-03-ia-llm-seguridad</code>, <code>lab-15-ai-soc-copilot</code></td><td><span class="badge b-ok">✅</span></td></tr>
+<tr class="item" data-block="b5" data-estado="light"><td>7</td><td><strong>Exceso de agencia / MCP</strong></td><td>LLM06 Excessive Agency; MCP solo citado en el dossier AOF</td><td><code>lab-03</code>, <code>docs/dossier_ia_agentica_deteccion.md</code></td><td><span class="badge b-light">🟡</span></td></tr>
+<tr class="item" data-block="b5" data-estado="no"><td>8</td><td><strong>Fuga entre clientes (BD vectorial)</strong></td><td>RAG local de un solo inquilino; LLM08 conceptual</td><td><code>lab-15-ai-soc-copilot</code></td><td><span class="badge b-no">⛔</span></td></tr>
+<tr class="item" data-block="b5" data-estado="light"><td>9</td><td><strong>Acciones sensibles sin humano</strong></td><td>Umbral, allowlist, TTL y tope de bloqueos; "qué no automatizar"</td><td><code>scripts/blue/active_response_lab.py</code>, <code>runbook_caso.md</code></td><td><span class="badge b-light">🟡</span></td></tr>
+<tr class="item" data-block="b5" data-estado="ok"><td>10</td><td><strong>Validación final y retest</strong></td><td>Matriz TP/FN/FP y sección "Retest" del informe</td><td><code>reporting/lab-01-informe-cvss-retest</code>, <code>lab-12-purple-team</code></td><td><span class="badge b-ok">✅</span></td></tr>
+</tbody></table></div>
+</section>
+
+<section id="uso">
+<h2>Cómo usarla en el aula</h2>
+<p class="intro">Referencia completa (qué es cada check, PoC y estado razonado): <a href="docs/checklist_auditoria_50.md">docs/checklist_auditoria_50.md</a>. Plantilla para rellenar: <a href="writeups/templates/checklist_auditoria.md">writeups/templates/checklist_auditoria.md</a>.</p>
+<ol>
+<li><strong>Alcance y RoCE</strong> antes de tocar nada: <code>docs/seguridad_legal_etica.md</code>. En el lab solo <code>localhost:5001</code> y <code>localhost:3000</code>.</li>
+<li><strong>Elige un bloque</strong> con los filtros de arriba (o filtra por <span class="badge b-ok">✅</span> para practicar hoy y por <span class="badge b-no">⛔</span> para debate conceptual).</li>
+<li><strong>Ejecuta el PoC</strong> de la columna "Cómo se verifica", guarda la salida en <code>evidence/raw/</code> y anota resultado en la plantilla.</li>
+<li><strong>Cierra</strong>: finding con CVSS, remediation y <strong>retest</strong>; si aplica, regla Sigma/Suricata que detecte el ataque (<code>lab-10</code> / <code>lab-11</code>).</li>
+</ol>
+<div class="card"><strong>Novedades 2026-12-25 en el target:</strong> <code>/reset</code> (enumeración + token débil), <code>/api/token</code> + <code>/api/me</code> + <code>/api/users</code> (JWT <code>alg:none</code>), <code>/api/orders</code> (mass assignment y precio del cliente), <code>/api/v1/*</code> (legacy con campos internos) y <code>/download?file=</code> (path traversal). Reglas nuevas: Sigma <code>avworks_ssti</code>, <code>avworks_path_traversal</code>, <code>avworks_api_v1_legacy</code>, <code>avworks_reset_post</code>; Suricata <code>sid 1000005–1000011</code>.</div>
+</section>
+
+<section id="propina">
+<h2>Propina del auditor: 6 checks que añadiría</h2>
+<p class="intro">No están en las 50 y son hábitos de auditoría que encuentran fallos reales:</p>
+<ol>
+<li><strong>Subdomain takeover</strong> (CNAME huérfano) — encaja con [1.1].</li>
+<li><strong>Host header injection / cache poisoning</strong> — encaja con [1.9] (<code>Host:</code>, <code>X-Forwarded-Host</code>).</li>
+<li><strong>Dependencias y cadena de suministro</strong> (SBOM, CVE/EPSS/KEV) — <code>lab-04-supply-chain-sbom</code>.</li>
+<li><strong>Secretos en el historial de Git</strong> (distinto de un <code>.env</code> actual) — <code>lab-04</code> + <code>docker_audit.sh</code>.</li>
+<li><strong>Rate limiting en OTP / reset</strong> (distinto del login) — enlaza con <code>/reset</code>.</li>
+<li><strong>Logging y alerting de lo que explotas</strong>: sin señal en el SOC el hallazgo no está cerrado — doctrina de <code>lab-10</code>/<code>lab-12</code>.</li>
+</ol>
+<div class="card warn"><strong>Reglas:</strong> solo laboratorio local (<code>127.0.0.1</code>) o RoCE firmado; nada de fuerza bruta, reseteo, JWT ni pedidos contra sistemas de terceros; credenciales del target solo para el lab; nada de evidencias a SaaS (VirusTotal, Shodan, ANY.RUN…). Ver <code>docs/seguridad_legal_etica.md</code>.</div>
+</section>
+</main>
+<footer class="wrap">
+  <p>AvWorks System · SSCE0110 · <strong>Checklist de auditoría — 50 comprobaciones</strong> · <a href="docs/checklist_auditoria_50.md">Versión Markdown</a> · <a href="writeups/templates/checklist_auditoria.md">Plantilla</a> · <a href="writeups/templates/informe_pentest.md">Informe pentest</a> · <a href="guia_deteccion.html">Ataques y señales</a> · <a href="guia.html">Guía de funcionamiento</a> · <a href="roadmap.html">Roadmap</a> · <a href="#top">↑ Volver arriba</a></p>
+</footer>
+<script>
+(function () {
+  var items = Array.prototype.slice.call(document.querySelectorAll('.item'));
+  var bBtns = Array.prototype.slice.call(document.querySelectorAll('[data-block-filter]'));
+  var eBtns = Array.prototype.slice.call(document.querySelectorAll('[data-estado-filter]'));
+  var q = document.getElementById('q');
+  var count = document.getElementById('visible-count');
+  var blk = 'all', est = 'all';
+  function apply() {
+    var text = (q && q.value ? q.value : '').toLowerCase().trim();
+    var visible = 0;
+    items.forEach(function (it) {
+      var okB = blk === 'all' || blk === it.getAttribute('data-block');
+      var okE = est === 'all' || est === it.getAttribute('data-estado');
+      var okT = !text || (it.textContent || '').toLowerCase().indexOf(text) !== -1;
+      var show = okB && okE && okT;
+      it.classList.toggle('hidden', !show);
+      if (show) { visible += 1; }
+    });
+    if (count) { count.textContent = String(visible); }
+  }
+  bBtns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      bBtns.forEach(function (x) { x.classList.remove('active'); x.setAttribute('aria-pressed', 'false'); });
+      b.classList.add('active'); b.setAttribute('aria-pressed', 'true');
+      blk = b.getAttribute('data-block-filter');
+      apply();
+    });
+  });
+  eBtns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      eBtns.forEach(function (x) { x.classList.remove('active'); x.setAttribute('aria-pressed', 'false'); });
+      b.classList.add('active'); b.setAttribute('aria-pressed', 'true');
+      est = b.getAttribute('data-estado-filter');
+      apply();
+    });
+  });
+  if (q) { q.addEventListener('input', apply); }
+  apply();
+})();
+</script>
+</body></html>

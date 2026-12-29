@@ -1,0 +1,208 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ataques y señales de detección — mapa docente (AvWorks System)</title><style>
+:root{--bg:#0b1220;--card:#111827;--line:#243044;--text:#e6edf3;--muted:#94a3b8;--accent:#38bdf8}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:radial-gradient(1200px 600px at 10% -10%,#1e3a8a33,transparent),var(--bg);color:var(--text);line-height:1.55;padding-bottom:30px}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+code{background:#1e293b;padding:1px 6px;border-radius:6px;font-size:.92em}
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+.hero{background:linear-gradient(135deg,#0ea5e9,#6366f1 55%,#a855f7);border-radius:0 0 22px 22px;padding:22px 0 20px}
+.hero-flex{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.logo{width:84px;height:84px;border-radius:18px;border:2px solid rgba(255,255,255,.55);box-shadow:0 10px 24px rgba(2,6,23,.4);flex:0 0 auto;background:#0b1220}
+.hero h1{margin:0 0 4px;font-size:clamp(26px,4vw,38px)}
+.hero p{margin:0;opacity:.95;max-width:86ch}
+.pills{margin-top:10px;display:flex;gap:8px;flex-wrap:wrap}
+.pill{display:inline-block;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);padding:4px 10px;border-radius:999px;font-size:12.5px;font-weight:700}
+.nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.nav a{color:#fff;background:rgba(11,18,32,.35);border:1px solid rgba(255,255,255,.35);padding:6px 11px;border-radius:999px;font-size:13.5px;font-weight:600}
+.nav a:hover{background:rgba(11,18,32,.65);text-decoration:none}
+.toolbar{position:sticky;top:0;z-index:5;background:#0b1220f2;border-bottom:1px solid var(--line);padding:10px 0;margin-bottom:10px}
+.toolbar .inner{max-width:1180px;margin:0 auto;padding:0 18px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.fbtn{background:#1e293b;color:var(--text);border:1px solid var(--line);padding:5px 11px;border-radius:999px;font-weight:600;cursor:pointer;font-size:12.5px}
+.fbtn.active{background:#0ea5e9;color:#06121f;border-color:#0ea5e9}
+.search{background:#0f1a2c;border:1px solid var(--line);border-radius:999px;padding:7px 13px;color:var(--text);min-width:220px;flex:1;max-width:320px}
+.count{color:var(--muted);font-size:13px}
+main{padding-top:18px}
+section{margin:0 0 30px;scroll-margin-top:70px}
+h2{font-size:clamp(21px,2.4vw,28px);margin:0 0 4px}
+.intro{color:var(--muted);margin:0 0 8px;max-width:90ch}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-top:10px}
+.card.warn{border-left:4px solid #f59e0b}
+table{width:100%;border-collapse:collapse;font-size:13.4px;background:var(--card);border:1px solid var(--line);margin:10px 0}
+th,td{padding:7px 8px;text-align:left;border-bottom:1px solid #1f2a3d;vertical-align:top}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.03em;color:#94a3b8}
+.table-wrap{overflow-x:auto}
+ul,ol{margin:8px 0;padding-left:22px;color:#cbd5e1}
+li{margin:3px 0}
+.badge{display:inline-block;padding:1px 8px;border-radius:999px;font-size:11.5px;font-weight:700;white-space:nowrap}
+.b-ok{background:#14532d;color:#bbf7d0;border:1px solid #22c55e}
+.b-light{background:#78350f;color:#fde68a;border:1px solid #f59e0b}
+.b-no{background:#3f1d2e;color:#fecdd3;border:1px solid #fb7185}
+.logb{display:inline-block;background:#0f172a;border:1px solid var(--accent);color:#bae6fd;padding:1px 7px;border-radius:6px;font-size:11.5px;font-weight:700}
+.legend{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0}
+.chip{display:inline-block;background:#1e293b;border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:12.5px}
+footer{border-top:1px solid var(--line);margin-top:26px;padding-top:14px;color:var(--muted);font-size:13px}
+.hidden{display:none!important}
+@media print{.toolbar,.nav{display:none}body{background:#fff;color:#111}.hero{background:#fff;color:#111}.card,table{background:#fff;color:#111;border-color:#bbb}.badge,.logb{border-color:#666;color:#111;background:#fff}}
+</style></head><body>
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-flex">
+      <img class="logo" src="logo_avworks_docencia.jpeg" alt="Logo AvWorks System" width="84" height="84">
+      <div>
+        <h1>Ataques y señales de detección</h1>
+        <p><strong>23 ataques</strong> con su <strong>superficie</strong>, la <strong>señal</strong> que dejan y la <strong>fuente de log</strong> donde se busca: qué se practica <strong>hoy</strong> en AvWorks y qué es solo conceptual.</p>
+        <div class="pills"><span class="pill">23 ataques · 12 fuentes de log</span><span class="pill">✅ 3 · 🟡 9 · ⛔ 11</span><span class="pill">Actualizada 2026-12-20</span><span class="pill">Solo laboratorio local · sin datos a SaaS</span></div>
+      </div>
+    </div>
+    <nav class="nav" aria-label="Secciones">
+      <a href="#ataques">23 ataques</a><a href="#fuentes">Fuentes de log</a><a href="#flujo">De la señal a la regla</a><a href="#clase">Ejercicio de clase</a><a href="guia_auditoria.html">Checklist 50</a>
+    </nav>
+  </div>
+</header>
+<div class="toolbar">
+  <div class="inner">
+    <button class="fbtn active" data-filter="all" aria-pressed="true">Todas (23)</button>
+    <button class="fbtn" data-filter="siem" aria-pressed="false">SIEM (4)</button>
+    <button class="fbtn" data-filter="idp" aria-pressed="false">IDP (5)</button>
+    <button class="fbtn" data-filter="edr" aria-pressed="false">EDR (4)</button>
+    <button class="fbtn" data-filter="waf" aria-pressed="false">WAF (2)</button>
+    <button class="fbtn" data-filter="api" aria-pressed="false">API</button>
+    <button class="fbtn" data-filter="ci" aria-pressed="false">CI</button>
+    <button class="fbtn" data-filter="edge" aria-pressed="false">EDGE</button>
+    <button class="fbtn" data-filter="dns" aria-pressed="false">DNS</button>
+    <button class="fbtn" data-filter="ndr" aria-pressed="false">NDR</button>
+    <button class="fbtn" data-filter="dlp" aria-pressed="false">DLP</button>
+    <button class="fbtn" data-filter="llm" aria-pressed="false">LLM</button>
+    <button class="fbtn" data-filter="cspm" aria-pressed="false">CSPM</button>
+    <input class="search" id="q" type="search" placeholder="Buscar ataque, superficie o señal (ej. sql, mfa, dns)" aria-label="Buscar">
+    <span class="count"><strong id="visible-count">23</strong> ataques visibles</span>
+  </div>
+</div>
+<main class="wrap">
+<div class="card"><div class="legend">
+  <span class="badge b-ok">✅ Se practica hoy</span><span class="chip">hay lab/script y tráfico o regla propia</span>
+  <span class="badge b-light">🟡 Simulable en local</span><span class="chip">sin la herramienta real, con logs/tráfico del lab</span>
+  <span class="badge b-no">⛔ Solo conceptual</span><span class="chip">requiere telemetría que el lab no tiene</span>
+</div></div>
+
+<section id="ataques" class="filtersec">
+<h2>Los 23 ataques: superficie → señal → log</h2>
+<p class="intro">ATT&amp;CK es <strong>orientativo</strong> (validar versión). El prompt injection no está en ATT&amp;CK: se cita MITRE ATLAS.</p>
+<div class="table-wrap"><table><thead><tr><th>#</th><th>Ataque</th><th>Superficie</th><th>Señal de detección</th><th>Log</th><th>ATT&amp;CK</th><th>En AvWorks</th></tr></thead><tbody>
+<tr class="item" data-block="siem"><td>1</td><td><strong>Spearphishing</strong></td><td>Email</td><td>Clic en enlace; login de riesgo</td><td><span class="logb">SIEM</span></td><td>T1566.002</td><td><span class="badge b-no">⛔ conceptual</span> sin logs de email/IdP</td></tr>
+<tr class="item" data-block="siem"><td>2</td><td><strong>Vishing</strong></td><td>Helpdesk</td><td>Llamada antes de resetear MFA</td><td><span class="logb">SIEM</span></td><td>T1566.004</td><td><span class="badge b-no">⛔ conceptual</span> proceso de helpdesk</td></tr>
+<tr class="item" data-block="edr"><td>3</td><td><strong>ClickFix</strong></td><td>Endpoint</td><td>Comando de shell pegado</td><td><span class="logb">EDR</span></td><td>T1204.004 / T1059</td><td><span class="badge b-no">⛔ conceptual</span> sin EDR de endpoint</td></tr>
+<tr class="item" data-block="idp"><td>4</td><td><strong>Password spraying</strong></td><td>Identity</td><td>Muchos usuarios; pocos intentos</td><td><span class="logb">IDP</span></td><td>T1110.003</td><td><span class="badge b-light">🟡 simulable</span> <code>curl</code> a <code>/login</code> + log app / Sigma</td></tr>
+<tr class="item" data-block="idp"><td>5</td><td><strong>Credential stuffing</strong></td><td>Identity</td><td>Pruebas rápidas de pares usuario/contraseña</td><td><span class="logb">IDP</span></td><td>T1110.004</td><td><span class="badge b-light">🟡 simulable</span> igual que #4 (solo en el lab)</td></tr>
+<tr class="item" data-block="idp"><td>6</td><td><strong>MFA push bombing</strong></td><td>Identity</td><td>Prompts repetidos de MFA</td><td><span class="logb">IDP</span></td><td>T1621</td><td><span class="badge b-no">⛔ conceptual</span> no hay MFA/IdP</td></tr>
+<tr class="item" data-block="idp"><td>7</td><td><strong>Session hijacking</strong></td><td>SaaS</td><td>Token usado desde una IP nueva</td><td><span class="logb">IDP</span></td><td>T1539</td><td><span class="badge b-light">🟡 simulable</span> analogía: cookie de sesión de la Vuln App</td></tr>
+<tr class="item" data-block="idp"><td>8</td><td><strong>OAuth consent abuse</strong></td><td>SaaS</td><td>Concesiones de apps inusuales</td><td><span class="logb">IDP</span></td><td>T1528 / T1550.001</td><td><span class="badge b-no">⛔ conceptual</span></td></tr>
+<tr class="item" data-block="edge"><td>9</td><td><strong>Edge exploitation</strong></td><td>Edge</td><td>Exploit; cambio de configuración</td><td><span class="logb">EDGE</span></td><td>T1190</td><td><span class="badge b-no">⛔ conceptual</span> no hay CDN/edge</td></tr>
+<tr class="item" data-block="edr"><td>10</td><td><strong>Web shell</strong></td><td>Server</td><td>Proceso web lanza una shell</td><td><span class="logb">EDR</span></td><td>T1505.003</td><td><span class="badge b-no">⛔ conceptual</span> sin servidor Windows con EDR</td></tr>
+<tr class="item" data-block="waf"><td>11</td><td><strong>SQL injection</strong></td><td>Web</td><td>Patrones de payload SQL</td><td><span class="logb">WAF</span></td><td>T1190</td><td><span class="badge b-ok">✅ se practica</span> <code>lab-01-sql-injection</code>, Sigma <code>avworks_sqli.yml</code> (<code>lab-10</code>), Wazuh (<code>lab-09</code>), <code>D4</code></td></tr>
+<tr class="item" data-block="api"><td>12</td><td><strong>API token abuse</strong></td><td>API</td><td>IP nueva; exceso de llamadas</td><td><span class="logb">API</span></td><td>T1528 / T1078</td><td><span class="badge b-no">⛔ conceptual</span> sin tokens; log de la app como analogía</td></tr>
+<tr class="item" data-block="ci"><td>13</td><td><strong>Supply-chain attack</strong></td><td>Build</td><td>Firma de paquete no coincide</td><td><span class="logb">CI</span></td><td>T1195.002</td><td><span class="badge b-light">🟡 simulable</span> <code>lab-04</code> (SBOM, CVE/EPSS/KEV, secretos)</td></tr>
+<tr class="item" data-block="edr"><td>14</td><td><strong>LOLBin abuse</strong></td><td>Endpoint</td><td>Binario firmado ejecuta payload</td><td><span class="logb">EDR</span></td><td>T1218</td><td><span class="badge b-no">⛔ conceptual</span></td></tr>
+<tr class="item" data-block="siem"><td>15</td><td><strong>Lateral movement</strong></td><td>Network</td><td>Logons remotos inusuales</td><td><span class="logb">SIEM</span></td><td>T1021</td><td><span class="badge b-light">🟡 simulable</span> <code>lab-16</code> (rutas AD: <code>AdminTo</code>, <code>HasSession</code>) + Zeek/Wireshark</td></tr>
+<tr class="item" data-block="dns"><td>16</td><td><strong>DNS tunneling</strong></td><td>Network</td><td>Subdominios largos y codificados</td><td><span class="logb">DNS</span></td><td>T1071.004</td><td><span class="badge b-light">🟡 simulable</span> <code>lab-11</code> Zeek <code>dns.log</code> sobre pcap propio</td></tr>
+<tr class="item" data-block="ndr"><td>17</td><td><strong>C2 beaconing</strong></td><td>Network</td><td>Llamadas salientes periódicas</td><td><span class="logb">NDR</span></td><td>T1071.001</td><td><span class="badge b-light">🟡 simulable</span> <code>lab-11</code> Zeek <code>conn.log</code> (intervalos regulares)</td></tr>
+<tr class="item" data-block="waf"><td>18</td><td><strong>DDoS</strong></td><td>Web</td><td>Subida de peticiones; alza de 5xx</td><td><span class="logb">WAF</span></td><td>T1498</td><td><span class="badge b-ok">✅ se practica</span> <code>lab-03-ddos-simulacion-controlada</code> (solo local)</td></tr>
+<tr class="item" data-block="dlp"><td>19</td><td><strong>Data exfiltration</strong></td><td>Cloud</td><td>Exportaciones masivas anómalas</td><td><span class="logb">DLP</span></td><td>T1567 / T1048</td><td><span class="badge b-no">⛔ conceptual</span></td></tr>
+<tr class="item" data-block="edr"><td>20</td><td><strong>Ransomware</strong></td><td>Endpoint</td><td>Escrituras y renombrados masivos</td><td><span class="logb">EDR</span></td><td>T1486</td><td><span class="badge b-no">⛔ conceptual</span> se estudia el rastro en <code>lab-13</code> (borrados) y <code>lab-08</code> (YARA)</td></tr>
+<tr class="item" data-block="llm"><td>21</td><td><strong>Indirect prompt injection</strong></td><td>AI Agent</td><td>Llamada a herramienta no aprobada</td><td><span class="logb">LLM</span></td><td>ATLAS AML.T0051.001</td><td><span class="badge b-ok">✅ se practica</span> <code>lab-03-ia-llm-seguridad</code> y <code>lab-15</code> (copiloto RAG local)</td></tr>
+<tr class="item" data-block="siem"><td>22</td><td><strong>Insider threat</strong></td><td>Internal</td><td>Acceso o copia de datos inusual</td><td><span class="logb">SIEM</span></td><td>T1078 (conceptual)</td><td><span class="badge b-light">🟡 simulable</span> <code>lab-07-iam</code> (altas/bajas) y revisión de logs (<code>lab-02-lectura-logs</code>)</td></tr>
+<tr class="item" data-block="cspm"><td>23</td><td><strong>Cloud misconfiguration</strong></td><td>Cloud</td><td>Acceso público; cambio de política</td><td><span class="logb">CSPM</span></td><td>— (es configuración)</td><td><span class="badge b-light">🟡 simulable</span> <code>lab-02-cloud-misconfiguracion</code> (checklist) + <code>lab-01-seguridad-contenedores</code></td></tr>
+</tbody></table></div>
+</section>
+<section id="fuentes">
+<h2>Las 12 fuentes de log y qué tenemos en AvWorks</h2>
+<p class="intro">Cada ataque deja huella en una o varias capas. Lo que el lab puede mirar hoy: <strong>SIEM</strong> (Wazuh) y <strong>LLM</strong> (lab-03/15); otras siete tienen analogía local.</p>
+<div class="table-wrap"><table><thead><tr><th>Fuente</th><th>Qué registra</th><th>En AvWorks</th></tr></thead><tbody>
+<tr><td><span class="logb">SIEM</span></td><td>Correlación de eventos de muchas fuentes (identidad, red, app)</td><td><span class="badge b-ok">✅</span> <code>lab-09</code> Wazuh (reglas/alertas) + <code>D9</code> inventario/FIM/SCA</td></tr>
+<tr><td><span class="logb">EDR</span></td><td>Comportamiento del endpoint (procesos, ficheros, tokens)</td><td><span class="badge b-no">⛔</span> no hay EDR Windows; la señal (p. ej. Sysmon) se estudia en Sigma</td></tr>
+<tr><td><span class="logb">IDP</span></td><td>Autenticación e identidad (logins, MFA, tokens, OAuth)</td><td><span class="badge b-light">🟡</span> analogía: log de <code>/login</code> de la Vuln App; IdP real = conceptual</td></tr>
+<tr><td><span class="logb">EDGE</span></td><td>Borde perimetral (CDN, proxy inverso, WAF de borde)</td><td><span class="badge b-no">⛔</span> conceptual</td></tr>
+<tr><td><span class="logb">WAF</span></td><td>Peticiones HTTP a la aplicación y firmas de payload</td><td><span class="badge b-light">🟡</span> Suricata (<code>lab-11</code>) + log de la app (<code>/logs</code>)</td></tr>
+<tr><td><span class="logb">API</span></td><td>Llamadas a API: IP de origen, tasa, token</td><td><span class="badge b-light">🟡</span> log de la app: <code>remote=IP METODO RUTA UA=</code></td></tr>
+<tr><td><span class="logb">CI</span></td><td>Construcción y dependencias (firmas, SBOM)</td><td><span class="badge b-light">🟡</span> <code>lab-04</code> SBOM, CVE/EPSS/KEV, secretos</td></tr>
+<tr><td><span class="logb">DNS</span></td><td>Consultas DNS (nombre, tipo, tamaño)</td><td><span class="badge b-light">🟡</span> <code>lab-11</code> Zeek <code>dns.log</code> sobre pcap propio</td></tr>
+<tr><td><span class="logb">NDR</span></td><td>Metadatos de red: flujos, periodicidad, destinos</td><td><span class="badge b-light">🟡</span> <code>lab-11</code> Zeek <code>conn.log</code> (p. ej. beacons)</td></tr>
+<tr><td><span class="logb">DLP</span></td><td>Salida de datos (exportaciones, copias)</td><td><span class="badge b-no">⛔</span> conceptual</td></tr>
+<tr><td><span class="logb">LLM</span></td><td>Llamadas y herramientas de un agente de IA</td><td><span class="badge b-ok">✅</span> <code>lab-03</code> (prompt injection) y <code>lab-15</code> (copiloto RAG local)</td></tr>
+<tr><td><span class="logb">CSPM</span></td><td>Configuración cloud: exposición pública, políticas</td><td><span class="badge b-light">🟡</span> <code>lab-02</code> cloud-misconfig (checklist, sin nube real)</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="flujo">
+<h2>De la señal a una regla (el flujo que se practica)</h2>
+<ol>
+<li><strong>Señal</strong> (de la tabla): p. ej. "patrones de payload SQL" en el log de la app.</li>
+<li><strong>Fuente y campo</strong>: <code>GET /search?q=UNION SELECT…</code> → campo <code>ruta</code>/<code>query</code> del log (<code>/logs</code>: <code>remote=IP METODO RUTA UA=</code>).</li>
+<li><strong>Regla</strong>: Sigma (<code>labs/avanzado/lab-10-sigma-deteccion/rules/avworks_sqli.yml</code>) o regla Wazuh equivalente (<code>lab-09</code>).</li>
+<li><strong>Prueba</strong>: tráfico propio con <code>curl</code> + <code>scripts/blue/sigma_lite.py</code> (offline) o <code>wazuh-logtest</code>.</li>
+<li><strong>Tuning</strong>: bloque <code>filter</code> y medición de falsos positivos (una regla sin FP medidos no está terminada).</li>
+<li><strong>Retest</strong>: emulación <code>D4</code> (<code>purple_emulation.sh</code>) y Active Response simulado <code>D8</code> si la respuesta es bloquear.</li>
+</ol>
+<pre><code>curl -s "http://localhost:5001/search?q=UNION%20SELECT%201,2,3" &gt;/dev/null
+bash scripts/blue/wazuh_feed_log.sh
+python3 scripts/blue/sigma_lite.py --log docker/blue/wazuh/avworks-logs/access.log \
+  --rules labs/avanzado/lab-10-sigma-deteccion/rules</code></pre>
+<p class="intro">Para decodificar artefactos y sacar IoC (base64, hex, URL, JWT, gzip) sin subir nada: CyberChef offline, <code>labs/avanzado/lab-17-cyberchef-offline</code> (menú <code>D10</code>).</p>
+</section>
+<section id="clase">
+<h2>Ejercicio de clase (45–60 min)</h2>
+<ol>
+<li>Elige <strong>3 ataques</strong> de la tabla: uno ✅, uno 🟡 y uno ⛔.</li>
+<li>Anota para cada uno: superficie, señal, fuente de log y técnica ATT&amp;CK (orientativa).</li>
+<li>Para el ✅: ejecuta la emulación, aplica la regla Sigma del <code>lab-10</code> y guarda la alerta.</li>
+<li>Para el 🟡: escribe la regla o criterio de detección que usarías con el log local (aunque no haya herramienta real) y di qué campo falta.</li>
+<li>Para el ⛔: explica <strong>qué telemetría</strong> haría falta (p. ej. Sysmon para LOLBin, IdP para MFA push bombing) y por qué no se simula aquí.</li>
+<li>Cierra con la fila "mi señal → mi regla → retest". Evidencia en <code>evidence/raw/advanced-soc-deteccion.md</code>.</li>
+</ol>
+<div class="card warn"><strong>Reglas:</strong> solo laboratorio local (<code>127.0.0.1</code>) y tráfico/datos propios; nada de emular fuerza bruta, DDoS ni exfiltración contra terceros; <strong>nada</strong> de evidencias a SaaS (VirusTotal, ANY.RUN, Shodan…); ATT&amp;CK es orientativo y cambia de versión. Ver <code>docs/seguridad_legal_etica.md</code>.</div>
+</section>
+</main>
+<footer class="wrap">
+  <p>AvWorks System · SSCE0110 · <strong>Ataques y señales de detección — mapa docente</strong> · Fuente de la taxonomía: imagen <code>cyber_attacks_&amp;_detection_signals.jpeg</code> (Excellog.Biz) · <a href="docs/guia_ataques_senales_deteccion.md">Versión Markdown</a> · <a href="guia_soc.html">Herramientas SOC</a> · <a href="docs/herramientas_blue_team.md">Catálogo blue team</a> · <a href="guia_auditoria.html">Checklist de auditoría (50)</a> · <a href="guia.html">Guía de funcionamiento</a> · <a href="roadmap.html">Roadmap</a> · <a href="PORTADA.html">Portada</a> · <a href="#top">↑ Volver arriba</a></p>
+</footer>
+<script>
+(function () {
+  var items = Array.prototype.slice.call(document.querySelectorAll('.item'));
+  var btns = Array.prototype.slice.call(document.querySelectorAll('[data-filter]'));
+  var q = document.getElementById('q');
+  var count = document.getElementById('visible-count');
+  var active = 'all';
+  function apply() {
+    var text = (q && q.value ? q.value : '').toLowerCase().trim();
+    var visible = 0;
+    items.forEach(function (l) {
+      var blk = l.getAttribute('data-block');
+      var okB = active === 'all' || active === blk;
+      var okT = !text || (l.textContent || '').toLowerCase().indexOf(text) !== -1;
+      var show = okB && okT;
+      l.classList.toggle('hidden', !show);
+      if (show) { visible += 1; }
+    });
+    if (count) { count.textContent = String(visible); }
+  }
+  btns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      btns.forEach(function (x) { x.classList.remove('active'); x.setAttribute('aria-pressed', 'false'); });
+      b.classList.add('active'); b.setAttribute('aria-pressed', 'true');
+      active = b.getAttribute('data-filter');
+      apply();
+    });
+  });
+  if (q) { q.addEventListener('input', apply); }
+  apply();
+})();
+</script>
+</body></html>
+
+
+
+

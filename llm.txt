@@ -65,7 +65,16 @@ Email: contacto@avstack.es
 Teléfono: +34 611 08 50 46
 WhatsApp: https://wa.me/34611085046
 Reparación a domicilio: https://avstack.es/reparacion/
+Guía de formación (laboratorio AvWorks System): https://avstack.es/avworks/
 GitHub: https://github.com/systemavworks
+
+# Formación y laboratorio (guía abierta, gratis y sin cuentas)
+https://avstack.es/avworks/ — Guía pública del laboratorio docente AvWorks
+System (SSCE0110 · IFCT0109): 79 fichas, 19 labs de ampliación, 6 talleres
+IFCT0109, 48 herramientas SOC, 50 checks de auditoría y 44 simuladores.
+Es documentación y simulación: no expone sistemas vulnerables, ni credenciales,
+ni datos de alumnado; todo se practica en 127.0.0.1 en el equipo de cada
+persona. Licencias: MIT (código) y CC BY-SA 4.0 (documentación).
 
 # Stack tecnológico principal
 Frontend: HTML5, CSS3, JavaScript, TypeScript, React

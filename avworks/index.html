@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AvWorks System — Laboratorio de Hacking Ético (SSCE0110 · IFCT0109)</title>
+<meta name="description" content="Guía pública de AvWorks System: laboratorio docente de hacking ético y blue team que corre solo en 127.0.0.1. 79 fichas, 19 labs de ampliación, 6 talleres IFCT0109, 48 herramientas SOC y 50 checks de auditoría.">
+<link rel="canonical" href="https://avstack.es/avworks/">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0b1220">
+<style>
+:root{--bg:#0b1220;--card:#111827;--bd:#334155;--tx:#e6edf3;--ok:#4ade80;--warn:#facc15;--bad:#f87171;--lk:#7dd3fc}
+*{box-sizing:border-box}
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--tx);margin:0;line-height:1.55}
+a{color:var(--lk)}code{background:#1e293b;padding:2px 6px;border-radius:6px;font-size:.92em}
+.wrap{max-width:1080px;margin:0 auto;padding:20px}
+header.top{position:sticky;top:0;background:rgba(11,18,32,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--bd);z-index:5}
+header.top .wrap{display:flex;gap:14px;align-items:center;flex-wrap:wrap;padding:10px 20px}
+.brand{font-weight:800}
+nav a{margin-right:14px;text-decoration:none;font-size:14px}
+.tag{margin-left:auto;font-size:12px;border:1px solid var(--bd);border-radius:999px;padding:3px 10px;opacity:.9}
+.hero{background:linear-gradient(135deg,#0ea5e9,#6366f1 55%,#a855f7);border-radius:18px;padding:28px;margin-top:20px}
+.hero h1{font-size:38px;margin:0 0 6px}
+.hero p{margin:0;font-size:17px;max-width:70ch}
+.badges{margin-top:14px}
+.badges span{display:inline-block;margin:6px 6px 0 0;padding:6px 12px;border-radius:999px;background:#fff;color:#111;font-weight:700;font-size:13px}
+h2{font-size:24px;margin:34px 0 10px;border-bottom:1px solid var(--bd);padding-bottom:6px}
+h3{margin:0 0 6px;font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px}
+.card p{margin:6px 0 0;font-size:14px;opacity:.92}
+.card .meta{font-size:12px;opacity:.7;margin-bottom:6px}
+table{width:100%;border-collapse:collapse;font-size:14px;margin-top:10px}
+th,td{border:1px solid var(--bd);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#0f172a}
+pre{background:#0f172a;border:1px solid var(--bd);border-radius:12px;padding:14px;overflow-x:auto;font-size:13px}
+.note{border-left:4px solid var(--warn);background:#1f2937;border-radius:0 12px 12px 0;padding:12px 14px;margin-top:14px;font-size:14px}
+.legal{border-left:4px solid var(--bad);background:#1f2937;border-radius:0 12px 12px 0;padding:12px 14px;font-size:14px}
+details{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px 14px;margin-top:10px}
+summary{cursor:pointer;font-weight:700}
+footer{margin:40px 0 24px;font-size:13px;opacity:.85;border-top:1px solid var(--bd);padding-top:14px}
+.ok{color:var(--ok)}.warn{color:var(--warn)}.bad{color:var(--bad)}
+</style></head><body>
+
+<header class="top"><div class="wrap">
+  <span class="brand">AvWorks System</span>
+  <nav>
+    <a href="#empezar">Empezar</a>
+    <a href="#guias">Guías</a>
+    <a href="#campus">Campus</a>
+    <a href="#fuentes">Fuentes</a>
+    <a href="#faq">FAQ</a>
+    <a href="#legal">Legal</a>
+  </nav>
+  <span class="tag"><a href="/" title="Volver a avstack.es">← avstack.es</a></span>
+</div></header>
+
+<main class="wrap">
+
+<section class="hero">
+  <h1>AvWorks System</h1>
+  <p><strong>Laboratorio docente de hacking ético y blue team</strong> — SSCE0110 · IFCT0109 (Nivel 3 · Seguridad informática).
+  Esta es la <strong>guía pública del proyecto</strong>: qué contiene, cómo se arranca y qué fuentes externas están verificadas.</p>
+  <div class="badges">
+    <span>79 fichas de guía</span>
+    <span>19 labs de ampliación</span>
+    <span>6 talleres IFCT0109</span>
+    <span>50 checks de auditoría</span>
+    <span>48 herramientas SOC</span>
+    <span>44 simuladores</span>
+    <span>🔐 Solo 127.0.0.1</span>
+  </div>
+</section>
+
+<h2 id="empezar">Empieza en 3 pasos</h2>
+<p>Todo corre <strong>en tu equipo</strong>, en loopback. No hay servidores ni servicios en esta web: aquí solo están las guías.</p>
+<pre>docker-compose -f docker/docker-compose.yml up -d --build   # targets 5001 / 3000 / 2121
+curl -s http://localhost:5001/ | head                        # comprobar la app vulnerable
+bash scripts/avworks_menu.sh                                 # menú de clase (44 simuladores + labs)</pre>
+<div class="note"><strong>Aviso:</strong> esta web es estática y <strong>no expone ningún laboratorio</strong>.
+Los objetivos vulnerables (5001 · 3000 · 2121) solo existen en <code>127.0.0.1</code> del equipo de cada alumno/a.</div>
+
+<h2 id="guias">Las guías del proyecto</h2>
+<div class="grid">
+  <div class="card"><div class="meta">79 fichas</div><h3>📘 Guía de funcionamiento</h3>
+    <p>Lab a lab: arranque, comandos, resultado esperado y evidencia. <a href="guia.html">guia.html</a></p></div>
+  <div class="card"><div class="meta">estado y pendientes</div><h3>🧭 Roadmap</h3>
+    <p>Qué hay, qué falta y plan por fases, con enlaces reales. <a href="roadmap.html">roadmap.html</a></p></div>
+  <div class="card"><div class="meta">48 herramientas</div><h3>🛡️ Herramientas SOC</h3>
+    <p>SIEM, CTI, EDR/XDR, SOAR, Red y DFIR: tipo, si corre en local y qué se practica. <a href="guia_soc.html">guia_soc.html</a></p></div>
+  <div class="card"><div class="meta">7 capas · 66 filas</div><h3>🧭 Ataques por capa OSI</h3>
+    <p>Cada capa con ataque, vulnerabilidad (CWE/OWASP), señal y dónde se practica. <a href="guia_osi.html">guia_osi.html</a></p></div>
+  <div class="card"><div class="meta">50 comprobaciones · 24/13/13</div><h3>🧾 Checklist de auditoría</h3>
+    <p>La lista de trabajo del pentester en 5 bloques, con PoC, lab y estado. <a href="guia_auditoria.html">guia_auditoria.html</a></p></div>
+  <div class="card"><div class="meta">23 ataques</div><h3>🎯 Ataques y señales de detección</h3>
+    <p>Superficie, señal y fuente de log (SIEM, EDR, IDP, WAF, DNS, NDR, LLM…). <a href="guia_deteccion.html">guia_deteccion.html</a></p></div>
+  <div class="card"><div class="meta">portada clásica</div><h3>🏠 Portada del laboratorio</h3>
+    <p>Visión general, arranque rápido y tarjetas de todas las áreas. <a href="PORTADA.html">PORTADA.html</a></p></div>
+  <div class="card"><div class="meta">informe</div><h3>🧪 Pruebas de los 79 labs</h3>
+    <p>Resultados de la ronda de prueba, con evidencia y estado. <a href="pruebas_labs_2026-12-28.html">pruebas_labs_2026-12-28.html</a></p></div>
+</div>
+
+<h2 id="campus">Campus del alumnado</h2>
+<div class="grid">
+  <div class="card"><div class="meta">79 misiones · 7 medallas · 6 rangos</div><h3>🎒 Campus (versión extendida)</h3>
+    <p>Misiones, XP, rangos, <strong>83 preguntas de repaso</strong> con rotación, banco de fallos y simulacro de 10 preguntas / 3:00
+    (<strong>orientativo: no califica</strong>). El progreso se guarda en <code>localStorage</code>, sin cuentas.
+    <a href="AvWorks_lab.html">AvWorks_lab.html</a></p></div>
+  <div class="card"><div class="meta">33 misiones · 5 bloques · 11 medallas</div><h3>🎒 Pasaporte reducido</h3>
+    <p>Cuaderno para entregar al alumno, con nivel 0–3 por práctica y notas del tutor/a.
+    <a href="progreso_alumno.html">progreso_alumno.html</a></p></div>
+</div>
+
+<h2 id="fuentes">Laboratorios externos en español (verificados el 2026-12-29)</h2>
+<p>Solo lo comprobado con la URL oficial delante. Lo que no se pudo verificar, se dice.</p>
+<table>
+  <thead><tr><th>Recurso</th><th>Qué es</th><th>Coste</th><th>Estado</th></tr></thead>
+  <tbody>
+    <tr><td><strong>DockerLabs</strong> <code>dockerlabs.es</code></td><td>≈220 máquinas vulnerables en contenedores Docker, write-ups de la comunidad, categorías web/pivoting/blue team</td><td>Gratis</td><td class="ok">Activo</td></tr>
+    <tr><td><strong>The Hackers Labs</strong> <code>thehackerslabs.com</code></td><td>Máquinas en OVA (VirtualBox/VMware), Vault filtrable, blog de write-ups, AD/Linux/OSINT/forense</td><td>Gratis (VIP opcional)</td><td class="ok">Activo</td></tr>
+    <tr><td><strong>VulNyx</strong> <code>vulnyx.com</code></td><td>Máquinas y retos CTF; no hace falta cuenta</td><td>Gratis</td><td class="ok">Activo</td></tr>
+    <tr><td><strong>CCN-CERT · ÁNGELES</strong> <code>angeles.ccn-cert.cni.es</code></td><td>Formación institucional, webinars, recursos y gamificación; los cursos piden Cl@ve y los STIC son para empleo público</td><td>Gratis</td><td class="ok">Activo</td></tr>
+    <tr><td><strong>INCIBE · Academia Hacker</strong> <code>incibe.es</code></td><td>54 retos descargables con solucionario, LongHack (≥250 h) y CyberCamp</td><td>Gratis</td><td class="warn">Retos de 2022; competiciones «próximamente»</td></tr>
+    <tr><td><strong>C1b3rWall Academy</strong> <code>c1b3rwallacademy.usal.es</code></td><td>22 módulos en vídeo (Policía Nacional + Universidad de Salamanca) con diploma</td><td>Gratis, plazas limitadas</td><td class="ok">Edición 2026</td></tr>
+    <tr><td><strong>VulnHub</strong> <code>vulnhub.com</code></td><td>Biblioteca de máquinas virtuales descargables</td><td>Gratis</td><td class="warn">Archivo: última máquina 07-2022</td></tr>
+  </tbody>
+</table>
+<div class="note"><strong>Ojo con las listas que circulan por ahí:</strong> no existe ningún programa de INCIBE llamado
+«CiberChallenge» ni un «Campus INCIBE» con laboratorios virtuales; y las supuestas comunidades «CyLabs» y «Hack&amp;Chill»
+de esas listas enlazan a dominios que <strong>no resuelven</strong>. El detalle, con la comprobación de cada afirmación,
+está en <code>docs/recursos_practica_espanol.md</code> dentro del repositorio.</div>
+
+<h2 id="faq">Preguntas frecuentes</h2>
+<details><summary>¿Es gratis?</summary><p>Sí. Es material docente abierto: código con licencia MIT y documentación con CC BY-SA 4.0.</p></details>
+<details><summary>¿Necesito Internet para practicar?</summary><p>No. Los objetivos son contenedores locales en <code>127.0.0.1</code>; las guías y el campus funcionan sin conexión.</p></details>
+<details><summary>¿Puedo usar estas técnicas contra la web de otra persona?</summary><p>No. Todo está diseñado para tu propio equipo o para un sistema con autorización escrita (RoCE). Atacar sistemas ajenos es delito.</p></details>
+<details><summary>¿Esta web es un curso o una certificación oficial?</summary><p>No. Es la guía de un laboratorio de aula (SSCE0110 / IFCT0109). Ninguna nota ni insignia tiene validez oficial: la evaluación la pone el tutor o la tutora.</p></details>
+<details><summary>¿Se guardan mis datos si abro el campus?</summary><p>No. El progreso vive en el <code>localStorage</code> de tu navegador. Esta web no tiene cookies, ni analítica, ni formularios, ni cuentas.</p></details>
+<details><summary>¿Puedo reutilizar el material?</summary><p>Sí, con atribución: código MIT; documentación CC BY-SA 4.0. La cita está en <code>CITATION.cff</code>.</p></details>
+
+<h2 id="legal">Aviso legal y de uso</h2>
+<div class="legal">
+  <p><strong>Solo laboratorio propio.</strong> Nada de lo publicado aquí debe usarse contra sistemas de terceros. El alcance
+  del proyecto es <code>127.0.0.1</code>; esta web no sirve targets, ni evidencias de alumnado, ni credenciales.</p>
+  <p><strong>Contenido de terceros.</strong> Los recursos externos de la tabla pertenecen a sus autores: se enlazan, no se copian,
+  y cada uno tiene sus propias normas de uso.</p>
+  <p><strong>Datos personales.</strong> Sin cookies, sin rastreadores, sin formularios. El progreso del campus no sale del navegador.</p>
+</div>
+
+<footer>
+  <p>AvWorks System · SSCE0110 · IFCT0109 · Licencias: MIT (código) + CC BY-SA 4.0 (documentación) · cita en <code>CITATION.cff</code>.<br>
+  Sección de formación de <a href="/">Systema Vworks · avstack.es</a> · Última revisión de esta guía: 2026-12-29.</p>
+</footer>
+
+</main>
+</body></html>
+

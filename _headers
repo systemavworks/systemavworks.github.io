@@ -53,3 +53,16 @@
 # Service worker: sin caché agresiva para detectar actualizaciones
 /sw.js
   Cache-Control: public, max-age=0, must-revalidate
+
+# =====================================================
+# Sección /avworks/ — guía del laboratorio AvWorks System
+# Fuente del bloque: AvWorks_System_Lab/site/headers-avworks.conf
+# (el detach va DESPUÉS de /* porque las reglas se aplican en orden)
+# =====================================================
+/avworks/*
+  ! Content-Security-Policy
+  Content-Security-Policy: default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'
+
+# El vídeo de la guía es inmutable (3 MB): caché larga
+/avworks/video_guia/*
+  Cache-Control: public, max-age=31536000, immutable

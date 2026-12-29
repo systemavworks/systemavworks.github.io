@@ -1,0 +1,236 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ataques y vulnerabilidades por capa OSI — mapa docente (AvWorks System)</title><style>
+:root{--bg:#0b1220;--card:#111827;--line:#243044;--text:#e6edf3;--muted:#94a3b8;--accent:#38bdf8}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:radial-gradient(1200px 600px at 10% -10%,#1e3a8a33,transparent),var(--bg);color:var(--text);line-height:1.55;padding-bottom:30px}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+code{background:#1e293b;padding:1px 6px;border-radius:6px;font-size:.92em}
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+.hero{background:linear-gradient(135deg,#0ea5e9,#6366f1 55%,#a855f7);border-radius:0 0 22px 22px;padding:22px 0 20px}
+.hero-flex{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.logo{width:84px;height:84px;border-radius:18px;border:2px solid rgba(255,255,255,.55);box-shadow:0 10px 24px rgba(2,6,23,.4);flex:0 0 auto;background:#0b1220}
+.hero h1{margin:0 0 4px;font-size:clamp(26px,4vw,38px)}
+.hero p{margin:0;opacity:.95;max-width:86ch}
+.pills{margin-top:10px;display:flex;gap:8px;flex-wrap:wrap}
+.pill{display:inline-block;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);padding:4px 10px;border-radius:999px;font-size:12.5px;font-weight:700}
+.nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.nav a{color:#fff;background:rgba(11,18,32,.35);border:1px solid rgba(255,255,255,.35);padding:6px 11px;border-radius:999px;font-size:13.5px;font-weight:600}
+.nav a:hover{background:rgba(11,18,32,.65);text-decoration:none}
+.toolbar{position:sticky;top:0;z-index:5;background:#0b1220f2;border-bottom:1px solid var(--line);padding:10px 0;margin-bottom:10px}
+.toolbar .inner{max-width:1180px;margin:0 auto;padding:0 18px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.fbtn{background:#1e293b;color:var(--text);border:1px solid var(--line);padding:5px 11px;border-radius:999px;font-weight:600;cursor:pointer;font-size:12.5px}
+.fbtn.active{background:#0ea5e9;color:#06121f;border-color:#0ea5e9}
+.search{background:#0f1a2c;border:1px solid var(--line);border-radius:999px;padding:7px 13px;color:var(--text);min-width:220px;flex:1;max-width:320px}
+.count{color:var(--muted);font-size:13px}
+main{padding-top:18px}
+section{margin:0 0 30px;scroll-margin-top:70px}
+h2{font-size:clamp(21px,2.4vw,28px);margin:0 0 4px}
+.intro{color:var(--muted);margin:0 0 8px;max-width:90ch}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-top:10px}
+.card.warn{border-left:4px solid #f59e0b}
+table{width:100%;border-collapse:collapse;font-size:13.4px;background:var(--card);border:1px solid var(--line);margin:10px 0}
+th,td{padding:7px 8px;text-align:left;border-bottom:1px solid #1f2a3d;vertical-align:top}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.03em;color:#94a3b8}
+.table-wrap{overflow-x:auto}
+ul,ol{margin:8px 0;padding-left:22px;color:#cbd5e1}
+li{margin:3px 0}
+.badge{display:inline-block;padding:1px 8px;border-radius:999px;font-size:11.5px;font-weight:700;white-space:nowrap}
+.b-ok{background:#14532d;color:#bbf7d0;border:1px solid #22c55e}
+.b-light{background:#78350f;color:#fde68a;border:1px solid #f59e0b}
+.b-no{background:#3f1d2e;color:#fecdd3;border:1px solid #fb7185}
+.capa{display:inline-block;background:#0f172a;border:1px solid var(--accent);color:#bae6fd;padding:1px 7px;border-radius:6px;font-size:11.5px;font-weight:700;white-space:nowrap}
+.legend{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0}
+.chip{display:inline-block;background:#1e293b;border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:12.5px}
+footer{border-top:1px solid var(--line);margin-top:26px;padding-top:14px;color:var(--muted);font-size:13px}
+.hidden{display:none!important}
+@media print{.toolbar,.nav{display:none}body{background:#fff;color:#111}.hero{background:#fff;color:#111}.card,table{background:#fff;color:#111;border-color:#bbb}.badge,.capa{border-color:#666;color:#111;background:#fff}}
+</style></head><body>
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-flex">
+      <img class="logo" src="logo_avworks_docencia.jpeg" alt="Logo AvWorks System" width="84" height="84">
+      <div>
+        <h1>Ataques y vulnerabilidades por capa OSI</h1>
+        <p>Las <strong>7 capas</strong> del modelo OSI y, en cada una, <strong>qué ataque</strong> ocurre, <strong>qué vulnerabilidad</strong> lo hace posible (CWE · OWASP), <strong>qué señal</strong> deja y <strong>dónde se practica hoy</strong> en AvWorks.</p>
+        <div class="pills"><span class="pill">7 capas · 66 filas</span><span class="pill">✅ 28 · 🟡 17 · ⛔ 21</span><span class="pill">Actualizada 2026-12-29</span><span class="pill">Solo laboratorio local · sin datos a SaaS</span></div>
+      </div>
+    </div>
+    <nav class="nav" aria-label="Secciones">
+      <a href="#capas">Las 7 capas</a><a href="#corr">Correlación</a><a href="#diag">Diagnóstico de abajo arriba</a><a href="#clase">Ejercicio de clase</a><a href="guia_deteccion.html">Ataques y señales</a><a href="guia_soc.html">Herramientas SOC</a>
+    </nav>
+  </div>
+</header>
+<div class="toolbar">
+  <div class="inner">
+    <button class="fbtn active" data-filter="all" aria-pressed="true">Todas (66)</button>
+    <button class="fbtn" data-filter="c7" aria-pressed="false">7 Aplicación (29)</button>
+    <button class="fbtn" data-filter="c6" aria-pressed="false">6 Presentación (6)</button>
+    <button class="fbtn" data-filter="c5" aria-pressed="false">5 Sesión (8)</button>
+    <button class="fbtn" data-filter="c4" aria-pressed="false">4 Transporte (6)</button>
+    <button class="fbtn" data-filter="c3" aria-pressed="false">3 Red (6)</button>
+    <button class="fbtn" data-filter="c2" aria-pressed="false">2 Enlace (7)</button>
+    <button class="fbtn" data-filter="c1" aria-pressed="false">1 Física (4)</button>
+    <input class="search" id="q" type="search" placeholder="Buscar ataque, CWE, capa o lab (ej. sqli, CWE-319, dns)" aria-label="Buscar">
+    <span class="count"><strong id="visible-count">66</strong> filas visibles</span>
+  </div>
+</div>
+<main class="wrap">
+<div class="card"><div class="legend">
+  <span class="badge b-ok">✅ Se practica hoy</span><span class="chip">hay lab/script y tráfico, captura o regla propia</span>
+  <span class="badge b-light">🟡 Simulable en local</span><span class="chip">sin el equipo real, con tráfico/logs del lab</span>
+<section id="capas">
+<h2>Las 7 capas (tal como las pinta la imagen)</h2>
+<p class="intro">Fuente: imagen <code>modelo_OSI.jpeg</code> («Modelo OSI en 1 tabla», Luis Miguel Zapata · Soporte TI y Redes). El diagnóstico va <strong>de abajo hacia arriba</strong>: cable → switch → IP → puerto → app, en el orden <strong>F-E-R-T-S-P-A</strong>.</p>
+<div class="table-wrap"><table><thead><tr><th>#</th><th>Capa</th><th>Qué hace</th><th>Ejemplos</th><th>Equipos</th><th>Unidad</th><th>En AvWorks (dónde se toca)</th></tr></thead><tbody>
+<tr><td>7</td><td><strong>Aplicación</strong></td><td>Servicios para los programas</td><td>HTTP, DNS, SMTP, SSH</td><td>Proxy, firewall de aplicación</td><td>Datos</td><td><code>labs/web-security/lab-01…08</code>, <code>targets/avworks-vuln-app</code>, <code>lab-03-ia-llm-seguridad</code>, <code>lab-15-ai-soc-copilot</code></td></tr>
+<tr><td>6</td><td><strong>Presentación</strong></td><td>Formato, cifrado, compresión</td><td>TLS*, UTF-8, JPEG</td><td>PC y servidor</td><td>Datos</td><td><code>ifct0109/lab-01-pki-tls-vpn</code>, <code>lab-06-criptografia-postcuantica</code>, <code>lab-17-cyberchef-offline</code></td></tr>
+<tr><td>5</td><td><strong>Sesión</strong></td><td>Abre, mantiene y cierra sesiones</td><td>NetBIOS, RPC</td><td>PC y servidor</td><td>Datos</td><td><code>web-security/lab-07-autenticacion-credenciales</code>, <code>lab-16-rutas-ad-grafo</code>, <code>ifct0109/lab-03-ad-ldap-sso</code></td></tr>
+<tr><td>4</td><td><strong>Transporte</strong></td><td>Puertos, extremo a extremo</td><td>TCP, UDP</td><td>Firewall (filtra puertos)</td><td>Segmento · Datagrama</td><td><code>network-security/lab-03-ddos-simulacion-controlada</code>, <code>scanning-enumeration/lab-02-enumeracion-servicios</code>, <code>lab-11-zeek-suricata-nsm</code></td></tr>
+<tr><td>3</td><td><strong>Red</strong></td><td>Direcciones IP y rutas</td><td>IPv4, IPv6, ICMP</td><td>Router, switch capa 3</td><td>Paquete</td><td><code>fundamentals/lab-01-red-local</code>, <code>network-security/lab-04-firewall-segmentacion</code>, <code>scanning-enumeration/lab-01-nmap-descubrimiento</code>, <code>lab-19-ot-ics-conceptual</code>, <code>scripts/ipv4_subnet.py</code> (subnetting/VLSM)</td></tr>
+<tr><td>2</td><td><strong>Enlace de datos</strong></td><td>Direcciones MAC y VLAN</td><td>Ethernet, Wi-Fi, 802.1Q</td><td>Switch, access point</td><td>Trama</td><td><code>network-security/lab-01-wireshark-redes</code>, <code>network-security/lab-05-wireless-airgorah</code></td></tr>
+<tr><td>1</td><td><strong>Física</strong> (empieza aquí)</td><td>Bits convertidos en señales</td><td>UTP, fibra, radio</td><td>Hub, repetidor</td><td>Bits</td><td>capa 1 <strong>virtual</strong> del lab: bridge y veth de Docker → <code>avanzado/lab-01-namespaces-cgroups</code></td></tr>
+</tbody></table></div>
+<div class="card warn"><strong>Tres matices:</strong> <strong>TLS* no encaja exacto en una capa</strong> (se estudia en la 6, se negocia en la 5 y viaja por la 4) · <strong>DNS está en la capa 7</strong> aunque su abuso se detecte con <code>dns.log</code> de red: la capa del protocolo no es la capa donde se ve la señal · <strong>el modelo OSI describe la red, no el host</strong>: LOLBin, ransomware, ClickFix o prompt injection se listan en la capa 7 con su límite.</div>
+</section>
+<section id="corr" class="filtersec">
+<h2>Correlación: capa → ataque → vulnerabilidad → señal → AvWorks</h2>
+<p class="intro"><strong>66 filas</strong> (✅ 28 · 🟡 17 · ⛔ 21): <strong>4 · 7 · 6 · 6 · 8 · 6 · 29</strong> por capa. Cuando una práctica no es una vulnerabilidad (reconocimiento, ofuscación) se dice en la propia celda. CWE, OWASP y ATT&amp;CK son <strong>orientativos</strong>: valida el identificador y la versión.</p>
+<div class="table-wrap"><table><thead><tr><th>#</th><th>Capa</th><th>Ataque o técnica</th><th>Vulnerabilidad (CWE · OWASP)</th><th>Superficie / equipo</th><th>Señal y log</th><th>En AvWorks</th></tr></thead><tbody>
+<tr class="item" data-block="c1"><td>1</td><td><span class="capa">1 Física</span></td><td><strong>Sabotaje o corte del medio</strong> (cable, fibra, radio)</td><td>Amenaza física de <strong>disponibilidad</strong> · A04</td><td>Cableado, rack</td><td>Pérdida total de enlace; sin log en el host</td><td><span class="badge b-no">⛔ conceptual</span> se valora en <code>ifct0109/lab-02-riesgo-bia-magerit-nist</code> y la recuperación (RPO/RTO) en <code>lab-04-backups-retencion-metricas</code></td></tr>
+<tr class="item" data-block="c1"><td>2</td><td><span class="capa">1 Física</span></td><td><strong>Interceptación pasiva del medio</strong> (TAP, robo de fibra, escucha de radio)</td><td>CWE-300 · A02</td><td>Medio físico</td><td>Ninguna en el host</td><td><span class="badge b-no">⛔ conceptual</span> exige acceso físico; fuera del alcance del lab</td></tr>
+<tr class="item" data-block="c1"><td>3</td><td><span class="capa">1 Física</span></td><td><strong>Interferencia o jamming</strong> de radio y AP físico no autorizado</td><td>Amenaza física · A05</td><td>Radio, AP</td><td>Caídas y reintentos de asociación</td><td><span class="badge b-no">⛔ conceptual</span> y <strong>prohibido</strong>: la normativa de interferencias queda fuera</td></tr>
+<tr class="item" data-block="c1"><td>4</td><td><span class="capa">1 Física</span></td><td><strong>Acceso físico a la toma o al puerto</strong> (roseta, switch, consola)</td><td>Control de acceso físico ausente · A05</td><td>Roseta, switch, hub</td><td>Conexión no inventariada</td><td><span class="badge b-no">⛔ conceptual</span> no hay rack ni cableado propio en el lab</td></tr>
+<tr class="item" data-block="c2"><td>5</td><td><span class="capa">2 Enlace</span></td><td><strong>ARP spoofing</strong> / envenenamiento de la caché ARP (T1557.002)</td><td>CWE-290 · A02 / A07</td><td>Segmento local (MAC)</td><td>MAC del gateway duplicada o cambiada; avisos de ARP duplicado</td><td><span class="badge b-light">🟡 simulable</span> se <strong>observa</strong> ARP/ICMP en pcap propio (<code>network-security/lab-01-wireshark-redes</code>); el envenenamiento no se ejecuta</td></tr>
+<tr class="item" data-block="c2"><td>6</td><td><span class="capa">2 Enlace</span></td><td><strong>MAC spoofing y MAC flooding</strong> (desbordar la tabla CAM)</td><td>CWE-290 · A07</td><td>Switch (access)</td><td>Muchas MAC nuevas en un puerto; MAC repetidas</td><td><span class="badge b-no">⛔ conceptual</span> haría falta un switch gestionado</td></tr>
+<tr class="item" data-block="c2"><td>7</td><td><span class="capa">2 Enlace</span></td><td><strong>VLAN hopping</strong> / doble etiquetado 802.1Q / DTP</td><td>Segmentación L2 ausente · A04</td><td>Switch capa 2, 802.1Q</td><td>Tráfico entre VLAN que no debería existir</td><td><span class="badge b-no">⛔ conceptual</span> el lab es una sola red bridge de Docker</td></tr>
+<tr class="item" data-block="c2"><td>8</td><td><span class="capa">2 Enlace</span></td><td><strong>Wi-Fi: deauth, handshake/PMKID y crackeo offline</strong></td><td>CWE-326 y CWE-521 · A07</td><td>AP y radio (Wi-Fi)</td><td>Deauth repetidos y asociaciones raras en el log del AP</td><td><span class="badge b-ok">✅ se practica</span> <code>network-security/lab-05-wireless-airgorah</code> (solo red propia o AP de laboratorio; <strong>retest con WPA3/PMF</strong>)</td></tr>
+<tr class="item" data-block="c2"><td>9</td><td><span class="capa">2 Enlace</span></td><td><strong>Red Wi-Fi abierta</strong> o sin 802.1X (acceso no autorizado a la capa 2)</td><td>CWE-306 · A05 / A07</td><td>AP, access point</td><td>Asociaciones sin autenticación</td><td><span class="badge b-light">🟡 simulable</span> el <code>lab-05</code> audita la red propia; un AP señuelo queda fuera del lab</td></tr>
+<tr class="item" data-block="c2"><td>10</td><td><span class="capa">2 Enlace</span></td><td><strong>Rogue DHCP</strong> / DHCP starvation</td><td>CWE-290 · A07</td><td>Segmento local</td><td>Dos servidores DHCP; pool agotado</td><td><span class="badge b-no">⛔ conceptual</span> no hay DHCP propio en el compose</td></tr>
+<tr class="item" data-block="c2"><td>11</td><td><span class="capa">2 Enlace</span></td><td><strong>Sniffing en modo promiscuo</strong> (captura de tramas propias)</td><td>CWE-319 si el tráfico va en claro · A02</td><td><code>lo</code> y bridge de Docker</td><td>Captura con <code>tcpdump</code>/Wireshark</td><td><span class="badge b-ok">✅ se practica</span> <code>network-security/lab-01-wireshark-redes</code> (HTTP y DNS del lab)</td></tr>
+<tr class="item" data-block="c3"><td>12</td><td><span class="capa">3 Red</span></td><td><strong>IP spoofing</strong> y ICMP redirect (T1095)</td><td>CWE-290 · A07</td><td>Paquete IPv4/IPv6</td><td>Origen incoherente (TTL, ruta); redirects en la captura</td><td><span class="badge b-no">⛔ conceptual</span> no se inyecta tráfico falso en el lab</td></tr>
+<tr class="item" data-block="c3"><td>13</td><td><span class="capa">3 Red</span></td><td><strong>Descubrimiento de hosts y rutas</strong> (T1018, ping sweep, traceroute)</td><td><strong>No es vulnerabilidad</strong>: reconocimiento · A09 si no queda registro</td><td>ICMP, router, switch capa 3</td><td>Barrido de ICMP/ARP; rutas consultadas</td><td><span class="badge b-ok">✅ se practica</span> <code>fundamentals/lab-01-red-local</code>, <code>scanning-enumeration/lab-01-nmap-descubrimiento</code></td></tr>
+<tr class="item" data-block="c3"><td>14</td><td><span class="capa">3 Red</span></td><td><strong>DDoS volumétrico</strong> (T1498, amplificación ICMP/UDP)</td><td>CWE-406 · A04</td><td>Router, enlace</td><td>Saturación del enlace; picos de paquetes</td><td><span class="badge b-no">⛔ conceptual</span> y <strong>prohibido</strong>; el equivalente permitido está en capa 4 y 7 (solo HTTP local)</td></tr>
+<tr class="item" data-block="c3"><td>15</td><td><span class="capa">3 Red</span></td><td><strong>DNS spoofing</strong> / envenenamiento de la caché DNS</td><td>CWE-350 y CWE-290 · A07</td><td>DNS, router</td><td>Respuestas DNS incoherentes; TTL anómalo en <code>dns.log</code></td><td><span class="badge b-no">⛔ conceptual</span> se estudia con el <code>dns.log</code> de tráfico propio de <code>lab-11</code></td></tr>
+<tr class="item" data-block="c3"><td>16</td><td><span class="capa">3 Red</span></td><td><strong>Segmentación plana</strong>: sin filtrado entre zonas (incluido Modbus/OT en la misma red)</td><td>Diseño y configuración de red · A04 / A05</td><td>Router, firewall</td><td>Tráfico entre zonas que no debería existir</td><td><span class="badge b-ok">✅ se practica</span> <code>network-security/lab-04-firewall-segmentacion</code> (iptables/nft y segmentación Docker) + <code>lab-19-ot-ics-conceptual</code></td></tr>
+<tr class="item" data-block="c3"><td>17</td><td><span class="capa">3 Red</span></td><td><strong>Servicios escuchando fuera de loopback</strong> (<code>0.0.0.0</code>)</td><td>CWE-1327 · A05</td><td>Host, contenedor</td><td><code>ss -tulpn</code> muestra <code>0.0.0.0:puerto</code></td><td><span class="badge b-ok">✅ se practica</span> <strong>regla del repo</strong>: los 3 targets solo en <code>127.0.0.1</code>; lo comprueba <code>scripts/docker_audit.sh</code> (solo lectura)</td></tr>
+<tr class="item" data-block="c4"><td>18</td><td><span class="capa">4 Transporte</span></td><td><strong>SYN flood</strong> / agotamiento de la tabla de conexiones</td><td>CWE-770 · A04</td><td>TCP, firewall de puertos</td><td>Conexiones a medio abrir; <code>SYN_RECV</code> acumuladas en <code>ss</code></td><td><span class="badge b-light">🟡 simulable</span> <code>network-security/lab-03-ddos-simulacion-controlada</code> (concepto, <strong>rate limiting</strong> y mitigación; sin flood real)</td></tr>
+<tr class="item" data-block="c4"><td>19</td><td><span class="capa">4 Transporte</span></td><td><strong>Escaneo de puertos y de servicios</strong> (T1046)</td><td>Superficie expuesta · A09 si no queda registro</td><td>TCP/UDP, puertos</td><td>Muchos SYN a puertos distintos en poco tiempo</td><td><span class="badge b-ok">✅ se practica</span> <code>scanning-enumeration/lab-01-nmap-descubrimiento</code> y <code>lab-02-enumeracion-servicios</code>; emulación segura <code>D4</code> (<code>lab-12-purple-team</code>)</td></tr>
+<tr class="item" data-block="c4"><td>20</td><td><span class="capa">4 Transporte</span></td><td><strong>Amplificación y reflexión UDP</strong> (DNS, NTP, memcached)</td><td>CWE-406 y CWE-941 · A04</td><td>UDP sin autenticación</td><td>Consultas pequeñas con respuestas enormes</td><td><span class="badge b-no">⛔ conceptual</span> y <strong>prohibido</strong> simularlo</td></tr>
+<tr class="item" data-block="c4"><td>21</td><td><span class="capa">4 Transporte</span></td><td><strong>C2 beaconing</strong> (T1071.001)</td><td>Abuso de protocolo · A09</td><td>Flujos TCP/UDP de salida</td><td>Conexiones periódicas con jitter bajo en <code>conn.log</code></td><td><span class="badge b-light">🟡 simulable</span> <code>lab-11-zeek-suricata-nsm</code> (Zeek <code>conn.log</code> sobre pcap propio)</td></tr>
+<tr class="item" data-block="c4"><td>22</td><td><span class="capa">4 Transporte</span></td><td><strong>Exfiltración de datos</strong> (T1048 / T1567)</td><td>CWE-200 · A04</td><td>Canales de salida</td><td>Volúmenes de salida anómalos; horarios raros</td><td><span class="badge b-no">⛔ conceptual</span> no hay DLP ni salida a Internet en el lab</td></tr>
+<tr class="item" data-block="c4"><td>23</td><td><span class="capa">4 Transporte</span></td><td><strong>Firewall de puertos ausente o permisivo</strong></td><td>Configuración · A05</td><td>Firewall (filtra puertos)</td><td>Puertos abiertos que no deberían estarlo</td><td><span class="badge b-ok">✅ se practica</span> <code>network-security/lab-04-firewall-segmentacion</code> + <code>scripts/docker_audit.sh</code></td></tr>
+<tr class="item" data-block="c5"><td>24</td><td><span class="capa">5 Sesión</span></td><td><strong>Session hijacking</strong> / reutilización de cookie (T1539)</td><td>CWE-384 y CWE-1004 · A07</td><td>Cookie de sesión de la app</td><td>Misma cookie desde otra IP o <code>UA</code> en el log de la app</td><td><span class="badge b-light">🟡 simulable</span> analogía con la cookie de la Vuln App en <code>web-security/lab-07-autenticacion-credenciales</code></td></tr>
+<tr class="item" data-block="c5"><td>25</td><td><span class="capa">5 Sesión</span></td><td><strong>Session fixation</strong> y sesión sin expiración</td><td>CWE-384 y CWE-613 · A07</td><td>Parámetro o cookie de sesión</td><td>Id de sesión que no cambia tras el login; token válido horas después</td><td><span class="badge b-light">🟡 simulable</span> con <code>curl</code> en el lab; la señal estaría en el log de la app</td></tr>
+<tr class="item" data-block="c5"><td>26</td><td><span class="capa">5 Sesión</span></td><td><strong>Token en la URL</strong> o en los logs</td><td>CWE-598 · A04 / A09</td><td>Query string, <code>Referer</code></td><td>Token visible en el campo <code>ruta</code> (<code>remote=IP METODO RUTA UA=</code>)</td><td><span class="badge b-light">🟡 simulable</span> el log de la app lo guardaría tal cual: criterio de detección de clase</td></tr>
+<tr class="item" data-block="c5"><td>27</td><td><span class="capa">5 Sesión</span></td><td><strong>MFA push bombing</strong> (T1621)</td><td>CWE-287 · A07</td><td>IdP / MFA</td><td>Prompts repetidos al mismo usuario</td><td><span class="badge b-no">⛔ conceptual</span> no hay MFA ni IdP en el lab</td></tr>
+<tr class="item" data-block="c5"><td>28</td><td><span class="capa">5 Sesión</span></td><td><strong>OAuth consent abuse</strong> (T1528 / T1550.001)</td><td>Confianza delegada · A01 / A07</td><td>SaaS, IdP</td><td>Concesiones de apps nuevas para un usuario</td><td><span class="badge b-no">⛔ conceptual</span></td></tr>
+<tr class="item" data-block="c5"><td>29</td><td><span class="capa">5 Sesión</span></td><td><strong>API token abuse</strong> (T1528 / T1078)</td><td>CWE-863 · A01</td><td>API, token</td><td>IP nueva + exceso de llamadas; token con <code>alg</code> alterado</td><td><span class="badge b-light">🟡 simulable</span> log de la app como analogía; el target expone <code>/api/token</code> y <code>/api/me</code> (ver fila 47)</td></tr>
+<tr class="item" data-block="c5"><td>30</td><td><span class="capa">5 Sesión</span></td><td><strong>SMB relay</strong> y captura-respuesta NTLM (T1557.001) + enumeración NetBIOS/RPC</td><td>CWE-294 · A07</td><td>NetBIOS, SMB, RPC</td><td>Autenticaciones NTLM desde hosts inesperados; consultas de enumeración</td><td><span class="badge b-no">⛔ conceptual</span> no hay SMB/NTLM real; las sesiones se modelan en <code>lab-16-rutas-ad-grafo</code> (<code>HasSession</code>)</td></tr>
+<tr class="item" data-block="c5"><td>31</td><td><span class="capa">5 Sesión</span></td><td><strong>Movimiento lateral</strong> (T1021)</td><td>Confianza entre hosts · A01 / A07</td><td>RDP, SMB, SSH; sesiones remotas</td><td>Logons remotos inusuales</td><td><span class="badge b-light">🟡 simulable</span> <code>lab-16-rutas-ad-grafo</code> (rutas <code>AdminTo</code>, <code>HasSession</code>) + Zeek/Wireshark propios</td></tr>
+<tr class="item" data-block="c6"><td>32</td><td><span class="capa">6 Presentación</span></td><td><strong>Tráfico sin cifrar</strong>: HTTP, FTP, credenciales en claro</td><td>CWE-319 · A02</td><td>PC y servidor (datos)</td><td>Credenciales y payload legibles en la captura</td><td><span class="badge b-ok">✅ se practica</span> <code>network-security/lab-01-wireshark-redes</code> (la Vuln App de <code>:5001</code> y el FTP de <code>:2121</code> son <strong>en claro a propósito</strong>)</td></tr>
+<tr class="item" data-block="c6"><td>33</td><td><span class="capa">6 Presentación</span></td><td><strong>Certificado no verificado</strong> o validación desactivada</td><td>CWE-295 · A02</td><td>TLS</td><td>Certificado autofirmado o cadena rota en el handshake (<code>ssl.log</code>)</td><td><span class="badge b-ok">✅ se practica</span> <code>ifct0109/lab-01-pki-tls-vpn</code> (CA, CSR, firma, verificación y CRL con OpenSSL)</td></tr>
+<tr class="item" data-block="c6"><td>34</td><td><span class="capa">6 Presentación</span></td><td><strong>Hash o algoritmo débil</strong> (MD5, SHA-1, RC4)</td><td>CWE-327 y CWE-328 · A02</td><td>Datos en reposo y en tránsito</td><td>Hashes sin sal, algoritmos obsoletos</td><td><span class="badge b-ok">✅ se practica</span> <code>system-security/lab-03-credenciales-hash-cracking-local</code> (diccionario y mitigación con hashing salado)</td></tr>
+<tr class="item" data-block="c6"><td>35</td><td><span class="capa">6 Presentación</span></td><td><strong>Fuerza criptográfica insuficiente</strong> y sin cripto-agilidad</td><td>CWE-326 · A02</td><td>Librerías, TLS, firmas</td><td>Inventario de algoritmos y su vida útil</td><td><span class="badge b-ok">✅ se practica</span> <code>lab-06-criptografia-postcuantica</code> (ML-KEM, ML-DSA, SLH-DSA; híbrido e inventario)</td></tr>
+<tr class="item" data-block="c6"><td>36</td><td><span class="capa">6 Presentación</span></td><td><strong>Downgrade / SSL stripping</strong></td><td>CWE-757 · A02</td><td>Negociación TLS</td><td>Negociación que baja a versión o suite débil</td><td><span class="badge b-light">🟡 simulable</span> conceptual con captura propia (Zeek <code>ssl.log</code> en <code>lab-11</code>); sin MITM real en el lab</td></tr>
+<tr class="item" data-block="c6"><td>37</td><td><span class="capa">6 Presentación</span></td><td><strong>Ofuscación y codificación</strong> del payload (T1027)</td><td><strong>Técnica del atacante</strong>, no vulnerabilidad · A09</td><td>Cuerpo de la petición, ficheros</td><td>base64, hex, gzip o JWT raros en el log</td><td><span class="badge b-ok">✅ se practica</span> <code>lab-17-cyberchef-offline</code> (decodificar y <strong>anotar la receta</strong>; <code>D10</code>)</td></tr>
+<tr class="item" data-block="c7"><td>38</td><td><span class="capa">7 Aplicación</span></td><td><strong>Inyección SQL</strong> (T1190)</td><td>CWE-89 · A03</td><td>App web (<code>/search</code>)</td><td>Payload SQL en <code>query</code> → log de la app y Suricata (<code>sid:1000001</code>)</td><td><span class="badge b-ok">✅ se practica</span> <code>web-security/lab-01-sql-injection</code>, Sigma <code>avworks_sqli.yml</code> (<code>lab-10</code>), Wazuh (<code>lab-09</code>), <code>D4</code></td></tr>
+<tr class="item" data-block="c7"><td>39</td><td><span class="capa">7 Aplicación</span></td><td><strong>XSS reflejado y XSS basado en DOM</strong> (T1059.007)</td><td>CWE-79 · A03</td><td>App web (<code>/greet</code>, <code>location.hash</code>)</td><td>Etiquetas y manejadores en <code>query</code> o en el fragmento → log de la app y Suricata (<code>sid:1000003</code>)</td><td><span class="badge b-ok">✅ se practica</span> <code>web-security/lab-02-xss</code> y <code>lab-06-xdom-dom-xss</code></td></tr>
+<tr class="item" data-block="c7"><td>40</td><td><span class="capa">7 Aplicación</span></td><td><strong>SSTI</strong> (plantillas en servidor)</td><td>CWE-1336 · A03</td><td>App web (<code>/greet</code> con <code>{{7*7}}</code>)</td><td>Llaves y operadores en la query</td><td><span class="badge b-ok">✅ se practica</span> <code>targets/avworks-vuln-app</code> + Sigma <code>avworks_ssti.yml</code> (<code>lab-10</code>)</td></tr>
+<tr class="item" data-block="c7"><td>41</td><td><span class="capa">7 Aplicación</span></td><td><strong>Path traversal</strong> (T1083)</td><td>CWE-22 · A01</td><td>App web (<code>/download?file=</code>)</td><td><code>../</code> y rutas absolutas en la query</td><td><span class="badge b-ok">✅ se practica</span> Sigma <code>avworks_path_traversal.yml</code> (<code>lab-10</code>) sobre el target</td></tr>
+<tr class="item" data-block="c7"><td>42</td><td><span class="capa">7 Aplicación</span></td><td><strong>SSRF</strong></td><td>CWE-918 · A10</td><td>App web (<code>/fetch?url=</code>) hacia la red interna</td><td>URL interna en la query → log de la app y Suricata (<code>sid:1000002</code>)</td><td><span class="badge b-ok">✅ se practica</span> <code>web-security/lab-04-ssrf</code> (apunta al servicio interno <code>:5000</code>, no al 5001)</td></tr>
+<tr class="item" data-block="c7"><td>43</td><td><span class="capa">7 Aplicación</span></td><td><strong>CSRF</strong></td><td>CWE-352 · A01</td><td>Sesión del navegador</td><td><code>POST</code> sin token desde otro origen</td><td><span class="badge b-ok">✅ se practica</span> <code>web-security/lab-08-csrf-file-upload</code></td></tr>
+<tr class="item" data-block="c7"><td>44</td><td><span class="capa">7 Aplicación</span></td><td><strong>Subida de fichero sin validación</strong> (camino a la web shell, T1505.003)</td><td>CWE-434 · A04</td><td>App web (<code>/upload</code>)</td><td>Extensión y MIME raros; fichero servido de vuelta</td><td><span class="badge b-ok">✅ se practica</span> <code>web-security/lab-08-csrf-file-upload</code>; la <strong>web shell</strong> posterior es <span class="badge b-no">⛔ conceptual</span> sin EDR de servidor</td></tr>
+<tr class="item" data-block="c7"><td>45</td><td><span class="capa">7 Aplicación</span></td><td><strong>IDOR / BOLA</strong> (T1190)</td><td>CWE-639 · A01</td><td>API y web (<code>/user/1</code>, <code>/api/orders</code>)</td><td>Ids ajenos o secuenciales en la ruta</td><td><span class="badge b-ok">✅ se practica</span> <code>web-security/lab-03-idor</code> + <code>targets/avworks-vuln-app</code></td></tr>
+<tr class="item" data-block="c7"><td>46</td><td><span class="capa">7 Aplicación</span></td><td><strong>Mass assignment</strong> y precio fijado por el cliente</td><td>CWE-915 · A04</td><td>API (<code>/api/orders</code>)</td><td>Campos no esperados (<code>price</code>, <code>role</code>) en el cuerpo</td><td><span class="badge b-ok">✅ se practica</span> <code>targets/avworks-vuln-app</code> + <code>docs/checklist_auditoria_50.md</code> (bloque de APIs)</td></tr>
+<tr class="item" data-block="c7"><td>47</td><td><span class="capa">7 Aplicación</span></td><td><strong>JWT sin firmar</strong> (<code>alg:none</code>)</td><td>CWE-347 · A07</td><td>API (<code>/api/token</code> → <code>/api/me</code>)</td><td>Token con la cabecera <code>alg</code> alterada</td><td><span class="badge b-light">🟡 simulable</span> target y checklist [3]; detección: log de la app / Suricata <code>sid:1000005–1000011</code> solo si ese tráfico está en el pcap</td></tr>
+<tr class="item" data-block="c7"><td>48</td><td><span class="capa">7 Aplicación</span></td><td><strong>API legacy con campos internos</strong> (<code>/api/v1/*</code>)</td><td>CWE-200 · A01</td><td>API</td><td>Ruta retirada que sigue recibiendo tráfico</td><td><span class="badge b-ok">✅ se practica</span> Sigma <code>avworks_api_v1_legacy.yml</code> (<code>lab-10</code>)</td></tr>
+<tr class="item" data-block="c7"><td>49</td><td><span class="capa">7 Aplicación</span></td><td><strong>Enumeración de usuarios y token débil</strong> en <code>/reset</code></td><td>CWE-204 y CWE-330 · A07</td><td>API (<code>POST /reset</code>)</td><td>Respuestas distintas por usuario; token predecible</td><td><span class="badge b-ok">✅ se practica</span> Sigma <code>avworks_reset_post.yml</code> (<code>lab-10</code>) + <code>docs/checklist_auditoria_50.md</code></td></tr>
+<tr class="item" data-block="c7"><td>50</td><td><span class="capa">7 Aplicación</span></td><td><strong>Campos sensibles de más</strong> en la respuesta</td><td>CWE-200 · A01</td><td>API (<code>/api/config</code>, <code>/api/v1/user/1</code>)</td><td>Hashes y <code>password</code> en el JSON</td><td><span class="badge b-ok">✅ se practica</span> <code>targets/avworks-vuln-app</code> + checklist [9]</td></tr>
+<tr class="item" data-block="c7"><td>51</td><td><span class="capa">7 Aplicación</span></td><td><strong>Password spraying</strong> (T1110.003)</td><td>CWE-307 · A07</td><td>App web (<code>/login</code>)</td><td>Muchos usuarios con pocos intentos cada uno → log de la app</td><td><span class="badge b-light">🟡 simulable</span> <code>curl</code> al <code>/login</code> + log de la app / regla Sigma propia (solo en el lab)</td></tr>
+<tr class="item" data-block="c7"><td>52</td><td><span class="capa">7 Aplicación</span></td><td><strong>Credential stuffing</strong> (T1110.004)</td><td>CWE-307 · A07</td><td>App web (<code>/login</code>)</td><td>Ráfagas rápidas de pares usuario/contraseña</td><td><span class="badge b-light">🟡 simulable</span> igual que la fila 51, con pares de credenciales de laboratorio</td></tr>
+<tr class="item" data-block="c7"><td>53</td><td><span class="capa">7 Aplicación</span></td><td><strong>Credenciales por defecto</strong> (T1078.001)</td><td>CWE-1392 · A07</td><td>App web (<code>/login</code>, <code>/admin</code>)</td><td>Login correcto en un servicio de laboratorio</td><td><span class="badge b-ok">✅ se practica</span> <code>fundamentals/lab-02-uso-credenciales</code> y <code>web-security/lab-07-autenticacion-credenciales</code></td></tr>
+<tr class="item" data-block="c7"><td>54</td><td><span class="capa">7 Aplicación</span></td><td><strong>Spearphishing</strong> (T1566.002)</td><td>Factor humano · A07 si acaba en credenciales</td><td>Email</td><td>Clic en el enlace; login de riesgo</td><td><span class="badge b-no">⛔ conceptual</span> no hay correo ni IdP en el lab</td></tr>
+<tr class="item" data-block="c7"><td>55</td><td><span class="capa">7 Aplicación</span></td><td><strong>Vishing</strong> (T1566.004)</td><td>Factor humano · proceso de helpdesk</td><td>Helpdesk (teléfono)</td><td>Llamada antes de resetear un MFA</td><td><span class="badge b-no">⛔ conceptual</span></td></tr>
+<tr class="item" data-block="c7"><td>56</td><td><span class="capa">7 Aplicación</span></td><td><strong>ClickFix</strong> (T1204.004 / T1059)</td><td>Factor humano y ejecución de comandos · A04</td><td>Endpoint del usuario</td><td>Comando de shell pegado por el usuario</td><td><span class="badge b-no">⛔ conceptual</span> sin EDR de endpoint</td></tr>
+<tr class="item" data-block="c7"><td>57</td><td><span class="capa">7 Aplicación</span></td><td><strong>Edge exploitation</strong> (T1190)</td><td>CWE-1104 · A06</td><td>Edge / CDN, proxy inverso</td><td>Exploit en el borde; cambio de configuración</td><td><span class="badge b-no">⛔ conceptual</span> no hay CDN ni proxy inverso en el compose</td></tr>
+<tr class="item" data-block="c7"><td>58</td><td><span class="capa">7 Aplicación</span></td><td><strong>DNS tunneling</strong> (T1071.004)</td><td>Abuso de protocolo · A09</td><td>DNS (capa 7 en la imagen; viaja sobre UDP/53)</td><td>Subdominios largos y codificados en <code>dns.log</code></td><td><span class="badge b-light">🟡 simulable</span> <code>lab-11-zeek-suricata-nsm</code> sobre pcap propio</td></tr>
+<tr class="item" data-block="c7"><td>59</td><td><span class="capa">7 Aplicación</span></td><td><strong>DDoS HTTP</strong> (T1498)</td><td>CWE-770 · A04</td><td>WAF y app</td><td>Subida de peticiones; alza de respuestas 5xx</td><td><span class="badge b-ok">✅ se practica</span> <code>network-security/lab-03-ddos-simulacion-controlada</code> (solo local; la variante de capa 3/4 es <span class="badge b-no">⛔</span>)</td></tr>
+<tr class="item" data-block="c7"><td>60</td><td><span class="capa">7 Aplicación</span></td><td><strong>Indirect prompt injection</strong> (ATLAS AML.T0051.001)</td><td>OWASP LLM01 · sin CWE estable</td><td>Agente de IA con herramientas</td><td>Llamada a herramienta no aprobada</td><td><span class="badge b-ok">✅ se practica</span> <code>lab-03-ia-llm-seguridad</code> y <code>lab-15-ai-soc-copilot</code></td></tr>
+<tr class="item" data-block="c7"><td>61</td><td><span class="capa">7 Aplicación</span></td><td><strong>Cadena de suministro</strong> (T1195.002)</td><td>CWE-494 y CWE-1104 · A06 / A08</td><td>Build y dependencias</td><td>Firma o hash que no coincide; CVE conocida</td><td><span class="badge b-light">🟡 simulable</span> <code>lab-04-supply-chain-sbom</code> (SBOM, CVE/CVSS/EPSS/KEV, secretos)</td></tr>
+<tr class="item" data-block="c7"><td>62</td><td><span class="capa">7 Aplicación</span></td><td><strong>Insider threat</strong> (T1078)</td><td>Control de acceso y revisión de logs · A01 / A09</td><td>Acceso interno a datos</td><td>Accesos o copias inusuales</td><td><span class="badge b-light">🟡 simulable</span> <code>network-security/lab-02-lectura-logs</code> + <code>ifct0109/lab-03-ad-ldap-sso</code> (altas y bajas)</td></tr>
+<tr class="item" data-block="c7"><td>63</td><td><span class="capa">7 Aplicación</span></td><td><strong>Cloud misconfiguration</strong></td><td>CWE-1188 · A05</td><td>Panel y API del cloud</td><td>Acceso público; política cambiada</td><td><span class="badge b-light">🟡 simulable</span> <code>cloud-infrastructure/lab-02-cloud-misconfiguracion</code> + <code>lab-01-seguridad-contenedores</code></td></tr>
+<tr class="item" data-block="c7"><td>64</td><td><span class="capa">7 Aplicación</span></td><td><strong>OT/ICS: escritura de consigna y de válvula</strong> (Modbus/TCP)</td><td>CWE-306 · IEC 62443</td><td>PLC y red industrial</td><td>Consigna fuera de rango; escritura sin lectura previa (R1–R4)</td><td><span class="badge b-ok">✅ se practica</span> <code>lab-19-ot-ics-conceptual</code> (<code>scripts/blue/ot_ics_lab.py</code>, <code>--check</code> 6/6)</td></tr>
+<tr class="item" data-block="c7"><td>65</td><td><span class="capa">7 Aplicación</span></td><td><strong>LOLBin abuse</strong> (T1218)</td><td><strong>Host</strong>: abuso de binarios firmados del sistema · A08</td><td>Endpoint</td><td>Binario firmado que ejecuta un payload</td><td><span class="badge b-no">⛔ conceptual</span> sin EDR ni Sysmon: está <strong>por encima</strong> de la capa 7</td></tr>
+<tr class="item" data-block="c7"><td>66</td><td><span class="capa">7 Aplicación</span></td><td><strong>Ransomware</strong> (T1486)</td><td><strong>Host</strong>: cifrado no autorizado de datos · A04</td><td>Endpoint</td><td>Escrituras y renombrados masivos</td><td><span class="badge b-no">⛔ conceptual</span> el rastro se estudia en <code>lab-13-autopsy-dfir</code> (borrados) y <code>lab-08-malware-analysis-yara</code></td></tr>
+</tbody></table></div>
+<div class="card"><strong>Trazabilidad con la guía de detección:</strong> los 23 ataques de <code>docs/guia_ataques_senales_deteccion.md</code> están todos en esta tabla. Mapa <code>ataque de la guía → fila OSI (capa)</code>: 1→54 (7) · 2→55 (7) · 3→56 (7) · 4→51 (7) · 5→52 (7) · 6→27 (5) · 7→24 (5) · 8→28 (5) · 9→57 (7) · 10→44 (7) · 11→38 (7) · 12→29 (5) · 13→61 (7) · 14→65 (7) · 15→31 (5) · 16→58 (7) · 17→21 (4) · 18→59 (7) · 19→22 (4) · 20→66 (7) · 21→60 (7) · 22→62 (7) · 23→63 (7).</div>
+<div class="card warn"><strong>Ataque ≠ vulnerabilidad: IA agéntica (ARTEX).</strong> Un agente ofensivo autónomo (familia AOF que describe Talos) <strong>no aporta una vulnerabilidad nueva</strong>: encadena las de siempre (filas 38–53) <strong>a velocidad máquina</strong>. Lo que cambia es la <strong>conducta</strong>, y se ve en varias capas: ráfaga de peticiones (fila 59, CWE-770), login y enumeración (51–52), balizas y periodicidad (21, <code>conn.log</code>), DNS fuera del proxy (A12 → <code>dns.log</code> ↔ <code>conn.log</code>) y prompt injection indirecta si lleva herramientas LLM (60). El umbral publicado (≥100 rutas y ≥50 errores 4xx por minuto e IP) es una <strong>señal</strong>, no la causa: <code>ARTEX_NOISE_PROFILE</code> viene <b>off</b> por defecto y <code>task_mode: ctf</code> desactiva el <i>pacing</i> (A13–A14), así que «ir despacio» es decisión del operador. El UA <code>artex-enrich</code> <b>no existe</b> en ese fork y <code>ARTEX-Assessment/1.0</code> es <b>opt-in</b> → IoC frágil, no IoA. Fuentes y límites: <code>docs/dossier_ia_agentica_deteccion.md</code> (A12–A16) · práctica: <code>labs/avanzado/lab-18-ia-agentica-deteccion/</code> y <code>lab-12-purple-team</code> · <b>no se instala</b> (AGPL-3.0 y prohibición de AOF en el aula).</div>
+</section>
+
+<section id="diag">
+<h2>Diagnóstico de abajo hacia arriba (el truco de la imagen)</h2>
+<p class="intro"><strong>cable → switch → IP → puerto → app</strong>, en el orden <strong>F-E-R-T-S-P-A</strong>. Solo se sube de capa cuando la de abajo está bien.</p>
+<div class="table-wrap"><table><thead><tr><th>Paso</th><th>Capa</th><th>Comando (solo <code>127.0.0.1</code>)</th><th>Qué se mira</th></tr></thead><tbody>
+<tr><td>0</td><td>—</td><td><code>bash scripts/avworks_panel.sh --estado</code></td><td>¿están arriba los contenedores del compose?</td></tr>
+<tr><td>1</td><td>1 Física</td><td><code>docker ps</code> · <code>ip -br link</code></td><td>contenedor vivo; la capa 1 del lab es el bridge y el veth de Docker</td></tr>
+<tr><td>2</td><td>2 Enlace</td><td>captura en <code>lo</code> (<code>network-security/lab-01-wireshark-redes</code>)</td><td>¿llegan tramas? ¿MAC y ARP coherentes?</td></tr>
+<tr><td>3</td><td>3 Red</td><td><code>ss -tulpn</code> filtrado por <code>5001</code>, <code>3000</code> y <code>2121</code></td><td>¿escucha en <code>127.0.0.1</code> y no en <code>0.0.0.0</code>?</td></tr>
+<tr><td>4</td><td>4 Transporte</td><td><code>python3 scripts/port_scan.py --host localhost --ports 5000-5001,3000</code> · <code>nmap -sV -p 5001,2121,3000 localhost</code></td><td>¿puerto abierto y servicio reconocido?</td></tr>
+<tr><td>5</td><td>5 Sesión</td><td><code>curl -s -i http://localhost:5001/login</code></td><td>¿se abre sesión? ¿la cookie tiene expiración y <code>HttpOnly</code>?</td></tr>
+<tr><td>6</td><td>6 Presentación</td><td><code>curl -sI http://localhost:5001/</code> · <code>openssl s_client</code> en el TLS propio de <code>ifct0109/lab-01-pki-tls-vpn</code></td><td>¿va cifrado? ¿con qué algoritmo y certificado?</td></tr>
+<tr><td>7</td><td>7 Aplicación</td><td><code>python3 scripts/recon.py --target http://localhost:5001</code> · <code>curl -s http://localhost:5001/logs</code></td><td>¿qué responde la app y qué queda registrado?</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="clase">
+<h2>Ejercicio de clase (45–60 min)</h2>
+<ol>
+<li>Coge <strong>3 filas</strong> de capas distintas: una ✅, una 🟡 y una ⛔.</li>
+<li>Para cada una escribe: capa · unidad (bits, trama, paquete, segmento, datos) · ataque o técnica ATT&amp;CK · vulnerabilidad (CWE y categoría OWASP) · superficie/equipo · señal y log.</li>
+<li>Para el ✅: ejecuta la práctica de la columna «En AvWorks», guarda la salida en <code>evidence/raw/</code> y anota en qué capa se ve.</li>
+<li>Para el 🟡: escribe el criterio de detección con el log local (aunque no haya herramienta real) y di <strong>qué campo falta</strong>.</li>
+<li>Para el ⛔: explica <strong>qué equipo o telemetría</strong> haría falta (TAP, switch gestionado, EDR, IdP, DLP) y por qué no se simula en el lab.</li>
+<li>Cierra con el diagnóstico de abajo arriba (sección anterior) sobre un fallo provocado a propósito: anota en qué paso lo detectas.</li>
+</ol>
+<div class="card warn"><strong>Reglas:</strong> solo laboratorio local (<code>127.0.0.1</code>) y tráfico propio; las filas ⛔ no se ejecutan aquí; nada de evidencias a SaaS (VirusTotal, ANY.RUN, Shodan…); ATT&amp;CK y CWE son orientativos y cambian de versión. <strong>Atribuir exige evidencia</strong>: se atribuye a técnicas y vulnerabilidades, no a culpables (ver <code>docs/seguridad_legal_etica.md</code>, «Atribuir sin relato»).</div>
+</section>
+</main>
+<footer class="wrap">
+  <p>AvWorks System · SSCE0110 · <strong>Ataques y vulnerabilidades por capa OSI — mapa docente</strong> · Fuente: imagen <code>modelo_OSI.jpeg</code> (Luis Miguel Zapata · Soporte TI y Redes) · <a href="docs/correlacion_ataques_osi.md">Versión Markdown</a> · <a href="guia_deteccion.html">Ataques y señales</a> · <a href="guia_soc.html">Herramientas SOC</a> · <a href="guia_auditoria.html">Checklist de auditoría (50)</a> · <a href="guia.html">Guía de funcionamiento</a> · <a href="roadmap.html">Roadmap</a> · <a href="PORTADA.html">Portada</a> · <a href="#top">↑ Volver arriba</a></p>
+</footer>
+<script>
+(function () {
+  var items = Array.prototype.slice.call(document.querySelectorAll('.item'));
+  var btns = Array.prototype.slice.call(document.querySelectorAll('[data-filter]'));
+  var q = document.getElementById('q');
+  var count = document.getElementById('visible-count');
+  var active = 'all';
+  function apply() {
+    var text = (q && q.value ? q.value : '').toLowerCase().trim();
+    var visible = 0;
+    items.forEach(function (l) {
+      var blk = l.getAttribute('data-block');
+      var okB = active === 'all' || active === blk;
+      var okT = !text || (l.textContent || '').toLowerCase().indexOf(text) !== -1;
+      var show = okB && okT;
+      l.classList.toggle('hidden', !show);
+      if (show) { visible += 1; }
+    });
+    if (count) { count.textContent = String(visible); }
+  }
+  btns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      btns.forEach(function (x) { x.classList.remove('active'); x.setAttribute('aria-pressed', 'false'); });
+      b.classList.add('active'); b.setAttribute('aria-pressed', 'true');
+      active = b.getAttribute('data-filter');
+      apply();
+    });
+  });
+  if (q) { q.addEventListener('input', apply); }
+  apply();
+})();
+</script>
+</body></html>

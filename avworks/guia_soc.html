@@ -1,0 +1,280 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Herramientas SOC — mapa docente (AvWorks System)</title><style>
+:root{--bg:#0b1220;--card:#111827;--line:#243044;--text:#e6edf3;--muted:#94a3b8;--accent:#38bdf8}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:radial-gradient(1200px 600px at 10% -10%,#1e3a8a33,transparent),var(--bg);color:var(--text);line-height:1.55;padding-bottom:30px}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+code{background:#1e293b;padding:1px 6px;border-radius:6px;font-size:.92em}
+.wrap{max-width:1120px;margin:0 auto;padding:0 18px}
+.hero{background:linear-gradient(135deg,#0ea5e9,#6366f1 55%,#a855f7);border-radius:0 0 22px 22px;padding:22px 0 20px}
+.hero-flex{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.logo{width:84px;height:84px;border-radius:18px;border:2px solid rgba(255,255,255,.55);box-shadow:0 10px 24px rgba(2,6,23,.4);flex:0 0 auto;background:#0b1220}
+.hero h1{margin:0 0 4px;font-size:clamp(26px,4vw,38px)}
+.hero p{margin:0;opacity:.95;max-width:86ch}
+.pills{margin-top:10px;display:flex;gap:8px;flex-wrap:wrap}
+.pill{display:inline-block;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);padding:4px 10px;border-radius:999px;font-size:12.5px;font-weight:700}
+.nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.nav a{color:#fff;background:rgba(11,18,32,.35);border:1px solid rgba(255,255,255,.35);padding:6px 11px;border-radius:999px;font-size:13.5px;font-weight:600}
+.nav a:hover{background:rgba(11,18,32,.65);text-decoration:none}
+.toolbar{position:sticky;top:0;z-index:5;background:#0b1220f2;border-bottom:1px solid var(--line);padding:10px 0;margin-bottom:10px}
+.toolbar .inner{max-width:1120px;margin:0 auto;padding:0 18px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.fbtn{background:#1e293b;color:var(--text);border:1px solid var(--line);padding:6px 12px;border-radius:999px;font-weight:600;cursor:pointer;font-size:13px}
+.fbtn.active{background:#0ea5e9;color:#06121f;border-color:#0ea5e9}
+.search{background:#0f1a2c;border:1px solid var(--line);border-radius:999px;padding:7px 13px;color:var(--text);min-width:220px;flex:1;max-width:340px}
+.count{color:var(--muted);font-size:13px}
+main{padding-top:18px}
+section{margin:0 0 30px;scroll-margin-top:70px}
+h2{font-size:clamp(21px,2.4vw,28px);margin:0 0 4px}
+.intro{color:var(--muted);margin:0 0 8px;max-width:88ch}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-top:10px}
+.card.warn{border-left:4px solid #f59e0b}
+.card.okc{border-left:4px solid #22c55e}
+table{width:100%;border-collapse:collapse;font-size:13.8px;background:var(--card);border:1px solid var(--line);margin:10px 0}
+th,td{padding:7px 9px;text-align:left;border-bottom:1px solid #1f2a3d;vertical-align:top}
+th{font-size:12.5px;text-transform:uppercase;letter-spacing:.03em;color:#94a3b8}
+.table-wrap{overflow-x:auto}
+ul,ol{margin:8px 0;padding-left:22px;color:#cbd5e1}
+li{margin:3px 0}
+.badge{display:inline-block;padding:1px 8px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap}
+.b-ok{background:#14532d;color:#bbf7d0;border:1px solid #22c55e}
+.b-light{background:#78350f;color:#fde68a;border:1px solid #f59e0b}
+.b-back{background:#1e3a8a;color:#bfdbfe;border:1px solid #60a5fa}
+.b-no{background:#3f1d2e;color:#fecdd3;border:1px solid #fb7185}
+.b-dup{background:#312e81;color:#c7d2fe;border:1px solid #818cf8}
+.legend{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0}
+.chip{display:inline-block;background:#1e293b;border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:12.5px}
+footer{border-top:1px solid var(--line);margin-top:26px;padding-top:14px;color:var(--muted);font-size:13px}
+.hidden{display:none!important}
+@media print{.toolbar,.nav{display:none}body{background:#fff;color:#111}.hero{background:#fff;color:#111}.card,table{background:#fff;color:#111;border-color:#bbb}.badge{border-color:#666}}
+</style></head><body>
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-flex">
+      <img class="logo" src="logo_avworks_docencia.jpeg" alt="Logo AvWorks System" width="84" height="84">
+      <div>
+        <h1>Herramientas SOC — mapa docente</h1>
+        <p>Las <strong>48 herramientas</strong> del mapa SOC (SIEM · CTI · EDR/XDR · SOAR · Red · DFIR) clasificadas para el aula: <strong>qué es cada una, de quién es, si corre en local y qué se practica hoy en AvWorks</strong>.</p>
+        <div class="pills"><span class="pill">48 herramientas · 6 capas</span><span class="pill">✅ 7 · 🟡 1 · 📚 10 · 🔁 2 · ⛔ 28</span><span class="pill">Actualizada 2026-12-20</span><span class="pill">Solo laboratorio local · sin datos a SaaS</span></div>
+      </div>
+    </div>
+    <nav class="nav" aria-label="Secciones">
+      <a href="#siem">01 SIEM</a><a href="#cti">02 CTI</a><a href="#edr">03 EDR/XDR</a><a href="#soar">04 SOAR</a><a href="#red">05 Red</a><a href="#dfir">06 DFIR</a>
+      <a href="#ruta">Ruta local</a><a href="#chuleta">Propietario → open</a><a href="#no-cabe">Qué no cabe</a><a href="#clase">En clase</a>
+    </nav>
+  </div>
+</header>
+<div class="toolbar">
+  <div class="inner">
+    <button class="fbtn active" data-filter="all" aria-pressed="true">Todas (48)</button>
+    <button class="fbtn" data-filter="siem" aria-pressed="false">SIEM</button>
+    <button class="fbtn" data-filter="cti" aria-pressed="false">CTI</button>
+    <button class="fbtn" data-filter="edr" aria-pressed="false">EDR/XDR</button>
+    <button class="fbtn" data-filter="soar" aria-pressed="false">SOAR</button>
+    <button class="fbtn" data-filter="red" aria-pressed="false">Red</button>
+    <button class="fbtn" data-filter="dfir" aria-pressed="false">DFIR</button>
+    <input class="search" id="q" type="search" placeholder="Buscar herramienta o capa (ej. wazuh, siem, dfir)" aria-label="Buscar herramienta">
+    <span class="count"><strong id="visible-count">48</strong> herramientas visibles</span>
+  </div>
+</div>
+<main class="wrap">
+<div class="card"><div class="legend">
+  <span class="badge b-ok">✅ En AvWorks</span><span class="chip">hay lab o script y se practica hoy</span>
+  <span class="badge b-light">🟡 Posible ligero</span><span class="chip">≤ 1–2 GB, sin VM (propuesta)</span>
+  <span class="badge b-back">📚 Backlog</span><span class="chip">necesita VM o más RAM</span>
+  <span class="badge b-dup">🔁 No duplicar</span><span class="chip">mismo rol que otra ya cubierta</span>
+  <span class="badge b-no">⛔ No local</span><span class="chip">propietaria, SaaS o 16+ GB → conceptual</span>
+</div></div>
+
+<section id="siem" class="filtersec">
+<h2>[01] SIEM — correlación, almacenamiento y alertas</h2>
+<p class="intro">El "cerebro" que recibe logs, correlaciona y alerta. En AvWorks: <strong>Wazuh</strong> (+ SCA/FIM/inventario con <code>agent_baseline_sca.py</code>).</p>
+<div class="table-wrap"><table><thead><tr><th>Herramienta</th><th>Tipo / licencia (verificar)</th><th>Estado</th><th>Dónde se practica / qué se hace en clase</th></tr></thead><tbody>
+<tr class="item" data-block="siem"><td><strong>Wazuh</strong></td><td>open · GPLv2</td><td><span class="badge b-ok">✅ En AvWorks</span></td><td><code>lab-09</code> (Docker, menú <code>D1</code>) + <code>agent_baseline_sca.py</code> (<code>D9</code>): logcollector, decoders/reglas, alertas JSON, MITRE, SCA/FIM</td></tr>
+<tr class="item" data-block="siem"><td><strong>Splunk</strong></td><td>propietario (free tier limitado)</td><td><span class="badge b-no">⛔ No local</span></td><td>conceptual: índice, SPL, dashboards; equivalente local = Wazuh</td></tr>
+<tr class="item" data-block="siem"><td><strong>Microsoft Sentinel</strong></td><td>SaaS (Azure)</td><td><span class="badge b-no">⛔ No local</span></td><td>conceptual: KQL, conectores, casos; sin datos del lab en la nube</td></tr>
+<tr class="item" data-block="siem"><td><strong>Elastic SIEM</strong></td><td>Licencia Elastic / SSPL; self-host 4–8 GB</td><td><span class="badge b-back">📚 Backlog</span></td><td>no cabe hoy; equivalente local = Wazuh</td></tr>
+<tr class="item" data-block="siem"><td><strong>Graylog</strong></td><td>open core (revisar); ~1–2 GB + OpenSearch</td><td><span class="badge b-dup">🔁 No duplicar</span></td><td>mismo rol que Wazuh en este lab; solo si se quiere log centralizado sin HIDS</td></tr>
+<tr class="item" data-block="siem"><td><strong>IBM QRadar</strong></td><td>propietario</td><td><span class="badge b-no">⛔ No local</span></td><td>conceptual: correlación y "ofensas"</td></tr>
+<tr class="item" data-block="siem"><td><strong>Security Onion</strong></td><td>open (revisar); <strong>16+ GB</strong> RAM</td><td><span class="badge b-back">📚 Backlog P3</span></td><td>suite IDS/NSM/SIEM completa; no cabe en el portátil</td></tr>
+<tr class="item" data-block="siem"><td><strong>GLORIA</strong> (S2 Grupo)</td><td>propietario · SIEM + gestión de incidentes (Argos · Tritón · emas · Hera)</td><td><span class="badge b-no">⛔ No local</span></td><td>conceptual: correlación, CMDB y SLA; equivalente local = <code>lab-09</code> (Wazuh) + <code>lab-10</code> (Sigma)</td></tr>
+</tbody></table></div>
+</section>
+<section id="cti" class="filtersec">
+<h2>[02] Inteligencia de amenazas (CTI) — enriquecer IoC y actores</h2>
+<p class="intro">Convertir "una IP rara" en contexto: quién, qué, desde cuándo. En AvWorks: <code>lab-07</code> (honeypot, IoC/IoA, EPSS/KEV) y <code>lab-02</code> (IoC vs IoA).</p>
+<div class="table-wrap"><table><thead><tr><th>Herramienta</th><th>Tipo / licencia (verificar)</th><th>Estado</th><th>Dónde se practica / qué se hace en clase</th></tr></thead><tbody>
+<tr class="item" data-block="cti"><td><strong>MISP</strong></td><td>open · AGPL-3.0 (verificado); con TheHive+Cortex 6–8 GB</td><td><span class="badge b-back">📚 Backlog P3</span></td><td>IoC compartidos, feeds, correlación</td></tr>
+<tr class="item" data-block="cti"><td><strong>OpenCTI</strong></td><td>open (revisar); Elastic+PostgreSQL+Redis ≈ 6–8 GB</td><td><span class="badge b-back">📚 Backlog P3</span></td><td>CTI en grafo (actores → técnicas → IoC)</td></tr>
+<tr class="item" data-block="cti"><td><strong>VirusTotal</strong></td><td>SaaS</td><td><span class="badge b-no">⛔ No local</span></td><td>conceptual (multimotor); <strong>prohibido subir muestras/hashes del lab</strong></td></tr>
+<tr class="item" data-block="cti"><td><strong>Recorded Future</strong></td><td>comercial</td><td><span class="badge b-no">⛔ No local</span></td><td>conceptual (CTI comercial)</td></tr>
+<tr class="item" data-block="cti"><td><strong>Shodan</strong></td><td>SaaS</td><td><span class="badge b-no">⛔ No local</span></td><td>conceptual; consulta manual solo de activos propios con autorización</td></tr>
+<tr class="item" data-block="cti"><td><strong>GreyNoise</strong></td><td>SaaS</td><td><span class="badge b-no">⛔ No local</span></td><td>conceptual: ruido de Internet vs ataque dirigido</td></tr>
+<tr class="item" data-block="cti"><td><strong>urlscan.io</strong></td><td>SaaS</td><td><span class="badge b-no">⛔ No local</span></td><td>conceptual (análisis de URL); solo URLs propias</td></tr>
+<tr class="item" data-block="cti"><td><strong>TERESA</strong> (S2 Grupo)</td><td>propietario · inteligencia (correlación semántica)</td><td><span class="badge b-no">⛔ No local</span></td><td>conceptual; equivalente local = <code>lab-07</code> (IoC/fuentes)</td></tr>
+<tr class="item" data-block="cti"><td><strong>CARMEN</strong> (S2 Grupo)</td><td>propietario · detección de compromiso por APT</td><td><span class="badge b-no">⛔ No local</span></td><td>conceptual; equivalente local = <code>lab-07</code> + <code>lab-12</code> + <code>lab-10</code></td></tr>
+</tbody></table></div>
+</section>
+
+<section id="edr" class="filtersec">
+<h2>[03] EDR / XDR — detección y respuesta en el endpoint</h2>
+<p class="intro">Agente en el equipo + telemetría + capacidad de respuesta. En AvWorks: Wazuh (<code>lab-09</code>), respuesta automática simulada (<code>D8</code>) y triaje (<code>lab-03</code>, <code>lab-13</code>).</p>
+<div class="table-wrap"><table><thead><tr><th>Herramienta</th><th>Tipo / licencia (verificar)</th><th>Estado</th><th>Dónde se practica / qué se hace en clase</th></tr></thead><tbody>
+<tr class="item" data-block="edr"><td><strong>Velociraptor</strong></td><td>open · AGPL-3.0</td><td><span class="badge b-back">📚 Backlog</span></td><td>triaje y DFIR en vivo (VM aislada); complemento open de Wazuh</td></tr>
+<tr class="item" data-block="edr"><td><strong>CrowdStrike</strong></td><td>comercial (SaaS)</td><td><span class="badge b-no">⛔ No local</span></td><td>conceptual: agente, telemetría, detección, respuesta</td></tr>
+<tr class="item" data-block="edr"><td><strong>Microsoft Defender</strong></td><td>comercial (en Windows/365)</td><td><span class="badge b-no">⛔ No local</span></td><td>conceptual: EDR/XDR y líneas base</td></tr>
+<tr class="item" data-block="edr"><td><strong>SentinelOne</strong></td><td>comercial</td><td><span class="badge b-no">⛔ No local</span></td><td>conceptual: autonomía de respuesta, rollback</td></tr>
+<tr class="item" data-block="edr"><td><strong>Sophos</strong></td><td>comercial</td><td><span class="badge b-no">⛔ No local</span></td><td>conceptual</td></tr>
+<tr class="item" data-block="edr"><td><strong>Cortex XDR</strong></td><td>comercial (Palo Alto)</td><td><span class="badge b-no">⛔ No local</span></td><td>conceptual</td></tr>
+<tr class="item" data-block="edr"><td><strong>Bitdefender</strong></td><td>comercial</td><td><span class="badge b-no">⛔ No local</span></td><td>conceptual</td></tr>
+<tr class="item" data-block="edr"><td><strong>CLAUDIA</strong> (S2 Grupo)</td><td>propietario · detección en endpoint (microClaudia: vacunación)</td><td><span class="badge b-no">⛔ No local</span></td><td>conceptual; equivalente local = Wazuh agente + <code>D9</code> (FIM/SCA)</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="soar" class="filtersec">
+<h2>[04] SOAR y gestión de casos — playbooks y seguimiento</h2>
+<p class="intro">Automatizar la respuesta y no perder el hilo del caso. En AvWorks: <code>active_response_lab.py</code> (<code>D8</code>) y <code>writeups/templates/runbook_caso.md</code>. Regla: <strong>lo que bloquea, con humano en el bucle</strong>.</p>
+<div class="table-wrap"><table><thead><tr><th>Herramienta</th><th>Tipo / licencia (verificar)</th><th>Estado</th><th>Dónde se practica / qué se hace en clase</th></tr></thead><tbody>
+<tr class="item" data-block="soar"><td><strong>Shuffle</strong></td><td>open (revisar licencia); Docker ≈ 1–2 GB</td><td><span class="badge b-back">📚 Backlog P2</span></td><td>SOAR: playbooks de enriquecimiento/notificación</td></tr>
+<tr class="item" data-block="soar"><td><strong>TheHive</strong> (+ Cortex)</td><td>open · AGPL-3.0</td><td><span class="badge b-back">📚 Backlog P3</span></td><td>gestión de casos e incidentes (sustituye a "Jira" para casos)</td></tr>
+<tr class="item" data-block="soar"><td><strong>n8n</strong></td><td>fair-code (Sustainable Use); self-host ≈ 500 MB–1 GB</td><td><span class="badge b-light">🟡 Posible ligero</span></td><td>orquestación genérica; alternativa ligera a Shuffle (P2)</td></tr>
+<tr class="item" data-block="soar"><td><strong>Cortex XSOAR</strong></td><td>comercial</td><td><span class="badge b-no">⛔ No local</span></td><td>conceptual de SOAR</td></tr>
+<tr class="item" data-block="soar"><td><strong>Tines</strong></td><td>SaaS</td><td><span class="badge b-no">⛔ No local</span></td><td>conceptual (playbooks colaborativos)</td></tr>
+<tr class="item" data-block="soar"><td><strong>Splunk SOAR</strong></td><td>comercial</td><td><span class="badge b-no">⛔ No local</span></td><td>conceptual</td></tr>
+<tr class="item" data-block="soar"><td><strong>Jira</strong></td><td>comercial / SaaS</td><td><span class="badge b-no">⛔ No local</span></td><td>en AvWorks el caso se documenta con <code>writeups/templates/</code> y <code>runbook_caso.md</code></td></tr>
+</tbody></table></div>
+</section>
+<section id="red" class="filtersec">
+<h2>[05] Monitoreo de red — tráfico en tiempo real</h2>
+<p class="intro">Ver lo que pasa en la red: registros de flujo, alertas por firmas y captura. En AvWorks: Zeek + Suricata (<code>lab-11</code>) y Wireshark (<code>N1</code>).</p>
+<div class="table-wrap"><table><thead><tr><th>Herramienta</th><th>Tipo / licencia (verificar)</th><th>Estado</th><th>Dónde se practica / qué se hace en clase</th></tr></thead><tbody>
+<tr class="item" data-block="red"><td><strong>Zeek</strong></td><td>open · BSD</td><td><span class="badge b-ok">✅ En AvWorks</span></td><td><code>lab-11</code> (Docker <code>docker/blue/nsm/</code>): registros conn/http/dns/ssl/files sobre pcap propio</td></tr>
+<tr class="item" data-block="red"><td><strong>Suricata</strong></td><td>open · GPLv2</td><td><span class="badge b-ok">✅ En AvWorks</span></td><td><code>lab-11</code>: IDS por firmas, <code>eve.json</code>, reglas propias</td></tr>
+<tr class="item" data-block="red"><td><strong>Wireshark</strong></td><td>open · GPLv2</td><td><span class="badge b-ok">✅ En AvWorks</span></td><td><code>lab-01-wireshark-redes</code> (menú <code>N1</code>): captura y lectura de tráfico propio en <code>lo</code></td></tr>
+<tr class="item" data-block="red"><td><strong>Snort</strong></td><td>open · GPLv2</td><td><span class="badge b-dup">🔁 No duplicar</span></td><td>mismo rol que Suricata (comparar Snort 3 vs Suricata en teoría)</td></tr>
+<tr class="item" data-block="red"><td><strong>Arkime</strong></td><td>open (Apache-2.0, verificar); 2–4 GB con OpenSearch</td><td><span class="badge b-back">📚 Backlog P3</span></td><td>PCAP a escala; alternativa ligera hoy: Zeek + Wireshark</td></tr>
+<tr class="item" data-block="red"><td><strong>NetworkMiner</strong></td><td>free edition de Windows (.NET)</td><td><span class="badge b-no">⛔ No local</span></td><td>conceptual en este portátil; alternativa: Wireshark + <code>tshark</code></td></tr>
+<tr class="item" data-block="red"><td><strong>Palo Alto Networks</strong></td><td>comercial (NGFW)</td><td><span class="badge b-no">⛔ No local</span></td><td>conceptual: firewall de red vs IDS; en AvWorks <code>lab-04-firewall-segmentacion</code> (<code>N4</code>)</td></tr>
+<tr class="item" data-block="red"><td><strong>GLORIA ICS</strong> (S2 Grupo)</td><td>propietario · sonda de monitorización ICS/OT</td><td><span class="badge b-no">⛔ No local</span></td><td>conceptual; se practica con el simulador Modbus del <code>lab-19</code></td></tr>
+<tr class="item" data-block="red"><td><strong>SCADARipper</strong> (S2 Grupo)</td><td>propietario · seguridad SCADA/OT</td><td><span class="badge b-no">⛔ No local</span></td><td>conceptual; <code>lab-19</code> + segmentación (<code>N4</code>)</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="dfir" class="filtersec">
+<h2>[06] DFIR y análisis de malware</h2>
+<p class="intro">Investigar qué pasó y qué dejó. En AvWorks: Autopsy + Sleuth Kit (<code>lab-13</code>), YARA (<code>lab-08</code>) y CyberChef offline (<code>lab-17</code>, <code>D10</code>).</p>
+<div class="table-wrap"><table><thead><tr><th>Herramienta</th><th>Tipo / licencia (verificar)</th><th>Estado</th><th>Dónde se practica / qué se hace en clase</th></tr></thead><tbody>
+<tr class="item" data-block="dfir"><td><strong>Autopsy</strong> (+ Sleuth Kit)</td><td>open · Apache-2.0 / GPL-CPL</td><td><span class="badge b-ok">✅ En AvWorks</span></td><td><code>lab-13</code> (menú <code>D5</code>): imagen propia, timeline, borrados, hashes</td></tr>
+<tr class="item" data-block="dfir"><td><strong>YARA</strong></td><td>open · BSD-like (revisar)</td><td><span class="badge b-ok">✅ En AvWorks</span></td><td><code>lab-08-malware-analysis-yara</code> (menú <code>X8</code>): reglas sobre EICAR/muestras inofensivas</td></tr>
+<tr class="item" data-block="dfir"><td><strong>CyberChef</strong></td><td>open · Apache-2.0; <strong>HTML estático: corre offline en el navegador</strong></td><td><span class="badge b-ok">✅ En AvWorks</span></td><td><code>lab-17-cyberchef-offline</code> (menú <code>D10</code>): base64, hex, URL, JWT, gzip, ROT13; 6 artefactos con <code>scripts/blue/cyberchef_artifacts.py</code></td></tr>
+<tr class="item" data-block="dfir"><td><strong>Ghidra</strong></td><td>open · Apache-2.0</td><td><span class="badge b-back">📚 Backlog P2</span></td><td>ingeniería inversa de binarios propios (<code>lab-23</code>); base: <code>lab-05</code> + <code>objdump</code></td></tr>
+<tr class="item" data-block="dfir"><td><strong>Volatility</strong></td><td>Volatility Software License (no OSI)</td><td><span class="badge b-back">📚 Backlog</span></td><td>forense de memoria (VM aislada); no copiar código; revisar licencia</td></tr>
+<tr class="item" data-block="dfir"><td><strong>Magnet AXIOM</strong></td><td>comercial</td><td><span class="badge b-no">⛔ No local</span></td><td>conceptual (suite forense de pago)</td></tr>
+<tr class="item" data-block="dfir"><td><strong>ANY.RUN</strong></td><td>SaaS (sandbox)</td><td><span class="badge b-no">⛔ No local</span></td><td>conceptual; <strong>no subir muestras</strong>; en AvWorks: <code>lab-08</code> + jaula</td></tr>
+</tbody></table></div>
+</section>
+<section id="ruta">
+<h2>Ruta 100 % local con lo que ya hay</h2>
+<ul>
+<li><strong>SIEM/HIDS:</strong> Wazuh (<code>lab-09</code>, <code>D1</code>) + inventario, FIM baseline y SCA (<code>D9</code>).</li>
+<li><strong>Detecciones portables:</strong> Sigma (<code>lab-10</code>, <code>D2</code>).</li>
+<li><strong>Red:</strong> Zeek + Suricata (<code>lab-11</code>, <code>D3</code>) y Wireshark (<code>lab-01-wireshark-redes</code>, <code>N1</code>).</li>
+<li><strong>Endpoint/DFIR:</strong> imagen forense + Autopsy/Sleuth Kit (<code>lab-13</code>, <code>D5</code>) y YARA (<code>lab-08</code>, <code>X8</code>).</li>
+<li><strong>Purple/validación:</strong> emulación segura (<code>lab-12</code>, <code>D4</code>).</li>
+<li><strong>Respuesta y caso:</strong> Active Response simulado (<code>D8</code>) + <code>writeups/templates/runbook_caso.md</code>.</li>
+<li><strong>IA local:</strong> copiloto SOC con Ollama (<code>lab-15</code>, <code>D7</code>; opcional por RAM).</li>
+<li><strong>DFIR/herramientas:</strong> CyberChef offline (<code>lab-17</code>, <code>D10</code>): un HTML en el navegador, sin servidor; 6 artefactos y respuestas con <code>scripts/blue/cyberchef_artifacts.py</code>.</li>
+</ul>
+</section>
+
+<section id="chuleta">
+<h2>Chuleta propietario → open (para el aula)</h2>
+<div class="table-wrap"><table><thead><tr><th>Del mapa SOC (propietaria/SaaS)</th><th>Equivalente abierto en AvWorks (o propuesto)</th></tr></thead><tbody>
+<tr><td>Splunk · Sentinel · QRadar · Elastic SIEM</td><td><strong>Wazuh</strong> (<code>lab-09</code>)</td></tr>
+<tr><td>CrowdStrike · Defender · SentinelOne · Sophos · Cortex XDR · Bitdefender</td><td><strong>Wazuh</strong> + <strong>Velociraptor</strong> (backlog) + Active Response simulado (<code>D8</code>)</td></tr>
+<tr><td>Cortex XSOAR · Splunk SOAR · Tines · Jira</td><td><strong>Shuffle/n8n</strong> (P2) · <strong>TheHive</strong> (P3) · plantillas + <code>runbook_caso.md</code> (hoy)</td></tr>
+<tr><td>Recorded Future · VirusTotal · Shodan · GreyNoise · urlscan.io</td><td><strong>MISP/OpenCTI</strong> (P3, backlog) · consulta manual autorizada (hoy)</td></tr>
+<tr><td>Arkime · NetworkMiner · Palo Alto</td><td><strong>Zeek+Suricata+Wireshark</strong> (hoy) · Arkime P3 · <code>nftables</code>/segmentación (<code>N4</code>)</td></tr>
+<tr><td>Magnet AXIOM · ANY.RUN</td><td><strong>Autopsy+Sleuth Kit</strong> (hoy) · YARA + jaula (<code>lab-08</code>)</td></tr>
+<tr><td>Security Onion</td><td><strong>Zeek + Suricata + Wazuh</strong> por separado (hoy)</td></tr>
+<tr><td>Graylog</td><td><strong>Wazuh</strong> (mismo rol; no duplicar)</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="no-cabe">
+<h2>Qué NO cabe hoy en este portátil (y por qué)</h2>
+<div class="table-wrap"><table><thead><tr><th>Suite</th><th>RAM aprox. (estimada)</th><th>Veredicto</th></tr></thead><tbody>
+<tr><td>Wazuh single-node</td><td>4–6 GB</td><td>cabe puntualmente; se levanta solo cuando se usa</td></tr>
+<tr><td>Security Onion</td><td>16+ GB</td><td>no cabe</td></tr>
+<tr><td>Elastic / OpenCTI / MISP+TheHive+Cortex</td><td>6–8 GB</td><td>no en simultáneo; backlog P3</td></tr>
+<tr><td>Arkime + OpenSearch</td><td>2–4 GB</td><td>backlog P3</td></tr>
+<tr><td>Shuffle / n8n</td><td>1–2 GB</td><td>posible en P2</td></tr>
+<tr><td>CyberChef (offline)</td><td>0 (navegador)</td><td>coste 0 · ✅ <code>lab-17-cyberchef-offline</code></td></tr>
+<tr><td>SaaS (Splunk Cloud, Sentinel, CrowdStrike, VT, ANY.RUN…)</td><td>nube</td><td><strong>no</strong> se usan con datos del lab</td></tr>
+</tbody></table></div>
+<div class="card"><strong>Propuestas de backlog (no instaladas):</strong>
+<ol>
+<li><strong>CyberChef offline ✅ (hecho 2026-12-20):</strong> <code>lab-17-cyberchef-offline</code> + <code>scripts/blue/cyberchef_artifacts.py</code> (6 artefactos, respuestas y <code>--check</code> 6/6; menú <code>D10</code>).</li>
+<li><strong>Shuffle o n8n (P2, 1–2 GB):</strong> playbook de notificación + enriquecimiento; nada de bloqueo automático sin persona.</li>
+<li><strong>Arkime (P3, 2–4 GB):</strong> replay de pcaps del <code>lab-11</code>; <strong>OpenCTI (P3)</strong> y <strong>Security Onion (P3)</strong>: solo con equipo/VM.</li>
+<li><strong>No duplicar:</strong> Snort (ya Suricata), Graylog/Elastic (ya Wazuh).</li>
+</ol></div>
+</section>
+<section id="clase">
+<h2>Cómo usarla en clase</h2>
+<ul>
+<li><code>labs/avanzado/lab-02-soc-blue-team</code> (práctica 6): rellenar la tabla de las 6 capas con las 48 herramientas marcando <strong>tipo</strong> y <strong>qué se practica en AvWorks</strong>.</li>
+<li><code>labs/ifct0109/lab-06-mapa-herramientas-open</code>: ampliar la chuleta propietario→open con 12 nombres (MF0487_3).</li>
+<li>Evaluación: "Análisis" y "Automatización" de <code>docs/rubrica_evaluacion.md</code> (justificar por función, licencia y encaje local; no marcas).</li>
+</ul>
+<div class="card warn"><strong>Reglas de la asignatura:</strong> solo laboratorio local (<code>127.0.0.1</code>) y datos propios; <strong>prohibido</strong> subir evidencias, hashes, URLs o muestras a VirusTotal, ANY.RUN, Shodan, urlscan.io, Tines… Licencias y tamaños <strong>se verifican</strong> en la versión concreta antes de instalar o redistribuir. Ver <code>docs/seguridad_legal_etica.md</code>.</div>
+</section>
+</main>
+<footer class="wrap">
+  <p>AvWorks System · SSCE0110 · <strong>Herramientas SOC — mapa docente</strong> · Fuente de la taxonomía: imagen <code>herramientas_SOC_2.jpeg</code> (Jemmie Orellana) · <a href="docs/guia_herramientas_soc.md">Versión Markdown</a> · <a href="docs/herramientas_blue_team.md">Catálogo blue team</a> · <a href="guia_auditoria.html">Checklist de auditoría</a> · <a href="guia.html">Guía de funcionamiento</a> · <a href="roadmap.html">Roadmap</a> · <a href="PORTADA.html">Portada</a> · <a href="#top">↑ Volver arriba</a></p>
+</footer>
+<script>
+(function () {
+  var items = Array.prototype.slice.call(document.querySelectorAll('.item'));
+  var secs = Array.prototype.slice.call(document.querySelectorAll('.filtersec'));
+  var btns = Array.prototype.slice.call(document.querySelectorAll('[data-filter]'));
+  var q = document.getElementById('q');
+  var count = document.getElementById('visible-count');
+  var active = 'all';
+  function apply() {
+    var text = (q && q.value ? q.value : '').toLowerCase().trim();
+    var visible = 0;
+    items.forEach(function (l) {
+      var blk = l.getAttribute('data-block');
+      var okB = active === 'all' || active === blk;
+      var okT = !text || (l.textContent || '').toLowerCase().indexOf(text) !== -1;
+      var show = okB && okT;
+      l.classList.toggle('hidden', !show);
+      if (show) { visible += 1; }
+    });
+    secs.forEach(function (s) {
+      var any = s.querySelector('.item:not(.hidden)');
+      s.classList.toggle('hidden', !any);
+    });
+    if (count) { count.textContent = String(visible); }
+  }
+  btns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      btns.forEach(function (x) { x.classList.remove('active'); x.setAttribute('aria-pressed', 'false'); });
+      b.classList.add('active'); b.setAttribute('aria-pressed', 'true');
+      active = b.getAttribute('data-filter');
+      apply();
+    });
+  });
+  if (q) { q.addEventListener('input', apply); }
+  apply();
+})();
+</script>
+</body></html>
+
+
+
+
+
