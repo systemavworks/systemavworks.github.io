@@ -66,3 +66,30 @@
 # El vídeo de la guía es inmutable (3 MB): caché larga
 /avworks/video_guia/*
   Cache-Control: public, max-age=31536000, immutable
+
+# URL limpias de la sección: Cloudflare Pages redirige /avworks/guia.html -> /avworks/guia,
+# así que el HTML se sirve SIN extensión y no casa con la regla /*.html. Se repite aquí la
+# misma política de revalidación para que nunca quede HTML viejo en el borde.
+/avworks/PORTADA
+  Cache-Control: public, max-age=0, must-revalidate
+
+/avworks/guia
+  Cache-Control: public, max-age=0, must-revalidate
+
+/avworks/guia_soc
+  Cache-Control: public, max-age=0, must-revalidate
+
+/avworks/guia_osi
+  Cache-Control: public, max-age=0, must-revalidate
+
+/avworks/guia_auditoria
+  Cache-Control: public, max-age=0, must-revalidate
+
+/avworks/guia_deteccion
+  Cache-Control: public, max-age=0, must-revalidate
+
+/avworks/AvWorks_lab
+  Cache-Control: public, max-age=0, must-revalidate
+
+/avworks/progreso_alumno
+  Cache-Control: public, max-age=0, must-revalidate
