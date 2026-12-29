@@ -456,8 +456,8 @@ table.checktbl{width:100%;border-collapse:collapse;font-size:.84rem;min-width:82
 .res-card h4{font-size:.98rem;font-weight:700;color:var(--ink)}
 .res-card p{font-size:.8rem;color:var(--muted);flex:1}
 .res-card .rl{font-size:.76rem;font-weight:700;color:var(--rc,var(--blue));display:flex;align-items:center;gap:6px}
-.video-card{grid-column:span 2;padding:0;overflow:hidden}
-.video-card video{width:100%;display:block;background:#0B1B33;aspect-ratio:16/9;object-fit:cover}
+.video-card{grid-column:span 2;max-width:540px;padding:0;overflow:hidden}
+.video-card video{width:100%;height:auto;display:block;background:#0B1B33;aspect-ratio:16/9;object-fit:contain}
 .video-fallback{display:none;aspect-ratio:16/9;background:linear-gradient(140deg,var(--blue-l),var(--cyan-l),var(--teal-l));align-items:center;justify-content:center;flex-direction:column;gap:10px;text-align:center;padding:24px}
 .video-fallback .play{width:64px;height:64px;border-radius:50%;background:linear-gradient(140deg,var(--blue),var(--cyan));color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.4rem;box-shadow:0 10px 26px rgba(36,87,230,.35)}
 .video-card.failed video{display:none}
@@ -1091,7 +1091,7 @@ footer a:hover{color:#fff;text-decoration:none}
     <div>
       <span class="eyebrow">07 · Biblioteca del curso</span>
       <h2><span class="sec-ico" style="background:var(--sky-l);color:var(--sky)">📚</span> Guías, vídeo y plantillas</h2>
-      <p>Los documentos originales del repositorio, el vídeo-guía de 84 s y las plantillas de entrega. Todo enlazado desde el propio proyecto.</p>
+      <p>Los documentos originales del repositorio, el vídeo-guía (1:58, con subtítulos y capítulos) y las plantillas de entrega. Todo enlazado desde el propio proyecto.</p>
     </div>
     <span class="sec-num">07</span>
   </div>
