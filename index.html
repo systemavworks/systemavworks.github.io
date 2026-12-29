@@ -248,7 +248,7 @@
         <a href="#precios" class="nav__link">Precios</a>
         <a href="#stack" class="nav__link">Stack</a>
         <a href="#proyectos" class="nav__link">Proyectos</a>
-        <a href="/avworks/" class="nav__link">Formación</a>
+        <a href="/avworks/" class="nav__link">Laboratorio</a>
         <a href="/about" class="nav__link">Sobre mí</a>
         <a href="#contacto" class="nav__link nav__link--cta">Presupuesto</a>
       </nav>
@@ -475,7 +475,9 @@
           </div>
           <h3 class="card__title">Seguridad & Auditoría</h3>
           <p class="card__desc">Análisis de seguridad, hardening de aplicaciones y soluciones privacy-first para proyectos con datos sensibles.</p>
+          <p class="card__benefit">→ Auditamos con nuestro propio <strong>laboratorio de pentesting</strong>: 79 fichas prácticas y 50 checks de auditoría.</p>
           <a href="mailto:contacto@avstack.es?subject=Consulta%3A%20Auditor%C3%ADa%20de%20Seguridad" class="card__link">Solicitar auditoría →</a>
+          <a href="/avworks/" class="card__link">Ver el laboratorio de pentesting →</a>
         </article>
         <article class="card">
           <div class="card__header">
@@ -510,12 +512,65 @@
             <div class="card__icon">🎓</div>
             <span class="card__num">09</span>
           </div>
-          <h3 class="card__title">Formación: laboratorio AvWorks System</h3>
-          <p class="card__desc">Guía abierta de nuestro laboratorio docente de hacking ético y blue team (SSCE0110 · IFCT0109): 79 fichas, 19 labs de ampliación, 6 talleres, 48 herramientas SOC y 50 checks de auditoría.</p>
-          <p class="card__benefit">→ Material propio, gratuito y sin cuentas: se practica en 127.0.0.1.</p>
-          <a href="/avworks/" class="card__link">Ver la guía del laboratorio →</a>
+          <h3 class="card__title">Laboratorio de pentesting AvWorks System</h3>
+          <p class="card__desc">Nuestro laboratorio propio de <strong>pentesting y blue team</strong> (SSCE0110 · IFCT0109), abierto como guía: 79 fichas prácticas, 19 labs de ampliación, 6 talleres, 44 simuladores de ataque, 48 herramientas SOC y 50 checks de auditoría.</p>
+          <p class="card__benefit">→ Material propio y gratuito, sin cuentas: todo se practica en 127.0.0.1.</p>
+          <a href="/avworks/" class="card__link">Entrar al laboratorio de pentesting →</a>
         </article>
       </div>
+    </div>
+  </section>
+
+  <!-- ===== LABORATORIO DE PENTESTING (AvWorks System) ===== -->
+  <section id="laboratorio" class="services">
+    <div class="container">
+      <div class="section__header" data-animate>
+        <span class="section__label">Seguridad ofensiva y defensiva</span>
+        <h2 class="section__title">Laboratorio de pentesting AvWorks System</h2>
+        <p class="section__desc">No auditamos «de oídas»: tenemos nuestro propio <strong>laboratorio de pentesting y blue team</strong> y lo abrimos como guía pública. Todo se practica en local, con autorización escrita y evidencia trazable.</p>
+      </div>
+      <div class="services__grid" data-stagger>
+        <article class="card">
+          <div class="card__header">
+            <div class="card__icon">🔬</div>
+            <span class="card__num">79 fichas</span>
+          </div>
+          <h3 class="card__title">Guía lab a lab</h3>
+          <p class="card__desc">79 fichas con objetivo, comandos copiables, resultado esperado y evidencia: web (SQLi, XSS, SSRF, IDOR), red, sistema, cloud, metodología y reporting.</p>
+          <a href="/avworks/guia" class="card__link">Ver la guía de funcionamiento →</a>
+        </article>
+        <article class="card">
+          <div class="card__header">
+            <div class="card__icon">🧾</div>
+            <span class="card__num">50 checks</span>
+          </div>
+          <h3 class="card__title">Checklist de auditoría</h3>
+          <p class="card__desc">Las 50 comprobaciones que usamos en una auditoría, en 5 bloques (recon · auth · APIs y lógica · inyecciones · AD/IA), con PoC y estado: 24 ✅ · 13 🟡 · 13 ⛔.</p>
+          <a href="/avworks/guia_auditoria" class="card__link">Ver la checklist de 50 checks →</a>
+        </article>
+        <article class="card">
+          <div class="card__header">
+            <div class="card__icon">🛡️</div>
+            <span class="card__num">48 + 23</span>
+          </div>
+          <h3 class="card__title">Blue team y detección</h3>
+          <p class="card__desc">48 herramientas SOC en 6 capas (SIEM, CTI, EDR/XDR, SOAR, Red, DFIR), 23 ataques con su señal de detección y el mapa de ataques por capa OSI.</p>
+          <a href="/avworks/guia_soc" class="card__link">Ver herramientas SOC y señales →</a>
+        </article>
+        <article class="card">
+          <div class="card__header">
+            <div class="card__icon">🎒</div>
+            <span class="card__num">79 misiones</span>
+          </div>
+          <h3 class="card__title">Campus de prácticas</h3>
+          <p class="card__desc">79 misiones, 7 medallas y 6 rangos, con 83 preguntas de repaso y simulacro cronometrado orientativo. El progreso vive en el navegador: sin cuentas ni registros.</p>
+          <a href="/avworks/AvWorks_lab" class="card__link">Abrir el campus →</a>
+        </article>
+      </div>
+      <p style="margin-top:22px;display:flex;gap:12px;flex-wrap:wrap">
+        <a href="/avworks/" class="btn btn--primary">Entrar al laboratorio de pentesting</a>
+        <a href="mailto:contacto@avstack.es?subject=Consulta%3A%20Auditor%C3%ADa%20de%20Seguridad" class="btn btn--outline">Pedir una auditoría con este método</a>
+      </p>
     </div>
   </section>
 
@@ -1012,7 +1067,7 @@
           <a href="tel:+34611085046" class="footer__nav-link">+34 611 08 50 46</a>
           <a href="https://github.com/systemavworks" target="_blank" rel="noopener" class="footer__nav-link">GitHub ↗</a>
           <a href="https://guardianos.es" target="_blank" rel="noopener" class="footer__nav-link">GuardianOS ↗</a>
-          <a href="/avworks/" class="footer__nav-link">Formación · AvWorks ↗</a>
+          <a href="/avworks/" class="footer__nav-link">Laboratorio de pentesting ↗</a>
           <a href="/about" class="footer__nav-link">Sobre mí ↗</a>
         </div>
       </div>
