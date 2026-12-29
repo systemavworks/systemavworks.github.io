@@ -1,155 +1,402 @@
 <!DOCTYPE html>
-<html lang="es"><head><meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AvWorks System — Laboratorio de Hacking Ético (SSCE0110 · IFCT0109)</title>
-<meta name="description" content="Guía pública de AvWorks System: laboratorio docente de hacking ético y blue team que corre solo en 127.0.0.1. 79 fichas, 19 labs de ampliación, 6 talleres IFCT0109, 48 herramientas SOC y 50 checks de auditoría.">
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AvWorks System — Laboratorio de pentesting y blue team (SSCE0110 · IFCT0109)</title>
+<meta name="description" content="Guía abierta del laboratorio AvWorks System: 79 fichas de pentesting, 50 checks de auditoría, 48 herramientas SOC y un campus con 79 misiones. Todo se practica en 127.0.0.1.">
 <link rel="canonical" href="https://avstack.es/avworks/">
 <meta name="robots" content="index, follow">
-<meta name="theme-color" content="#0b1220">
+<meta name="theme-color" content="#0a0a0f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0b1220;--card:#111827;--bd:#334155;--tx:#e6edf3;--ok:#4ade80;--warn:#facc15;--bad:#f87171;--lk:#7dd3fc}
-*{box-sizing:border-box}
-body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--tx);margin:0;line-height:1.55}
-a{color:var(--lk)}code{background:#1e293b;padding:2px 6px;border-radius:6px;font-size:.92em}
-.wrap{max-width:1080px;margin:0 auto;padding:20px}
-header.top{position:sticky;top:0;background:rgba(11,18,32,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--bd);z-index:5}
-header.top .wrap{display:flex;gap:14px;align-items:center;flex-wrap:wrap;padding:10px 20px}
-.brand{font-weight:800}
-nav a{margin-right:14px;text-decoration:none;font-size:14px}
-.tag{margin-left:auto;font-size:12px;border:1px solid var(--bd);border-radius:999px;padding:3px 10px;opacity:.9}
-.hero{background:linear-gradient(135deg,#0ea5e9,#6366f1 55%,#a855f7);border-radius:18px;padding:28px;margin-top:20px}
-.hero h1{font-size:38px;margin:0 0 6px}
-.hero p{margin:0;font-size:17px;max-width:70ch}
-.badges{margin-top:14px}
-.badges span{display:inline-block;margin:6px 6px 0 0;padding:6px 12px;border-radius:999px;background:#fff;color:#111;font-weight:700;font-size:13px}
-h2{font-size:24px;margin:34px 0 10px;border-bottom:1px solid var(--bd);padding-bottom:6px}
-h3{margin:0 0 6px;font-size:17px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
-.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px}
-.card p{margin:6px 0 0;font-size:14px;opacity:.92}
-.card .meta{font-size:12px;opacity:.7;margin-bottom:6px}
-table{width:100%;border-collapse:collapse;font-size:14px;margin-top:10px}
-th,td{border:1px solid var(--bd);padding:8px 10px;text-align:left;vertical-align:top}
-th{background:#0f172a}
-pre{background:#0f172a;border:1px solid var(--bd);border-radius:12px;padding:14px;overflow-x:auto;font-size:13px}
-.note{border-left:4px solid var(--warn);background:#1f2937;border-radius:0 12px 12px 0;padding:12px 14px;margin-top:14px;font-size:14px}
-.legal{border-left:4px solid var(--bad);background:#1f2937;border-radius:0 12px 12px 0;padding:12px 14px;font-size:14px}
-details{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px 14px;margin-top:10px}
-summary{cursor:pointer;font-weight:700}
-footer{margin:40px 0 24px;font-size:13px;opacity:.85;border-top:1px solid var(--bd);padding-top:14px}
-.ok{color:var(--ok)}.warn{color:var(--warn)}.bad{color:var(--bad)}
-</style></head><body>
+:root{
+  --bg:#0a0a0f; --surface:#13131a; --elevated:#1a1a24;
+  --tx:#f0f0f5; --tx2:#a0a0b0; --tx3:#6d6d80;
+  --violet:#8b5cf6; --cyan:#06b6d4; --green:#10b981; --amber:#f59e0b; --red:#ef4444;
+  --grad:linear-gradient(135deg,#8b5cf6,#06b6d4);
+  --bd:rgba(255,255,255,.08); --bd2:rgba(255,255,255,.18);
+  --r:16px; --r-lg:24px;
+  --sh:0 8px 30px rgba(0,0,0,.5);
+  --max:1200px;
+  --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--tx);font-family:'Inter',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+  line-height:1.6;font-size:16px;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:
+    radial-gradient(900px 520px at 12% -8%,rgba(139,92,246,.20),transparent 60%),
+    radial-gradient(760px 460px at 92% 4%,rgba(6,182,212,.14),transparent 62%);}
+.wrap{width:100%;max-width:var(--max);margin:0 auto;padding:0 24px;position:relative;z-index:1}
+a{color:inherit;text-decoration:none}
+strong{font-weight:700;color:#fff}
+code{font-family:var(--mono);font-size:.88em;background:rgba(255,255,255,.06);border:1px solid var(--bd);
+  padding:.12em .4em;border-radius:6px;color:#cbb8ff}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:8px}
 
-<header class="top"><div class="wrap">
-  <span class="brand">AvWorks System</span>
-  <nav>
-    <a href="#empezar">Empezar</a>
-    <a href="#guias">Guías</a>
-    <a href="#campus">Campus</a>
-    <a href="#fuentes">Fuentes</a>
-    <a href="#faq">FAQ</a>
-    <a href="#legal">Legal</a>
-  </nav>
-  <span class="tag"><a href="/" title="Volver a avstack.es">← avstack.es</a></span>
-</div></header>
+/* ---------- header ---------- */
+.top{position:sticky;top:0;z-index:50;background:rgba(10,10,15,.82);backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--bd)}
+.top__in{display:flex;align-items:center;gap:20px;height:68px}
+.brand{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:-.01em;font-size:1.05rem}
+.brand__mark{width:34px;height:34px;border-radius:10px;background:var(--grad);display:grid;place-items:center;
+  font-family:var(--mono);font-weight:700;font-size:1rem;color:#0a0a0f;box-shadow:0 6px 18px rgba(139,92,246,.35)}
+.brand small{display:block;font-size:.68rem;font-weight:500;color:var(--tx3);letter-spacing:.06em;text-transform:uppercase}
+.nav{display:flex;gap:26px;margin-left:auto;font-size:.9rem;color:var(--tx2)}
+.nav a{transition:color .2s ease}
+.nav a:hover{color:#fff}
+.top .btn{flex:0 0 auto}
+@media (max-width:900px){.nav{display:none}}
 
-<main class="wrap">
+/* ---------- botones ---------- */
+.btn{display:inline-flex;align-items:center;gap:9px;padding:.8rem 1.35rem;border-radius:999px;
+  font-weight:600;font-size:.92rem;border:1px solid transparent;cursor:pointer;
+  transition:transform .2s ease,box-shadow .2s ease,background .2s ease,border-color .2s ease;white-space:nowrap}
+.btn--primary{background:var(--grad);color:#07070c;box-shadow:0 10px 28px rgba(139,92,246,.35)}
+.btn--primary:hover{transform:translateY(-2px);box-shadow:0 16px 38px rgba(139,92,246,.45)}
+.btn--outline{border-color:var(--bd2);color:var(--tx);background:rgba(255,255,255,.02)}
+.btn--outline:hover{border-color:var(--violet);background:rgba(139,92,246,.10);transform:translateY(-2px)}
+.btn--ghost:hover{color:#fff;border-color:var(--bd2)}
+
+/* ---------- hero ---------- */
+.hero{padding:84px 0 56px;position:relative}
+.hero .eyebrow{font-family:var(--mono);font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--cyan);margin-bottom:18px;display:flex;align-items:center;gap:10px}
+.hero .eyebrow::before{content:"";width:28px;height:1px;background:var(--grad)}
+.hero h1{font-size:clamp(2.3rem,5.2vw,3.9rem);line-height:1.05;letter-spacing:-.03em;font-weight:800;
+  max-width:20ch;margin-bottom:20px}
+.hero h1 .grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .lead{font-size:clamp(1.02rem,1.5vw,1.18rem);color:var(--tx2);max-width:62ch;margin-bottom:32px}
+.hero .cta{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:56px}
+
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:14px;
+  border-top:1px solid var(--bd);padding-top:28px}
+.stat{background:var(--surface);border:1px solid var(--bd);border-radius:var(--r);padding:18px 18px 16px;
+  transition:border-color .2s ease,transform .2s ease}
+.stat:hover{border-color:var(--bd2);transform:translateY(-2px)}
+.stat b{display:block;font-family:var(--mono);font-size:1.75rem;font-weight:700;line-height:1;
+  background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat span{display:block;margin-top:8px;font-size:.76rem;letter-spacing:.08em;text-transform:uppercase;color:var(--tx3)}
+
+/* ---------- secciones ---------- */
+.section{padding:64px 0;border-top:1px solid var(--bd)}
+.section__head{max-width:66ch;margin-bottom:34px}
+.section__label{font-family:var(--mono);font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:var(--violet)}
+.section h2{font-size:clamp(1.6rem,3vw,2.2rem);letter-spacing:-.02em;line-height:1.15;margin:10px 0 12px}
+.section__sub{color:var(--tx2);font-size:1rem}
+
+/* ---------- pasos ---------- */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;margin-bottom:22px}
+.step{background:var(--surface);border:1px solid var(--bd);border-radius:var(--r-lg);padding:24px;
+  transition:border-color .2s ease,transform .2s ease}
+.step:hover{border-color:var(--bd2);transform:translateY(-3px)}
+.step__n{width:38px;height:38px;border-radius:12px;background:rgba(139,92,246,.14);border:1px solid rgba(139,92,246,.35);
+  display:grid;place-items:center;font-family:var(--mono);font-weight:700;color:#c4b5fd;margin-bottom:14px}
+.step h3{font-size:1.05rem;margin-bottom:8px}
+.step p{color:var(--tx2);font-size:.9rem;margin-bottom:14px}
+pre{font-family:var(--mono);font-size:.78rem;line-height:1.7;background:#07070c;border:1px solid var(--bd);
+  border-radius:12px;padding:14px 16px;overflow-x:auto;color:#b9c7ff}
+
+/* ---------- tarjetas ---------- */
+.grid{display:grid;gap:18px}
+.grid--2{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.grid--3{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.card{position:relative;display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--bd);
+  border-radius:var(--r-lg);padding:26px;transition:border-color .2s ease,transform .2s ease,box-shadow .2s ease;overflow:hidden}
+.card::after{content:"";position:absolute;inset:0 0 auto;height:2px;background:var(--grad);opacity:0;transition:opacity .25s ease}
+.card:hover{border-color:var(--bd2);transform:translateY(-4px);box-shadow:var(--sh)}
+.card:hover::after{opacity:1}
+.card__ico{width:46px;height:46px;border-radius:14px;background:var(--elevated);border:1px solid var(--bd);
+  display:grid;place-items:center;font-size:1.35rem;margin-bottom:16px}
+.card h3{font-size:1.12rem;letter-spacing:-.01em;margin-bottom:8px}
+.card p{color:var(--tx2);font-size:.92rem;flex:1}
+.card__meta{font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--tx3);
+  margin-bottom:14px}
+.card__link{margin-top:18px;font-size:.9rem;font-weight:600;color:var(--cyan);display:inline-flex;align-items:center;gap:7px}
+.card__link:hover{color:#67e8f9;text-decoration:underline;text-underline-offset:3px}
+/* ---------- tabla ---------- */
+.table-wrap{overflow-x:auto;border:1px solid var(--bd);border-radius:var(--r-lg);background:var(--surface)}
+table{width:100%;border-collapse:collapse;font-size:.9rem;min-width:640px}
+th{text-align:left;font-family:var(--mono);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--tx3);padding:16px 20px;border-bottom:1px solid var(--bd);background:var(--elevated)}
+td{padding:16px 20px;border-bottom:1px solid var(--bd);color:var(--tx2);vertical-align:top}
+tbody tr:last-child td{border-bottom:none}
+tbody tr{transition:background .2s ease}
+tbody tr:hover{background:rgba(139,92,246,.06)}
+td b{color:var(--tx)}
+.pill{display:inline-block;font-family:var(--mono);font-size:.7rem;padding:4px 10px;border-radius:999px;white-space:nowrap}
+.pill--ok{background:rgba(16,185,129,.14);color:#6ee7b7;border:1px solid rgba(16,185,129,.3)}
+.pill--warn{background:rgba(245,158,11,.14);color:#fcd34d;border:1px solid rgba(245,158,11,.3)}
+
+/* ---------- callout ---------- */
+.callout{display:flex;gap:14px;align-items:flex-start;margin-top:22px;padding:18px 20px;border-radius:var(--r);
+  background:rgba(245,158,11,.07);border:1px solid rgba(245,158,11,.28);color:#f2d9a8;font-size:.9rem}
+.callout--info{background:rgba(6,182,212,.07);border-color:rgba(6,182,212,.28);color:#a5e9f5}
+
+/* ---------- faq ---------- */
+details{background:var(--surface);border:1px solid var(--bd);border-radius:var(--r);margin-bottom:12px;
+  transition:border-color .2s ease}
+details:hover{border-color:var(--bd2)}
+details[open]{border-color:var(--bd2)}
+summary{cursor:pointer;padding:18px 22px;font-weight:600;font-size:.98rem;list-style:none;display:flex;
+  align-items:center;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-family:var(--mono);font-size:1.15rem;color:var(--violet);transition:transform .2s ease}
+details[open] summary::after{content:"−"}
+details p{padding:0 22px 20px;color:var(--tx2);font-size:.92rem}
+details p code{white-space:nowrap}
+
+/* ---------- legal + footer ---------- */
+.legal-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.legal-item{background:var(--surface);border:1px solid var(--bd);border-left:2px solid var(--red);
+  border-radius:var(--r);padding:22px}
+.legal-item h3{font-size:.98rem;margin-bottom:8px}
+.legal-item p{color:var(--tx2);font-size:.9rem}
+footer{border-top:1px solid var(--bd);margin-top:64px;padding:36px 0 48px;color:var(--tx3);font-size:.85rem}
+.footer__in{display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between}
+.footer__in a{color:var(--tx2)}
+.footer__in a:hover{color:#fff}
+
+@media (max-width:620px){
+  .hero{padding:56px 0 44px}
+  .hero .cta{margin-bottom:40px}
+  .section{padding:48px 0}
+  .card,.step{padding:20px}
+  .top__in{height:60px;gap:12px}
+  .brand small{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important;animation:none!important}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top__in">
+    <a class="brand" href="/avworks/">
+      <span class="brand__mark" aria-hidden="true">A</span>
+      <span>AvWorks System <small>Laboratorio de pentesting</small></span>
+    </a>
+    <nav class="nav" aria-label="Secciones de la guía">
+      <a href="#empezar">Empezar</a>
+      <a href="#contenido">Contenido</a>
+      <a href="#fuentes">Fuentes</a>
+      <a href="#faq">FAQ</a>
+      <a href="#legal">Legal</a>
+    </nav>
+    <a class="btn btn--ghost" href="/">← avstack.es</a>
+  </div>
+</header>
 
 <section class="hero">
-  <h1>AvWorks System</h1>
-  <p><strong>Laboratorio docente de hacking ético y blue team</strong> — SSCE0110 · IFCT0109 (Nivel 3 · Seguridad informática).
-  Esta es la <strong>guía pública del proyecto</strong>: qué contiene, cómo se arranca y qué fuentes externas están verificadas.</p>
-  <div class="badges">
-    <span>79 fichas de guía</span>
-    <span>19 labs de ampliación</span>
-    <span>6 talleres IFCT0109</span>
-    <span>50 checks de auditoría</span>
-    <span>48 herramientas SOC</span>
-    <span>44 simuladores</span>
-    <span>🔐 Solo 127.0.0.1</span>
+  <div class="wrap">
+    <p class="eyebrow">SSCE0110 · IFCT0109 · Solo 127.0.0.1</p>
+    <h1>Practica <span class="grad">pentesting y blue team</span> en tu propio equipo</h1>
+    <p class="lead">Guía abierta del laboratorio <strong>AvWorks System</strong>: 79 fichas paso a paso, 50 checks de auditoría con PoC, 48 herramientas SOC y un campus con 79 misiones. Sin cuentas, sin nube y sin tocar nada que no sea tuyo.</p>
+    <div class="cta">
+      <a class="btn btn--primary" href="guia.html">Abrir la guía · 79 fichas</a>
+      <a class="btn btn--outline" href="AvWorks_lab.html">Entrar al campus</a>
+      <a class="btn btn--outline" href="guia_auditoria.html">Checklist de auditoría</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>79</b><span>fichas de guía</span></div>
+      <div class="stat"><b>19</b><span>labs de ampliación</span></div>
+      <div class="stat"><b>50</b><span>checks de auditoría</span></div>
+      <div class="stat"><b>48</b><span>herramientas SOC</span></div>
+      <div class="stat"><b>44</b><span>simuladores</span></div>
+      <div class="stat"><b>83</b><span>preguntas de repaso</span></div>
+    </div>
   </div>
 </section>
 
-<h2 id="empezar">Empieza en 3 pasos</h2>
-<p>Todo corre <strong>en tu equipo</strong>, en loopback. No hay servidores ni servicios en esta web: aquí solo están las guías.</p>
-<pre>docker-compose -f docker/docker-compose.yml up -d --build   # targets 5001 / 3000 / 2121
-curl -s http://localhost:5001/ | head                        # comprobar la app vulnerable
-bash scripts/avworks_menu.sh                                 # menú de clase (44 simuladores + labs)</pre>
-<div class="note"><strong>Aviso:</strong> esta web es estática y <strong>no expone ningún laboratorio</strong>.
-Los objetivos vulnerables (5001 · 3000 · 2121) solo existen en <code>127.0.0.1</code> del equipo de cada alumno/a.</div>
+<section id="empezar" class="section">
+  <div class="wrap">
+    <div class="section__head">
+      <span class="section__label">Puesta en marcha</span>
+      <h2>Empieza en tres pasos</h2>
+      <p class="section__sub">Todo el laboratorio corre en tu máquina. Esta web solo publica las guías: no hay servidores, ni targets, ni datos de alumnado.</p>
+    </div>
+    <div class="steps">
+      <article class="step">
+        <div class="step__n">1</div>
+        <h3>Levanta los tres targets</h3>
+        <p>Vuln App (5001), Juice Shop (3000) y FTP débil (2121), todos en loopback.</p>
+        <pre>docker-compose -f docker/docker-compose.yml up -d --build</pre>
+      </article>
+      <article class="step">
+        <div class="step__n">2</div>
+        <h3>Comprueba que solo escucha en 127.0.0.1</h3>
+        <p>Si algo aparece en 0.0.0.0, paras y lo revisas antes de practicar.</p>
+        <pre>ss -tlnp | grep -E ':(5001|3000|2121)'</pre>
+      </article>
+      <article class="step">
+        <div class="step__n">3</div>
+        <h3>Abre el menú de clase</h3>
+        <p>44 simuladores, 79 labs y evidencias que se guardan solas.</p>
+        <pre>bash scripts/avworks_menu.sh</pre>
+      </article>
+    </div>
+    <p class="callout">⚠️ <span><strong>Documentación, no laboratorio en abierto.</strong> Esta web no sirve objetivos vulnerables, credenciales ni evidencias: los puertos 5001 · 3000 · 2121 solo existen en el <code>127.0.0.1</code> de tu equipo.</span></p>
+  </div>
+</section>
 
-<h2 id="guias">Las guías del proyecto</h2>
-<div class="grid">
-  <div class="card"><div class="meta">79 fichas</div><h3>📘 Guía de funcionamiento</h3>
-    <p>Lab a lab: arranque, comandos, resultado esperado y evidencia. <a href="guia.html">guia.html</a></p></div>
-  <div class="card"><div class="meta">estado y pendientes</div><h3>🧭 Roadmap</h3>
-    <p>Qué hay, qué falta y plan por fases, con enlaces reales. <a href="roadmap.html">roadmap.html</a></p></div>
-  <div class="card"><div class="meta">48 herramientas</div><h3>🛡️ Herramientas SOC</h3>
-    <p>SIEM, CTI, EDR/XDR, SOAR, Red y DFIR: tipo, si corre en local y qué se practica. <a href="guia_soc.html">guia_soc.html</a></p></div>
-  <div class="card"><div class="meta">7 capas · 66 filas</div><h3>🧭 Ataques por capa OSI</h3>
-    <p>Cada capa con ataque, vulnerabilidad (CWE/OWASP), señal y dónde se practica. <a href="guia_osi.html">guia_osi.html</a></p></div>
-  <div class="card"><div class="meta">50 comprobaciones · 24/13/13</div><h3>🧾 Checklist de auditoría</h3>
-    <p>La lista de trabajo del pentester en 5 bloques, con PoC, lab y estado. <a href="guia_auditoria.html">guia_auditoria.html</a></p></div>
-  <div class="card"><div class="meta">23 ataques</div><h3>🎯 Ataques y señales de detección</h3>
-    <p>Superficie, señal y fuente de log (SIEM, EDR, IDP, WAF, DNS, NDR, LLM…). <a href="guia_deteccion.html">guia_deteccion.html</a></p></div>
-  <div class="card"><div class="meta">portada clásica</div><h3>🏠 Portada del laboratorio</h3>
-    <p>Visión general, arranque rápido y tarjetas de todas las áreas. <a href="PORTADA.html">PORTADA.html</a></p></div>
-  <div class="card"><div class="meta">informe</div><h3>🧪 Pruebas de los 79 labs</h3>
-    <p>Resultados de la ronda de prueba, con evidencia y estado. <a href="pruebas_labs_2026-12-28.html">pruebas_labs_2026-12-28.html</a></p></div>
-</div>
+<section id="contenido" class="section">
+  <div class="wrap">
+    <div class="section__head">
+      <span class="section__label">Qué hay dentro</span>
+      <h2>Cuatro puertas de entrada</h2>
+      <p class="section__sub">Empieza por la que encaje contigo: aprender el paso a paso, auditar con método, defender con señales o medir tu progreso.</p>
+    </div>
+    <div class="grid grid--2">
+      <article class="card">
+        <div class="card__ico" aria-hidden="true">📘</div>
+        <div class="card__meta">79 fichas de guía</div>
+        <h3>Guía de funcionamiento</h3>
+        <p>Lab a lab: arranque, comandos copiables, resultado esperado y evidencia. Incluye los 19 labs de ampliación y los 6 talleres IFCT0109.</p>
+        <a class="card__link" href="guia.html">Abrir la guía →</a>
+      </article>
+      <article class="card">
+        <div class="card__ico" aria-hidden="true">🧾</div>
+        <div class="card__meta">50 checks · 24 ✅ · 13 🟡 · 13 ⛔</div>
+        <h3>Checklist de auditoría</h3>
+        <p>Las 50 comprobaciones de una auditoría real, en 5 bloques (recon · auth · APIs y lógica · inyecciones · AD/IA), con PoC, lab y estado.</p>
+        <a class="card__link" href="guia_auditoria.html">Ver la checklist →</a>
+      </article>
+      <article class="card">
+        <div class="card__ico" aria-hidden="true">🛡️</div>
+        <div class="card__meta">48 herramientas SOC · 6 capas</div>
+        <h3>Herramientas SOC y detección</h3>
+        <p>SIEM, CTI, EDR/XDR, SOAR, Red y DFIR: qué es cada una, si corre en local y qué se practica. Más 23 ataques con su señal y su fuente de log.</p>
+        <a class="card__link" href="guia_soc.html">Ver herramientas SOC →</a>
+      </article>
+      <article class="card">
+        <div class="card__ico" aria-hidden="true">🎒</div>
+        <div class="card__meta">79 misiones · 7 medallas · 6 rangos</div>
+        <h3>Campus de prácticas</h3>
+        <p>Misiones con XP, 83 preguntas de repaso con rotación, banco de fallos y simulacro de 10 preguntas / 3:00 (orientativo: no califica). El progreso vive en tu navegador.</p>
+        <a class="card__link" href="AvWorks_lab.html">Entrar al campus →</a>
+      </article>
+    </div>
 
-<h2 id="campus">Campus del alumnado</h2>
-<div class="grid">
-  <div class="card"><div class="meta">79 misiones · 7 medallas · 6 rangos</div><h3>🎒 Campus (versión extendida)</h3>
-    <p>Misiones, XP, rangos, <strong>83 preguntas de repaso</strong> con rotación, banco de fallos y simulacro de 10 preguntas / 3:00
-    (<strong>orientativo: no califica</strong>). El progreso se guarda en <code>localStorage</code>, sin cuentas.
-    <a href="AvWorks_lab.html">AvWorks_lab.html</a></p></div>
-  <div class="card"><div class="meta">33 misiones · 5 bloques · 11 medallas</div><h3>🎒 Pasaporte reducido</h3>
-    <p>Cuaderno para entregar al alumno, con nivel 0–3 por práctica y notas del tutor/a.
-    <a href="progreso_alumno.html">progreso_alumno.html</a></p></div>
-</div>
+    <div class="grid grid--3" style="margin-top:18px">
+      <article class="card">
+        <div class="card__ico" aria-hidden="true">🧭</div>
+        <h3>Ataques por capa OSI</h3>
+        <p>7 capas y 66 filas: ataque, vulnerabilidad (CWE · OWASP), señal y dónde se practica.</p>
+        <a class="card__link" href="guia_osi.html">guia_osi.html →</a>
+      </article>
+      <article class="card">
+        <div class="card__ico" aria-hidden="true">🎯</div>
+        <h3>Señales de detección</h3>
+        <p>23 ataques con superficie, señal y fuente de log (SIEM, EDR, WAF, DNS, NDR, LLM…).</p>
+        <a class="card__link" href="guia_deteccion.html">guia_deteccion.html →</a>
+      </article>
+      <article class="card">
+        <div class="card__ico" aria-hidden="true">🗺️</div>
+        <h3>Roadmap del proyecto</h3>
+        <p>Qué hay, qué falta y plan por fases, con enlaces reales al repositorio.</p>
+        <a class="card__link" href="roadmap.html">roadmap.html →</a>
+      </article>
+      <article class="card">
+        <div class="card__ico" aria-hidden="true">🏠</div>
+        <h3>Portada del laboratorio</h3>
+        <p>Visión general y tarjetas de todas las áreas del proyecto.</p>
+        <a class="card__link" href="PORTADA.html">PORTADA.html →</a>
+      </article>
+      <article class="card">
+        <div class="card__ico" aria-hidden="true">🎒</div>
+        <h3>Pasaporte reducido</h3>
+        <p>33 misiones en 5 bloques y 11 medallas: cuaderno para entregar al alumnado, con nivel 0–3 por práctica.</p>
+        <a class="card__link" href="progreso_alumno.html">progreso_alumno.html →</a>
+      </article>
+      <article class="card">
+        <div class="card__ico" aria-hidden="true">🧪</div>
+        <h3>Pruebas de los 79 labs</h3>
+        <p>Informe de la ronda de prueba, con evidencia y estado de cada laboratorio.</p>
+        <a class="card__link" href="pruebas_labs_2026-12-28.html">pruebas_labs_2026-12-28.html →</a>
+      </article>
+    </div>
+  </div>
+</section>
 
-<h2 id="fuentes">Laboratorios externos en español (verificados el 2026-12-29)</h2>
-<p>Solo lo comprobado con la URL oficial delante. Lo que no se pudo verificar, se dice.</p>
-<table>
-  <thead><tr><th>Recurso</th><th>Qué es</th><th>Coste</th><th>Estado</th></tr></thead>
-  <tbody>
-    <tr><td><strong>DockerLabs</strong> <code>dockerlabs.es</code></td><td>≈220 máquinas vulnerables en contenedores Docker, write-ups de la comunidad, categorías web/pivoting/blue team</td><td>Gratis</td><td class="ok">Activo</td></tr>
-    <tr><td><strong>The Hackers Labs</strong> <code>thehackerslabs.com</code></td><td>Máquinas en OVA (VirtualBox/VMware), Vault filtrable, blog de write-ups, AD/Linux/OSINT/forense</td><td>Gratis (VIP opcional)</td><td class="ok">Activo</td></tr>
-    <tr><td><strong>VulNyx</strong> <code>vulnyx.com</code></td><td>Máquinas y retos CTF; no hace falta cuenta</td><td>Gratis</td><td class="ok">Activo</td></tr>
-    <tr><td><strong>CCN-CERT · ÁNGELES</strong> <code>angeles.ccn-cert.cni.es</code></td><td>Formación institucional, webinars, recursos y gamificación; los cursos piden Cl@ve y los STIC son para empleo público</td><td>Gratis</td><td class="ok">Activo</td></tr>
-    <tr><td><strong>INCIBE · Academia Hacker</strong> <code>incibe.es</code></td><td>54 retos descargables con solucionario, LongHack (≥250 h) y CyberCamp</td><td>Gratis</td><td class="warn">Retos de 2022; competiciones «próximamente»</td></tr>
-    <tr><td><strong>C1b3rWall Academy</strong> <code>c1b3rwallacademy.usal.es</code></td><td>22 módulos en vídeo (Policía Nacional + Universidad de Salamanca) con diploma</td><td>Gratis, plazas limitadas</td><td class="ok">Edición 2026</td></tr>
-    <tr><td><strong>VulnHub</strong> <code>vulnhub.com</code></td><td>Biblioteca de máquinas virtuales descargables</td><td>Gratis</td><td class="warn">Archivo: última máquina 07-2022</td></tr>
-  </tbody>
-</table>
-<div class="note"><strong>Ojo con las listas que circulan por ahí:</strong> no existe ningún programa de INCIBE llamado
-«CiberChallenge» ni un «Campus INCIBE» con laboratorios virtuales; y las supuestas comunidades «CyLabs» y «Hack&amp;Chill»
-de esas listas enlazan a dominios que <strong>no resuelven</strong>. El detalle, con la comprobación de cada afirmación,
-está en <code>docs/recursos_practica_espanol.md</code> dentro del repositorio.</div>
+<section id="fuentes" class="section">
+  <div class="wrap">
+    <div class="section__head">
+      <span class="section__label">Fuera de aquí</span>
+      <h2>Laboratorios externos, en español</h2>
+      <p class="section__sub">Solo lo comprobado uno a uno con la URL oficial delante, el 29 de diciembre de 2026. Lo que no se pudo verificar, se dice.</p>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Recurso</th><th>Qué es</th><th>Coste</th><th>Estado</th></tr></thead>
+        <tbody>
+          <tr><td><b>DockerLabs</b><br><code>dockerlabs.es</code></td><td>≈220 máquinas vulnerables en contenedores Docker, con write-ups de la comunidad; incluye categorías de web, pivoting y blue team.</td><td>Gratis</td><td><span class="pill pill--ok">Activo</span></td></tr>
+          <tr><td><b>The Hackers Labs</b><br><code>thehackerslabs.com</code></td><td>Máquinas en OVA para VirtualBox/VMware, Vault filtrable, blog de write-ups y retos de AD, Linux, OSINT y forense.</td><td>Gratis (VIP opcional)</td><td><span class="pill pill--ok">Activo</span></td></tr>
+          <tr><td><b>VulNyx</b><br><code>vulnyx.com</code></td><td>Máquinas y retos CTF; no hace falta cuenta.</td><td>Gratis</td><td><span class="pill pill--ok">Activo</span></td></tr>
+          <tr><td><b>CCN-CERT · ÁNGELES</b><br><code>angeles.ccn-cert.cni.es</code></td><td>Formación institucional, webinars, recursos y gamificación; los cursos piden Cl@ve y los STIC son para empleo público.</td><td>Gratis</td><td><span class="pill pill--ok">Activo</span></td></tr>
+          <tr><td><b>INCIBE · Academia Hacker</b><br><code>incibe.es</code></td><td>54 retos descargables con solucionario, LongHack (≥250 h) y CyberCamp.</td><td>Gratis</td><td><span class="pill pill--warn">Retos de 2022</span></td></tr>
+          <tr><td><b>C1b3rWall Academy</b><br><code>c1b3rwallacademy.usal.es</code></td><td>22 módulos en vídeo (Policía Nacional + Universidad de Salamanca) con diploma.</td><td>Gratis, plazas limitadas</td><td><span class="pill pill--ok">Edición 2026</span></td></tr>
+          <tr><td><b>VulnHub</b><br><code>vulnhub.com</code></td><td>Biblioteca de máquinas virtuales descargables.</td><td>Gratis</td><td><span class="pill pill--warn">Archivo (2022)</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="callout">⚠️ <span><strong>Ojo con las listas que circulan por ahí:</strong> no existe ningún programa de INCIBE llamado «CiberChallenge» ni un «Campus INCIBE» con laboratorios virtuales, y las supuestas comunidades «CyLabs» y «Hack&amp;Chill» de esas listas enlazan a dominios que ni siquiera resuelven. La comprobación afirmación por afirmación está en <code>docs/recursos_practica_espanol.md</code>.</span></p>
+  </div>
+</section>
 
-<h2 id="faq">Preguntas frecuentes</h2>
-<details><summary>¿Es gratis?</summary><p>Sí. Es material docente abierto: código con licencia MIT y documentación con CC BY-SA 4.0.</p></details>
-<details><summary>¿Necesito Internet para practicar?</summary><p>No. Los objetivos son contenedores locales en <code>127.0.0.1</code>; las guías y el campus funcionan sin conexión.</p></details>
-<details><summary>¿Puedo usar estas técnicas contra la web de otra persona?</summary><p>No. Todo está diseñado para tu propio equipo o para un sistema con autorización escrita (RoCE). Atacar sistemas ajenos es delito.</p></details>
-<details><summary>¿Esta web es un curso o una certificación oficial?</summary><p>No. Es la guía de un laboratorio de aula (SSCE0110 / IFCT0109). Ninguna nota ni insignia tiene validez oficial: la evaluación la pone el tutor o la tutora.</p></details>
-<details><summary>¿Se guardan mis datos si abro el campus?</summary><p>No. El progreso vive en el <code>localStorage</code> de tu navegador. Esta web no tiene cookies, ni analítica, ni formularios, ni cuentas.</p></details>
-<details><summary>¿Puedo reutilizar el material?</summary><p>Sí, con atribución: código MIT; documentación CC BY-SA 4.0. La cita está en <code>CITATION.cff</code>.</p></details>
+<section id="faq" class="section">
+  <div class="wrap">
+    <div class="section__head">
+      <span class="section__label">Dudas rápidas</span>
+      <h2>Preguntas frecuentes</h2>
+    </div>
+    <details><summary>¿Es gratis?</summary><p>Sí. Es material docente abierto: el código va con licencia MIT y la documentación con CC BY-SA 4.0.</p></details>
+    <details><summary>¿Necesito Internet para practicar?</summary><p>No. Los objetivos son contenedores locales en <code>127.0.0.1</code>: las guías y el campus funcionan sin conexión.</p></details>
+    <details><summary>¿Puedo usar estas técnicas contra la web de otra persona?</summary><p>No. Todo está diseñado para tu propio equipo o para un sistema con autorización escrita (RoCE). Atacar sistemas ajenos es delito.</p></details>
+    <details><summary>¿Esto es un curso o una certificación oficial?</summary><p>No. Es la guía de un laboratorio de aula (SSCE0110 / IFCT0109). Ninguna nota ni insignia tiene validez oficial: la evaluación la pone el tutor o la tutora.</p></details>
+    <details><summary>¿Se guardan mis datos si abro el campus?</summary><p>No. El progreso vive en el <code>localStorage</code> de tu navegador. Esta web no tiene cookies propias, ni analítica, ni formularios, ni cuentas.</p></details>
+    <details><summary>¿Puedo reutilizar el material?</summary><p>Sí, con atribución: código MIT y documentación CC BY-SA 4.0. La cita está en <code>CITATION.cff</code>.</p></details>
+  </div>
+</section>
 
-<h2 id="legal">Aviso legal y de uso</h2>
-<div class="legal">
-  <p><strong>Solo laboratorio propio.</strong> Nada de lo publicado aquí debe usarse contra sistemas de terceros. El alcance
-  del proyecto es <code>127.0.0.1</code>; esta web no sirve targets, ni evidencias de alumnado, ni credenciales.</p>
-  <p><strong>Contenido de terceros.</strong> Los recursos externos de la tabla pertenecen a sus autores: se enlazan, no se copian,
-  y cada uno tiene sus propias normas de uso.</p>
-  <p><strong>Datos personales.</strong> Sin cookies, sin rastreadores, sin formularios. El progreso del campus no sale del navegador.</p>
-</div>
+<section id="legal" class="section">
+  <div class="wrap">
+    <div class="section__head">
+      <span class="section__label">Aviso legal y de uso</span>
+      <h2>Antes de tocar nada</h2>
+    </div>
+    <div class="legal-grid">
+      <div class="legal-item">
+        <h3>Solo laboratorio propio</h3>
+        <p>Nada de lo publicado aquí debe usarse contra sistemas de terceros. El alcance del proyecto es <code>127.0.0.1</code>; esta web no sirve targets, ni evidencias de alumnado, ni credenciales.</p>
+      </div>
+      <div class="legal-item">
+        <h3>Contenido de terceros</h3>
+        <p>Los recursos externos de la tabla pertenecen a sus autores: se enlazan, no se copian, y cada uno tiene sus propias normas de uso.</p>
+      </div>
+      <div class="legal-item">
+        <h3>Datos personales</h3>
+        <p>Sin formularios ni cuentas. El progreso del campus se queda en tu navegador. Solo se cargan las fuentes tipográficas del sitio (Google Fonts).</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
 
 <footer>
-  <p>AvWorks System · SSCE0110 · IFCT0109 · Licencias: MIT (código) + CC BY-SA 4.0 (documentación) · cita en <code>CITATION.cff</code>.<br>
-  Sección de formación de <a href="/">Systema Vworks · avstack.es</a> · Última revisión de esta guía: 2026-12-29.</p>
+  <div class="wrap footer__in">
+    <p>AvWorks System · SSCE0110 · IFCT0109 · Licencias: MIT (código) + CC BY-SA 4.0 (documentación) · cita en <code>CITATION.cff</code></p>
+    <p>Sección de formación de <a href="/">Systema Vworks · avstack.es</a> · revisado el 2026-12-29</p>
+  </div>
 </footer>
 
-</main>
-</body></html>
+</body>
+</html>
+
 
